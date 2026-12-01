@@ -472,12 +472,38 @@ def top_blocks(key, titles):
     return out
 
 
+def center_first_row(key, widgets):
+    """Sem o texto/logo à esquerda, a primeira composição fica centralizada (só no computador)."""
+    import copy
+    pairs = TOP_TEXT.get(key)
+    if not pairs:
+        return widgets
+    src = {w['_id']: w for w in json.load(open(os.path.join(DATA, key + '.json')))}
+    bottom = max(src[i]['y'] + src[i]['h'] for i in pairs[0] if i)
+    grp = [w for w in widgets if w['type'] in ('picture', 'video', 'text', 'shape') and w.get('hidden') is not True
+           and w.get('y') is not None and w['y'] < bottom + 20 and (w.get('w') or 0) < 1100]
+    if not grp:
+        return widgets
+    dx = 512 - (min(w['x'] for w in grp) + max(w['x'] + w['w'] for w in grp)) / 2
+    ids = {w['_id'] for w in grp}
+    out = []
+    for w in widgets:
+        if w['_id'] in ids:
+            w = copy.deepcopy(w)
+            ph = w.setdefault('viewport_phone_portrait', {})
+            ph.setdefault('x', w['x'])  # celular mantém a posição original
+            w['x'] = w['x'] + dx
+        out.append(w)
+    return out
+
+
 def rm_section(key, mono=None):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
     pg = next(x for x in build.SD['pages'] if x['uri'] == uri)
     drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i}
     widgets = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
+    widgets = center_first_row(key, widgets)
     saved_fix = dict(build.PHONE_FIXES)
     if mono:
         widgets, bgcol = mono_widgets(widgets, mono)
