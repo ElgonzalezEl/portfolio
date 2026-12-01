@@ -298,7 +298,6 @@ def page(title, body, desc='', cls='', current=''):
   </div>
 </footer>
 <div class="pv" aria-hidden="true"></div>
-<div class="curtain" aria-hidden="true"><span></span></div>
 <script src="assets/v2.js?v={asset_v('v2.js')}" defer></script>
 </body>
 </html>

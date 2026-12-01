@@ -1,6 +1,6 @@
 // Portfólio v2 — relógio, entradas, linhas do título que deslizam com a rolagem, trilha de fotos
 // analógicas, revelação no scroll, título do projeto deslizante, texto que se preenche (Sobre),
-// prévia que segue o cursor e transição que expande a imagem ao abrir um projeto.
+// prévia que segue o cursor e transição suave entre as páginas.
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -189,30 +189,18 @@
     });
   }
 
-  // ---------- transição ao abrir um projeto: cortina preta com o nome ----------
-  var curtain = document.querySelector('.curtain');
-  if (curtain) {
-    try {
-      var incoming = sessionStorage.getItem('curtain');
-      if (incoming && !reduce) {
-        sessionStorage.removeItem('curtain');
-        curtain.querySelector('span').textContent = incoming;
-        curtain.classList.add('leave');
-        requestAnimationFrame(function () { requestAnimationFrame(function () { curtain.classList.add('out'); }); });
-        setTimeout(function () { curtain.className = 'curtain'; }, 900);
-      }
-    } catch (e) {}
-    document.querySelectorAll('a[data-name]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        if (pv) pv.classList.remove('on');
-        curtain.querySelector('span').textContent = a.dataset.name;
-        curtain.className = 'curtain go';
-        try { sessionStorage.setItem('curtain', a.dataset.name); } catch (err) {}
-        setTimeout(function () { location.href = a.href; }, 750);
-      });
+  // ---------- clique simples e suave: a página some e a próxima aparece ----------
+  document.querySelectorAll('a[href$=".html"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+      e.preventDefault();
+      if (pv) { pv.classList.remove('on'); pv.style.opacity = '0'; }
+      document.body.classList.add('leaving');
+      setTimeout(function () { location.href = a.href; }, 320);
     });
-    addEventListener('pageshow', function (ev) { if (ev.persisted) curtain.className = 'curtain'; });
-  }
+  });
+  addEventListener('pageshow', function (ev) {
+    document.body.classList.remove('leaving');
+    if (pv) pv.style.opacity = '';
+  });
 })();
