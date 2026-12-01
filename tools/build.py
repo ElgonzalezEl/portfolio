@@ -215,7 +215,27 @@ def picture_img(w):
     return f'<img src="{esc(src)}" alt="" loading="lazy" decoding="async" style="{st}">'
 
 
+# Ajustes manuais na versão de celular, por id do elemento do Readymag.
+PHONE_FIXES = {
+    # Jack Daniel's: degradê preto→roxo usa o mesmo trecho do computador,
+    # para terminar no mesmo roxo (#240C24) do bloco de baixo, sem "quebra".
+    # No celular a imagem girada deixava uma emenda; é trocada por um degradê em CSS
+    # cobrindo a mesma área (y 1913→3015), do preto ao roxo do bloco de baixo.
+    '6ac52f84ad5d6ecbadc12771': {'gradient': {'x': -205, 'y': 1913, 'w': 704, 'h': 1102,
+                                              'from': '#000000', 'to': '#240c24', 'z': 301}},
+}
+
+
 def render_widget(w, page_uri):
+    fix = PHONE_FIXES.get(w.get('_id'), {})
+    if 'gradient' in fix:
+        g = fix['gradient']
+        ph = {**(w.get('viewport_phone_portrait') or {}), 'hidden': True}
+        img = render_widget({**w, '_id': None, 'viewport_phone_portrait': ph}, page_uri)
+        div = (f'<div class="el el-shape hide-d" style="--x:0px;--y:0px;--w:0px;--h:0px;'
+               f'--px:{g["x"]}px;--py:{g["y"]}px;--pw:{g["w"]}px;--ph:{g["h"]}px;z-index:{g["z"]};'
+               f'background:linear-gradient(to bottom,{g["from"]},{g["to"]})"></div>')
+        return img + '\n' + div
     t = w['type']
     if t == 'background':
         return ''
