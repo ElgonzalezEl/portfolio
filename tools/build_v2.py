@@ -362,28 +362,72 @@ def build_home(projects):
     return page('Bruno Gonzalez — Brand Designer & Diretor de Arte', body, desc, 'home', 'work')
 
 
-def rm_section(key):
+MONO_DROP = {'image-ab53ec6f-37d5-4cc5-88e1-c5fcc756ce48'}  # degradê roxo decorativo da Jack Daniel's
+
+
+def lum(hexc):
+    h = (hexc or '000000')[:6]
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def mono_widgets(widgets):
+    """Teste P&B: fundo preto (marcas escuras) ou branco (claras); textos e blocos sem as cores da marca."""
+    import copy
+    bgc = next((w.get('color') for w in widgets if w['type'] == 'background'), '000000')
+    dark = lum(bgc) < 0.55
+    bg, ink = ('000000', 'FFFFFF') if dark else ('FFFFFF', '111111')
+    out = []
+    for w in copy.deepcopy(widgets):
+        if w['type'] == 'background':
+            w['color'] = bg
+            (w.get('viewport_phone_portrait') or {})['color'] = bg
+        elif w['type'] == 'shape':
+            if w.get('tp') == 'line':
+                w['color'] = ink
+            else:
+                w['bg_color'] = bg
+                (w.get('viewport_phone_portrait') or {}).pop('bg_color', None)
+        elif w['type'] == 'picture' and any(d in json.dumps(w.get('picture', {})) for d in MONO_DROP):
+            continue
+        for st in (w.get('styles') or []) + ((w.get('viewport_phone_portrait') or {}).get('styles') or []):
+            i = st.get('inlineStyles', {})
+            ks = i.get('keys', [])
+            i['values'] = [ink + v[6:] if n < len(ks) and ks[n] == 'COLOR' else v for n, v in enumerate(i.get('values', []))]
+        out.append(w)
+    return out, '#' + bg
+
+
+def rm_section(key, mono=False):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
     pg = next(x for x in build.SD['pages'] if x['uri'] == uri)
     widgets = json.load(open(os.path.join(DATA, key + '.json')))
+    saved_fix = dict(build.PHONE_FIXES)
+    if mono:
+        widgets, bgcol = mono_widgets(widgets)
+        for k, v in list(build.PHONE_FIXES.items()):
+            if 'gradient' in v:
+                build.PHONE_FIXES[k] = {'gradient': {**v['gradient'], 'from': bgcol, 'to': bgcol}}
     ph = (pg.get('viewport_phone_portrait') or {}).get('height') or pg['height']
     build.PHONE_SHIFT[:] = build.compute_gaps(widgets, ph)
     ph -= sum(r for _, r in build.PHONE_SHIFT)
     inner = '\n'.join(filter(None, (build.render_widget(w, uri) for w in widgets if w.get('fixed_position') != 'n')))
+    build.PHONE_FIXES.clear(); build.PHONE_FIXES.update(saved_fix)
     return (f'<section class="page" style="--ph-d:{pg["height"]}px;--ph-p:{ph}px;background:{build.page_bg(widgets)}">'
             f'<div class="canvas">\n{inner}\n</div></section>')
 
 
-def build_project(p, i, projects):
+def build_project(p, i, projects, mono=False):
     nxt = projects[(i + 1) % len(projects)]
+    sfx = '-pb' if mono else ''
     name = esc(p['name'])
     nm = f' data-media="{esc(nxt["hero"]["src"])}" data-kind="{nxt["hero"]["kind"]}"' if nxt['hero'] else ''
     body = f'''<section class="p-title"><span class="p-num">{i + 1:02d} / {len(projects):02d}</span><h1 class="p-name" data-fit>{name}</h1></section>
 <div class="rm">
-{rm_section(p['key'])}
+{rm_section(p['key'], mono)}
 </div>
-<a class="next" href="{nxt["slug"]}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
+<a class="next" href="{nxt["slug"]}{sfx}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''
     desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')[:160]
@@ -513,6 +557,7 @@ def main():
     pages = {'index.html': build_home(projects), 'sobre.html': build_sobre(), 'off.html': build_off()}
     for i, p in enumerate(projects):
         pages[p['slug'] + '.html'] = build_project(p, i, projects)
+        pages[p['slug'] + '-pb.html'] = build_project(p, i, projects, mono=True)  # teste preto e branco
     for fn, doc in pages.items():
         open(os.path.join(OUT, fn), 'w').write(doc)
     print('v2 gerado:', ', '.join(pages))
