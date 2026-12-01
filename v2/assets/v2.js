@@ -5,15 +5,45 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ---------- relógio de São Paulo ----------
-  var clock = document.querySelector('[data-clock]');
-  function tick() {
-    if (!clock) return;
-    try {
-      clock.textContent = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date());
-    } catch (e) { clock.textContent = ''; }
+  // ---------- páginas de projeto: diagramação original escalada (igual ao site atual) ----------
+  var rm = document.querySelector('.rm');
+  var rmEls = [];
+  function rmLayout() {
+    if (!rm) return;
+    var vw = document.documentElement.clientWidth, s, ox;
+    if (vw <= 700) { s = vw / 320; ox = 0; } else { s = Math.min(vw, 1440) / 1224; ox = (vw - 1024 * s) / 2; }
+    rm.style.setProperty('--s', s); rm.style.setProperty('--ox', ox + 'px');
+    rm.dataset.s = s;
+    rmEls.forEach(function (o) { o.top = o.el.closest('.page').getBoundingClientRect().top + scrollY + o.el.offsetTop * s; });
   }
-  tick(); setInterval(tick, 15000);
+  if (rm) {
+    rm.querySelectorAll('[data-anim]').forEach(function (el) {
+      JSON.parse(el.dataset.anim).forEach(function (a) {
+        if (a.type === 'scroll' && (a.dx || a.dy || a.scale)) rmEls.push({ el: el, a: a, top: 0 });
+        else if (a.type === 'hover' && a.opacity != null && a.fromOpacity != null && canHover) {
+          el.style.transition = 'opacity .35s ease'; el.style.opacity = a.fromOpacity / 100;
+          el.addEventListener('mouseenter', function () { el.style.opacity = a.opacity / 100; });
+          el.addEventListener('mouseleave', function () { el.style.opacity = a.fromOpacity / 100; });
+        }
+      });
+    });
+    rmLayout();
+    addEventListener('resize', rmLayout);
+    addEventListener('load', rmLayout);
+  }
+  function rmScroll() {
+    if (!rmEls.length || reduce) return;
+    var y = scrollY, vh = innerHeight, s = Number(rm.dataset.s) || 1;
+    rmEls.forEach(function (o) {
+      var a = o.a;
+      var start = Math.max(0, o.top - vh + (a.offset || 0) * s);
+      var d = Math.max(0, (y - start) / s) * (a.speed || 1);
+      var len = Math.hypot(a.dx || 0, a.dy || 0) || 300;
+      var t = Math.min(1, d / len);
+      if (a.dx || a.dy) o.el.style.translate = (a.dx * t).toFixed(1) + 'px ' + (a.dy * t).toFixed(1) + 'px';
+      if (a.scale) o.el.style.scale = 1 + (a.scale / 100 - 1) * t;
+    });
+  }
 
   // ---------- entrada ----------
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('is-in'); }); });
@@ -57,6 +87,7 @@
   var ticking = false;
   function onScroll() {
     ticking = false;
+    rmScroll();
     if (reduce) return;
     var y = scrollY, vh = innerHeight;
     // título da home: linhas se afastam em direções opostas
