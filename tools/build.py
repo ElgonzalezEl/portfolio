@@ -291,7 +291,7 @@ def page_dir(uri):
 TEXT_EDITS = [
     ('699efc4d22db6a84ff4f502e',
      'Há mais de 13 anos criando identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.',
-     'Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.'),
+     'Brand designer e diretor de arte.\n14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.'),
     ('69b25a11a253170d0bd87325', 'designer e diretor de arte nascido', 'brand designer e diretor de arte nascido'),
     ('69b25a11a253170d0bd87325', 'Há mais de 13 anos crio', 'Há 14 anos crio'),
 ]
