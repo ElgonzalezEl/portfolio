@@ -384,7 +384,7 @@ def pic_stats(path):
 MONO_MODES = {
     # sufixo: (fundo, texto) — None no fundo = preto ou branco conforme a cor original da marca
     'pb': None,
-    'cinza': ('D6D6D6', '111111'),
+    'cinza': ('E3E3E3', '111111'),
 }
 
 

@@ -327,3 +327,6 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
 /* teste cinza: cabeçalho preto, sem inversão de cor */
 .mono-cinza .hd { mix-blend-mode: normal; color: var(--ink); }
 .mono-cinza .hd .lbl { opacity: .6; }
+
+/* lista Work: "Escopo" alinhado à direita, como os valores */
+.th span:last-child { text-align: right; }
