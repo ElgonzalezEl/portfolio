@@ -317,13 +317,16 @@ ANALOG = [  # fotografias analógicas (vinham da colagem do Sobre e do GIF da ho
     'image-5e8c8c7c-bde5-41f1-8d7b-3d5bb1dee095', 'image-e13cd4df-3d71-48d0-a53a-dfa05685344c',
     'image-62267ff6-f68f-4a5e-b222-585de7f89ce3',
 ]
+SOBRE_ROW = {'slug': 'sobre', 'name': 'Sobre', 'tags': ['Bio', 'Contato'],
+             'hero': {'kind': 'img', 'src': 'site-media/extra/bruno.webp'}}
 OFF_ROW = {'slug': 'off', 'name': 'Off', 'tags': ['Experimentos', 'IA'],
            'hero': {'kind': 'vid', 'src': 'site-media/10-off/video/FPaukxGakPevQXI8od9Rw.mp4',
                     'poster': 'site-media/10-off/poster/FPaukxGakPevQXI8od9Rw.webp'}}
 
 
 def build_home(projects):
-    swap = {'image-13007d3d': 'site-media/extra/montanha.webp', 'image-735c5132': 'site-media/extra/feira.webp'}
+    swap = {'image-13007d3d': 'site-media/extra/montanha.webp', 'image-735c5132': 'site-media/extra/feira.webp',
+            'image-2a29dc0f': 'site-media/extra/tunel-paulista.webp', 'image-5e8c8c7c': 'site-media/extra/masp.webp'}
     photos = [swap.get(n[:14], f'site-media/09-sobre/img/{n}.webp') for n in ANALOG]
     hero = '''<h1 class="ht" aria-label="Brand designer e diretor de arte.">
     <span class="ln l1" aria-hidden="true">Brand designer</span>
@@ -331,7 +334,7 @@ def build_home(projects):
     <span class="ln l3" aria-hidden="true">de arte.</span>
   </h1>'''
     rows_html = []
-    for i, p in enumerate(projects + [OFF_ROW]):
+    for i, p in enumerate(projects + [OFF_ROW, SOBRE_ROW]):
         m = p['hero']
         data = (f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else '') + f' data-name="{esc(p["name"])}"'
         thumb = ''
