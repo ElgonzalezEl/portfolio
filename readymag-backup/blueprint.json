@@ -1,0 +1,8222 @@
+{
+ "desktopWidth": 1224,
+ "phoneWidth": 320,
+ "pages": [
+  {
+   "uri": "home",
+   "height": 719,
+   "elements": [
+    {
+     "type": "shape",
+     "x": -1126,
+     "y": 0,
+     "w": 3251,
+     "h": 24,
+     "z": 301,
+     "shape": "rectangle",
+     "color": "#FFFFFF",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "background",
+     "color": "#000000",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "text",
+     "x": -1125,
+     "y": 2,
+     "w": 3250,
+     "h": 22,
+     "z": 302,
+     "animation": [
+      {
+       "steps": [
+        {
+         "duration": 20,
+         "dx": -803,
+         "dy": 0,
+         "use_move": true,
+         "loop": "repeat"
+        }
+       ],
+       "UUID": "62a1c49a-5de7-44df-a9ed-05e9c9af27f4",
+       "type": "load"
+      }
+     ],
+     "text": "Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte → Designer&Diretor de Arte →  Designer&Diretor de Arte →  Designer&Diretor de Arte →  Designer&Diretor de Arte →  Designer",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 494.5,
+     "y": 54.6,
+     "w": 235,
+     "h": 34,
+     "z": 318,
+     "fixed": "n",
+     "text": "brunoelgonzalez@gmail.com",
+     "phone": {
+      "x": 538.86,
+      "y": -69,
+      "w": 83,
+      "h": 108,
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": -585.08,
+     "y": 58.6,
+     "w": 54,
+     "h": 28,
+     "z": 317,
+     "fixed": "n",
+     "text": "SOBRE",
+     "phone": {
+      "y": -69,
+      "w": 83,
+      "h": 27,
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": -465.08,
+     "y": 58.6,
+     "w": 54,
+     "h": 28,
+     "z": 328,
+     "fixed": "n",
+     "text": "OFF",
+     "phone": {
+      "x": -215.3,
+      "y": -69,
+      "w": 83,
+      "h": 27,
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 270,
+     "y": 120,
+     "w": 480,
+     "h": 341,
+     "z": 306,
+     "animation": [
+      {
+       "UUID": "52097015-cd32-40bc-b7c8-ab7347390860",
+       "type": "hover",
+       "steps": [
+        {
+         "duration": 0,
+         "acceleration": "ease-both",
+         "from_opacity": 0,
+         "use_opacity": true,
+         "opacity": 100
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/01-home/img/Image-ee943f84-db78-496c-97c0-a059cc6718f9.gif",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1723,
+      "cropH": 1224,
+      "originalW": 1723,
+      "originalH": 1224
+     },
+     "phone": {
+      "x": 38,
+      "y": 168,
+      "w": 249,
+      "h": 177
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 445,
+     "w": 267,
+     "h": 100,
+     "z": 303,
+     "animation": [
+      {
+       "UUID": "188a3c89-64d4-402a-b96e-22c4957c67ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": 16
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "text": "‍\nHá mais de 13 anos criando identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.",
+     "phone": {
+      "x": 43,
+      "y": 404,
+      "w": 204,
+      "h": 74
+     }
+    },
+    {
+     "type": "text",
+     "x": 876,
+     "y": 445,
+     "w": 128,
+     "h": 16,
+     "z": 304,
+     "animation": [
+      {
+       "UUID": "c9ec56af-fdfb-4c70-bac1-272ae0f42d35",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.5,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": 32
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "text": "São Paulo, Brasil",
+     "phone": {
+      "x": 150,
+      "y": 497,
+      "w": 128,
+      "h": 14
+     }
+    },
+    {
+     "type": "picture",
+     "x": 504,
+     "y": 541,
+     "w": 14,
+     "h": 33,
+     "z": 305,
+     "animation": [
+      {
+       "UUID": "6d742aea-7053-4e5f-9dfd-1437e2cba506",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": 168
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/01-home/img/image-cad56951-e0e8-4d54-806c-8b8809494a24.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 30,
+      "cropH": 71,
+      "originalW": 30,
+      "originalH": 72
+     },
+     "phone": {
+      "x": 157,
+      "y": 527,
+      "w": 9,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "uri": "jack",
+   "height": 5526,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#000000",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 193,
+     "w": 188,
+     "h": 68,
+     "z": 307,
+     "file": "media/02-jack/img/image-22215cd8-3857-4be4-8a68-a255e810921d.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 2696,
+      "cropH": 975,
+      "originalW": 2701,
+      "originalH": 975
+     },
+     "phone": {
+      "x": 28,
+      "y": 76,
+      "w": 164,
+      "h": 59
+     }
+    },
+    {
+     "type": "picture",
+     "x": 754,
+     "y": 217,
+     "w": 156,
+     "h": 486,
+     "z": 309,
+     "file": "media/02-jack/img/image-3cfc8bcb-9753-4cfa-b86d-50001aa8c777.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 556,
+      "cropH": 1732,
+      "originalW": 557,
+      "originalH": 1732
+     },
+     "phone": {
+      "x": 200,
+      "y": 417,
+      "w": 104,
+      "h": 325
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 279,
+     "w": 285,
+     "h": 192,
+     "z": 301,
+     "text": "Direção de arte, criação de key visuals e desdobramento de campanhas da Jack Daniel's, sempre dentro do guideline global da marca. Do João Rock com Marina Sena ao kickoff da NFL, passando pelo São João e pelo lançamento do Jack Daniel's Blackberry, criei KVs e os adaptei para OOH, ponto de venda, ativações e social, cuidando do craft em cada formato para manter a consistência que a marca exige.\n\nAgência: Mutato\nDC: Jota",
+     "phone": {
+      "x": 28,
+      "y": 151,
+      "w": 260,
+      "h": 195
+     }
+    },
+    {
+     "type": "video",
+     "x": 354,
+     "y": 279,
+     "w": 650,
+     "h": 366,
+     "z": 308,
+     "file": "media/02-jack/video/_0D66td7GzbRcnvMQO919.mp4",
+     "poster": "media/02-jack/poster/_0D66td7GzbRcnvMQO919.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -51,
+      "y": 462,
+      "w": 419,
+      "h": 236
+     }
+    },
+    {
+     "type": "picture",
+     "x": 451,
+     "y": 374,
+     "w": 171,
+     "h": 109,
+     "z": 310,
+     "file": "media/02-jack/img/image-a819e220-d71a-4fd8-a27f-f19db7fa54e2.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 532,
+      "cropH": 339,
+      "originalW": 532,
+      "originalH": 341
+     },
+     "phone": {
+      "x": 28,
+      "y": 520,
+      "w": 101,
+      "h": 64
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 483,
+     "w": 268,
+     "h": 36,
+     "z": 302,
+     "text": "ART DIRECTION • KEY VISUAL • OOH • CAMPAIGN • PRODUCT LAUNCH • SOCIAL CONTENT",
+     "phone": {
+      "x": 28,
+      "y": 366,
+      "w": 217,
+      "h": 45
+     }
+    },
+    {
+     "type": "picture",
+     "x": 468,
+     "y": 533,
+     "w": 138,
+     "h": 62,
+     "z": 311,
+     "file": "media/02-jack/img/image-023a23c3-6e6e-4e52-944e-17b3229a1045.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 823,
+      "cropH": 370,
+      "originalW": 823,
+      "originalH": 372
+     },
+     "phone": {
+      "x": 33,
+      "y": 603,
+      "w": 90,
+      "h": 40
+     }
+    },
+    {
+     "type": "picture",
+     "x": -337,
+     "y": 765,
+     "w": 1681,
+     "h": 608,
+     "z": 318,
+     "file": "media/02-jack/img/image-d81e9da7-1c4c-40e2-b664-bb24e3fb4feb.png",
+     "crop": {
+      "cropX": 48,
+      "cropY": 243,
+      "cropW": 1850,
+      "cropH": 669,
+      "originalW": 1920,
+      "originalH": 1080
+     },
+     "phone": {
+      "x": -196,
+      "y": 794,
+      "w": 717,
+      "h": 359
+     }
+    },
+    {
+     "type": "video",
+     "x": 215,
+     "y": 875,
+     "w": 593,
+     "h": 358,
+     "z": 319,
+     "file": "media/02-jack/video/BeY5dbWHzoR1Lzh_05cPs.mp4",
+     "poster": "media/02-jack/poster/BeY5dbWHzoR1Lzh_05cPs.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 5,
+      "y": 867,
+      "w": 315,
+      "h": 190
+     }
+    },
+    {
+     "type": "picture",
+     "x": 374,
+     "y": 1433,
+     "w": 282,
+     "h": 102,
+     "z": 325,
+     "file": "media/02-jack/img/image-22215cd8-3857-4be4-8a68-a255e810921d.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 2695,
+      "cropH": 975,
+      "originalW": 2701,
+      "originalH": 975
+     },
+     "phone": {
+      "x": 22,
+      "y": 1113,
+      "w": 282,
+      "h": 102
+     }
+    },
+    {
+     "type": "picture",
+     "x": 390,
+     "y": 1450,
+     "w": 250,
+     "h": 375,
+     "z": 321,
+     "file": "media/02-jack/img/image-8edaafb7-8ce7-433c-884d-225b719fd15d.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1701,
+      "cropH": 2552,
+      "originalW": 1701,
+      "originalH": 2552
+     },
+     "phone": {
+      "x": 38,
+      "y": 1130,
+      "w": 250,
+      "h": 375
+     }
+    },
+    {
+     "type": "video",
+     "x": 23,
+     "y": 1521,
+     "w": 334,
+     "h": 188,
+     "z": 322,
+     "file": "media/02-jack/video/LD_fvFZ-X8aCT2JpXbO45.mp4",
+     "poster": "media/02-jack/poster/LD_fvFZ-X8aCT2JpXbO45.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -5,
+      "y": 1717,
+      "w": 334,
+      "h": 188
+     }
+    },
+    {
+     "type": "picture",
+     "x": 446,
+     "y": 1619,
+     "w": 146,
+     "h": 454,
+     "z": 323,
+     "file": "media/02-jack/img/image-3cfc8bcb-9753-4cfa-b86d-50001aa8c777.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 557,
+      "cropH": 1732,
+      "originalW": 557,
+      "originalH": 1732
+     },
+     "phone": {
+      "x": 94,
+      "y": 1299,
+      "w": 146,
+      "h": 454
+     }
+    },
+    {
+     "type": "video",
+     "x": 678,
+     "y": 1673,
+     "w": 326,
+     "h": 196,
+     "z": 320,
+     "file": "media/02-jack/video/gLFdd6hskVSw7ZFd4QiF-.mp4",
+     "poster": "media/02-jack/poster/gLFdd6hskVSw7ZFd4QiF-.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -16,
+      "y": 1905,
+      "w": 356,
+      "h": 214
+     }
+    },
+    {
+     "type": "picture",
+     "x": -37.5,
+     "y": 1978.5,
+     "w": 1078,
+     "h": 1713,
+     "z": 312,
+     "angle": 90,
+     "file": "media/02-jack/img/image-ab53ec6f-37d5-4cc5-88e1-c5fcc756ce48.png",
+     "crop": {
+      "cropX": 559,
+      "cropY": 0,
+      "cropW": 1053,
+      "cropH": 1673,
+      "originalW": 1920,
+      "originalH": 1673
+     },
+     "phone": {
+      "x": -403,
+      "y": 2114,
+      "w": 1102,
+      "h": 700
+     }
+    },
+    {
+     "type": "picture",
+     "x": 24,
+     "y": 2184,
+     "w": 539,
+     "h": 303,
+     "z": 315,
+     "file": "media/02-jack/img/image-06d4bb51-1536-4af3-af68-aea025d932b0.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1079,
+      "originalW": 1920,
+      "originalH": 1080
+     },
+     "phone": {
+      "x": 26,
+      "y": 2158,
+      "w": 271,
+      "h": 152
+     }
+    },
+    {
+     "type": "video",
+     "x": 506,
+     "y": 2194,
+     "w": 502,
+     "h": 282,
+     "z": 314,
+     "file": "media/02-jack/video/m1w_KPzi5kHK38NPMogJT.mp4",
+     "poster": "media/02-jack/poster/m1w_KPzi5kHK38NPMogJT.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 13,
+     "y": 2609,
+     "w": 411,
+     "h": 231,
+     "z": 316,
+     "file": "media/02-jack/video/FZloKIyfImGPAK9cPXtRp.mp4",
+     "poster": "media/02-jack/poster/FZloKIyfImGPAK9cPXtRp.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -44,
+      "y": 2347,
+      "w": 411,
+      "h": 231
+     }
+    },
+    {
+     "type": "picture",
+     "x": 411,
+     "y": 2611,
+     "w": 593,
+     "h": 334,
+     "z": 317,
+     "file": "media/02-jack/img/image-e476abc0-6cf3-4be4-9841-d264c64c08f4.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1917,
+      "cropH": 1080,
+      "originalW": 1920,
+      "originalH": 1080
+     },
+     "phone": {
+      "x": -44,
+      "y": 2597,
+      "w": 417,
+      "h": 235
+     }
+    },
+    {
+     "type": "picture",
+     "x": 315.5,
+     "y": 2629.5,
+     "w": 162,
+     "h": 503,
+     "z": 324,
+     "angle": 90,
+     "file": "media/02-jack/img/image-3cfc8bcb-9753-4cfa-b86d-50001aa8c777.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 557,
+      "cropH": 1729,
+      "originalW": 557,
+      "originalH": 1732
+     },
+     "phone": {
+      "x": -36.5,
+      "y": 2581.5,
+      "w": 162,
+      "h": 503
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 3149,
+     "w": 314,
+     "h": 393,
+     "z": 327,
+     "file": "media/02-jack/img/image-8c3cb514-77e4-4d76-a706-92e7e61ad62f.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1079,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 9,
+      "y": 3013,
+      "w": 154,
+      "h": 192
+     }
+    },
+    {
+     "type": "video",
+     "x": 355,
+     "y": 3149,
+     "w": 314,
+     "h": 393,
+     "z": 328,
+     "file": "media/02-jack/video/9ezjpHL2_i-EeXGicNkML.mp4",
+     "poster": "media/02-jack/poster/9ezjpHL2_i-EeXGicNkML.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 113,
+      "y": 3286,
+      "w": 154,
+      "h": 192
+     }
+    },
+    {
+     "type": "picture",
+     "x": 690,
+     "y": 3149,
+     "w": 315,
+     "h": 394,
+     "z": 326,
+     "file": "media/02-jack/img/image-2be9300c-813e-440a-80e9-d37a40b732f1.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1079,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 153,
+      "y": 3051,
+      "w": 154,
+      "h": 193
+     }
+    },
+    {
+     "type": "shape",
+     "x": -363,
+     "y": 3362,
+     "w": 1724,
+     "h": 2330,
+     "z": 313,
+     "shape": "rectangle",
+     "color": "#240C24",
+     "phone": {
+      "x": -205,
+      "y": 3003,
+      "w": 704,
+      "h": 2385
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 3648,
+     "w": 716,
+     "h": 475,
+     "z": 329,
+     "file": "media/02-jack/img/image-6b5942d1-9c43-46eb-8337-b4a16ac8c20d.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 4,
+      "cropW": 2304,
+      "cropH": 1529,
+      "originalW": 2304,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": -28,
+      "y": 4014,
+      "w": 384,
+      "h": 255
+     }
+    },
+    {
+     "type": "video",
+     "x": 736,
+     "y": 3649,
+     "w": 268,
+     "h": 474,
+     "z": 330,
+     "file": "media/02-jack/video/DZ9BY2vVUvoydT5tZ6ltp.mp4",
+     "poster": "media/02-jack/poster/DZ9BY2vVUvoydT5tZ6ltp.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 30,
+      "y": 3506,
+      "w": 268,
+      "h": 474
+     }
+    },
+    {
+     "type": "picture",
+     "x": 384,
+     "y": 4274,
+     "w": 272,
+     "h": 372,
+     "z": 333,
+     "file": "media/02-jack/img/image-ce0ecb8c-3b53-4cc9-bacb-985358409f1c.png",
+     "crop": {
+      "cropX": 615,
+      "cropY": 947,
+      "cropW": 1672,
+      "cropH": 2287,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": 146,
+      "y": 4376,
+      "w": 152,
+      "h": 207
+     }
+    },
+    {
+     "type": "picture",
+     "x": 730,
+     "y": 4454,
+     "w": 280,
+     "h": 372,
+     "z": 334,
+     "file": "media/02-jack/img/image-ac184474-5cb1-416a-8cff-4a7f57df2e0d.png",
+     "crop": {
+      "cropX": 553,
+      "cropY": 922,
+      "cropW": 1722,
+      "cropH": 2287,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": 170,
+      "y": 5138,
+      "w": 156,
+      "h": 207
+     }
+    },
+    {
+     "type": "picture",
+     "x": -14,
+     "y": 4478,
+     "w": 284,
+     "h": 380,
+     "z": 332,
+     "file": "media/02-jack/img/image-a996d34c-df6e-43a4-b7f6-3abc41e918bc.png",
+     "crop": {
+      "cropX": 504,
+      "cropY": 898,
+      "cropW": 1746,
+      "cropH": 2336,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": -28,
+      "y": 4910,
+      "w": 158,
+      "h": 212
+     }
+    },
+    {
+     "type": "video",
+     "x": 311,
+     "y": 4601,
+     "w": 399.41,
+     "h": 500,
+     "z": 337,
+     "file": "media/02-jack/video/6Q-VlqePqEFAXgdfhb1OP.mp4",
+     "poster": "media/02-jack/poster/6Q-VlqePqEFAXgdfhb1OP.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 30,
+      "y": 4578,
+      "w": 265,
+      "h": 332
+     }
+    },
+    {
+     "type": "picture",
+     "x": 774,
+     "y": 4837,
+     "w": 262,
+     "h": 355,
+     "z": 335,
+     "file": "media/02-jack/img/image-0e458208-6ce2-4d34-b6ea-43e951800483.png",
+     "crop": {
+      "cropX": 547,
+      "cropY": 977,
+      "cropW": 1611,
+      "cropH": 2182,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": 4,
+      "y": 4316,
+      "w": 146,
+      "h": 198
+     }
+    },
+    {
+     "type": "picture",
+     "x": 41,
+     "y": 5000,
+     "w": 270,
+     "h": 380,
+     "z": 336,
+     "file": "media/02-jack/img/image-4fad98db-5cfd-496a-89ce-1437352518e0.png",
+     "crop": {
+      "cropX": 566,
+      "cropY": 898,
+      "cropW": 1660,
+      "cropH": 2336,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": 170,
+      "y": 4926,
+      "w": 150,
+      "h": 212
+     }
+    },
+    {
+     "type": "picture",
+     "x": 418,
+     "y": 5086,
+     "w": 288,
+     "h": 354,
+     "z": 331,
+     "file": "media/02-jack/img/image-764fea6a-dfd2-4321-89bf-2570ff6e25f1.png",
+     "crop": {
+      "cropX": 492,
+      "cropY": 1082,
+      "cropW": 1771,
+      "cropH": 2177,
+      "originalW": 2730,
+      "originalH": 4096
+     },
+     "phone": {
+      "x": -10,
+      "y": 5148,
+      "w": 160,
+      "h": 197
+     }
+    }
+   ]
+  },
+  {
+   "uri": "breton",
+   "height": 5998,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#25000a",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 230,
+     "w": 225,
+     "h": 32,
+     "z": 301,
+     "file": "media/03-breton/img/image-cb3a1f52-e559-48d4-b6b1-e94fe3861b69.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 674,
+      "cropH": 96,
+      "originalW": 674,
+      "originalH": 96
+     },
+     "phone": {
+      "x": 28,
+      "y": 62,
+      "w": 169,
+      "h": 24
+     }
+    },
+    {
+     "type": "video",
+     "x": 354,
+     "y": 230,
+     "w": 650,
+     "h": 455,
+     "z": 303,
+     "file": "media/03-breton/video/8ka_6hW6qfKNQk8YGah84.mp4",
+     "poster": "media/03-breton/poster/8ka_6hW6qfKNQk8YGah84.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -1,
+      "y": 341,
+      "w": 321,
+      "h": 310
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 279,
+     "w": 270,
+     "h": 128,
+     "z": 319,
+     "text": "Breton Casa nasceu como a extensão digital de uma marca brasileira de design com mais de 50 anos de história. O projeto tinha como objetivo traduzir para o ambiente online o repertório estético e o posicionamento da Breton, criando uma linguagem visual capaz de conectar produto, fotografia e conteúdo em uma identidade consistente.",
+     "phone": {
+      "x": 28,
+      "y": 103,
+      "w": 260,
+      "h": 120
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 428,
+     "w": 262,
+     "h": 36,
+     "z": 320,
+     "text": "ART DIRECTION • BRANDING • DIGITAL EXPERIENCE • E-COMMERCE • PHOTOGRAPHY • SOCIAL CONTENT",
+     "phone": {
+      "x": 28,
+      "y": 237,
+      "w": 217,
+      "h": 45
+     }
+    },
+    {
+     "type": "video",
+     "x": 166,
+     "y": 685,
+     "w": 692,
+     "h": 390,
+     "z": 302,
+     "file": "media/03-breton/video/vRNUAS9NuptrNitOOe5iC.mp4",
+     "poster": "media/03-breton/poster/vRNUAS9NuptrNitOOe5iC.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -1,
+      "y": 651,
+      "w": 321,
+      "h": 181
+     }
+    },
+    {
+     "type": "picture",
+     "x": 335,
+     "y": 749,
+     "w": 353,
+     "h": 265,
+     "z": 305,
+     "file": "media/03-breton/img/image-b97866cf-ecd4-4e9b-a947-ef2d92581e0e.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1279,
+      "cropH": 960,
+      "originalW": 1280,
+      "originalH": 960
+     },
+     "phone": {
+      "x": 78,
+      "y": 681,
+      "w": 164,
+      "h": 123
+     }
+    },
+    {
+     "type": "picture",
+     "x": 69,
+     "y": 1074,
+     "w": 692,
+     "h": 397,
+     "z": 306,
+     "file": "media/03-breton/img/image-727bcda7-4c96-4b98-8ffa-ae9fd4999727.jpg",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 1339,
+      "cropH": 768,
+      "originalW": 1344,
+      "originalH": 768
+     },
+     "phone": {
+      "x": -1,
+      "y": 832,
+      "w": 321,
+      "h": 184
+     }
+    },
+    {
+     "type": "text",
+     "x": 711,
+     "y": 1165,
+     "w": 230,
+     "h": 16,
+     "z": 321,
+     "text": "‍",
+     "phone": {
+      "x": 28,
+      "y": 1041,
+      "w": 230,
+      "h": 16
+     }
+    },
+    {
+     "type": "text",
+     "x": 688,
+     "y": 1181,
+     "w": 314,
+     "h": 96,
+     "z": 345,
+     "text": "Essa identidade também se materializou em diferentes pontos de contato da marca. Embalagens, sacolas, ecobags e peças de papelaria foram desenvolvidas para ampliar a experiência do Breton Casa para além do digital, reforçando o universo visual da marca no contato físico com o cliente.",
+     "phone": {
+      "x": 44,
+      "y": 1041,
+      "w": 230,
+      "h": 105
+     }
+    },
+    {
+     "type": "video",
+     "x": 639,
+     "y": 1362,
+     "w": 348,
+     "h": 461,
+     "z": 308,
+     "file": "media/03-breton/video/HnyuGSHOax2M_SjK_TvYT.mp4",
+     "poster": "media/03-breton/poster/HnyuGSHOax2M_SjK_TvYT.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 1422,
+      "w": 320,
+      "h": 424
+     }
+    },
+    {
+     "type": "picture",
+     "x": 221,
+     "y": 1470,
+     "w": 418,
+     "h": 322,
+     "z": 304,
+     "file": "media/03-breton/img/image-3184a1da-bbd7-43d1-9397-147b360fdb42.png",
+     "crop": {
+      "cropX": 17,
+      "cropY": 0,
+      "cropW": 1246,
+      "cropH": 960,
+      "originalW": 1280,
+      "originalH": 960
+     },
+     "phone": {
+      "x": 0,
+      "y": 1176,
+      "w": 320,
+      "h": 246
+     }
+    },
+    {
+     "type": "picture",
+     "x": 83,
+     "y": 1792,
+     "w": 367,
+     "h": 452,
+     "z": 309,
+     "file": "media/03-breton/img/image-56bb1324-bbf7-4807-a564-c2b8b1e5455f.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 137,
+      "cropW": 1024,
+      "cropH": 1261,
+      "originalW": 1024,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": 0,
+      "y": 2139,
+      "w": 320,
+      "h": 394
+     }
+    },
+    {
+     "type": "picture",
+     "x": 449,
+     "y": 1792,
+     "w": 492,
+     "h": 451,
+     "z": 307,
+     "file": "media/03-breton/img/image-67fb72bc-4683-4999-b23f-0fa8e13ebb1c.png",
+     "crop": {
+      "cropX": 116,
+      "cropY": 0,
+      "cropW": 1047,
+      "cropH": 960,
+      "originalW": 1280,
+      "originalH": 960
+     },
+     "phone": {
+      "x": 0,
+      "y": 1846,
+      "w": 320,
+      "h": 293
+     }
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 2289,
+     "w": 314,
+     "h": 96,
+     "z": 323,
+     "text": "No ambiente digital, o e-commerce foi desenhado como o principal ponto de contato do projeto. A plataforma foi pensada para valorizar materiais, texturas e detalhes dos produtos, com páginas que apresentassem as peças de forma clara e elegante, aproximando a experiência online da atmosfera das lojas da marca.",
+     "phone": {
+      "x": 28,
+      "y": 2565,
+      "w": 230,
+      "h": 120
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 2439,
+     "w": 984,
+     "h": 498,
+     "z": 324,
+     "file": "media/03-breton/img/image-f6580c3e-f621-49b5-b554-cb11e36c4a55.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 123,
+      "cropW": 1536,
+      "cropH": 777,
+      "originalW": 1536,
+      "originalH": 1024
+     },
+     "phone": {
+      "x": 0,
+      "y": 2719,
+      "w": 320,
+      "h": 390
+     }
+    },
+    {
+     "type": "video",
+     "x": 186,
+     "y": 2519,
+     "w": 652,
+     "h": 337,
+     "z": 325,
+     "file": "media/03-breton/video/UiMvqTKlqvjw0SuYHCNDm.mp4",
+     "poster": "media/03-breton/poster/UiMvqTKlqvjw0SuYHCNDm.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 4,
+      "y": 2834,
+      "w": 311,
+      "h": 160
+     }
+    },
+    {
+     "type": "picture",
+     "x": -438,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 328,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-0912fea5-81a7-4528-bc3b-bd887e6b466a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": -250,
+      "y": 3144,
+      "w": 254,
+      "h": 155
+     }
+    },
+    {
+     "type": "picture",
+     "x": 54,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 326,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-d1de550a-ae22-479d-8fb0-e874464a3b98.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 10,
+      "y": 3144,
+      "w": 254,
+      "h": 155
+     }
+    },
+    {
+     "type": "picture",
+     "x": 546,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 327,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-0d798323-540a-46bc-8f18-c172bbe258fe.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 59,
+      "y": 3307,
+      "w": 254,
+      "h": 155
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1037,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 331,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-0912fea5-81a7-4528-bc3b-bd887e6b466a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 581,
+      "y": 3307,
+      "w": 254,
+      "h": 155
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1529,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 329,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-d1de550a-ae22-479d-8fb0-e874464a3b98.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 2021,
+     "y": 2955,
+     "w": 480,
+     "h": 293,
+     "z": 330,
+     "animation": [
+      {
+       "UUID": "bbb54d21-46ac-4e71-8511-1759129f31ef",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": [
+          0.5,
+          -0.03,
+          0.9,
+          1
+         ],
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -1132,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-0d798323-540a-46bc-8f18-c172bbe258fe.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -1394,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 340,
+     "animation": [
+      {
+       "UUID": "38f6b330-bf87-4ecd-9979-4d7c45a4248b",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-52ba1fd1-e613-47b4-9fc4-3626f1ef3a1b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -899,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 339,
+     "animation": [
+      {
+       "UUID": "75fc7fba-ec85-40d8-abcf-5fb37c66cefe",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-6f31d042-2e89-480b-97d8-c7562759582f.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -407,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 338,
+     "animation": [
+      {
+       "UUID": "ead5fab7-1494-46ac-a7ed-c91a87a98440",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-873d7ead-acf2-47e0-82f7-2428fd0e7e17.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": -466,
+      "y": 3471,
+      "w": 257,
+      "h": 157
+     }
+    },
+    {
+     "type": "picture",
+     "x": 84,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 336,
+     "animation": [
+      {
+       "UUID": "ead5fab7-1494-46ac-a7ed-c91a87a98440",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-52ba1fd1-e613-47b4-9fc4-3626f1ef3a1b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": -201,
+      "y": 3471,
+      "w": 257,
+      "h": 157
+     }
+    },
+    {
+     "type": "picture",
+     "x": 576,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 335,
+     "animation": [
+      {
+       "UUID": "ead5fab7-1494-46ac-a7ed-c91a87a98440",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-6f31d042-2e89-480b-97d8-c7562759582f.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 63,
+      "y": 3471,
+      "w": 257,
+      "h": 157
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1068,
+     "y": 3260,
+     "w": 480,
+     "h": 293,
+     "z": 337,
+     "animation": [
+      {
+       "UUID": "ead5fab7-1494-46ac-a7ed-c91a87a98440",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 931,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/03-breton/img/image-873d7ead-acf2-47e0-82f7-2428fd0e7e17.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 320,
+      "y": 3307,
+      "w": 254,
+      "h": 155
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 3570,
+     "w": 984,
+     "h": 498,
+     "z": 332,
+     "file": "media/03-breton/img/image-c0f5b4e9-4b48-4c22-aaa7-57f0b301088b.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 123.3170731707317,
+      "cropW": 1536,
+      "cropH": 777.3658536585366,
+      "originalW": 1536,
+      "originalH": 1024
+     },
+     "phone": {
+      "x": 0,
+      "y": 3833,
+      "w": 320,
+      "h": 382
+     }
+    },
+    {
+     "type": "picture",
+     "x": 232,
+     "y": 3648,
+     "w": 560,
+     "h": 342,
+     "z": 333,
+     "file": "media/03-breton/img/image-706ee3b1-b383-4032-9cdc-18ccc599adf5.png",
+     "crop": {
+      "cropX": 0.4678362573099548,
+      "cropY": 0,
+      "cropW": 1919.06432748538,
+      "cropH": 1172,
+      "originalW": 1920,
+      "originalH": 1172
+     },
+     "phone": {
+      "x": 8,
+      "y": 3931,
+      "w": 304,
+      "h": 185
+     }
+    },
+    {
+     "type": "video",
+     "x": 476,
+     "y": 3648,
+     "w": 316,
+     "h": 342,
+     "z": 334,
+     "file": "media/03-breton/video/B_TsKjs06j989FGI5y6iE.mp4",
+     "poster": "media/03-breton/poster/B_TsKjs06j989FGI5y6iE.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 142,
+      "y": 3931,
+      "w": 170,
+      "h": 185
+     }
+    },
+    {
+     "type": "text",
+     "x": 606,
+     "y": 4134,
+     "w": 335,
+     "h": 64,
+     "z": 322,
+     "text": "Nas redes sociais, especialmente no Instagram, o desafio era construir uma presença visual capaz de traduzir esse universo de forma contemporânea. A organização do feed buscava equilíbrio entre produto, ambientação e conteúdo.",
+     "phone": {
+      "x": 68,
+      "y": 4235,
+      "w": 230,
+      "h": 84
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 4262,
+     "w": 286,
+     "h": 508,
+     "z": 310,
+     "file": "media/03-breton/video/2z_97bR4264v8Y8QAHbFg.mp4",
+     "poster": "media/03-breton/poster/2z_97bR4264v8Y8QAHbFg.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 2,
+      "y": 4347,
+      "w": 318,
+      "h": 568
+     }
+    },
+    {
+     "type": "picture",
+     "x": 369,
+     "y": 4262,
+     "w": 290,
+     "h": 508,
+     "z": 311,
+     "file": "media/03-breton/img/image-58335fbe-9db6-4ab7-b9d4-2ae622ef6528.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 14,
+      "cropW": 1080,
+      "cropH": 1892,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 1,
+      "y": 4915,
+      "w": 160,
+      "h": 283
+     }
+    },
+    {
+     "type": "picture",
+     "x": 657,
+     "y": 4262,
+     "w": 284,
+     "h": 508,
+     "z": 312,
+     "file": "media/03-breton/img/image-4d030d87-0ac0-45aa-8986-d257fc24ec6e.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 1073,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 0,
+      "y": 5759,
+      "w": 161,
+      "h": 281
+     }
+    },
+    {
+     "type": "picture",
+     "x": 656,
+     "y": 4769,
+     "w": 285,
+     "h": 510,
+     "z": 315,
+     "file": "media/03-breton/img/image-dc35e15d-6f81-404f-984f-c1976ff46458.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 0,
+      "cropW": 1073,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 161,
+      "y": 5198,
+      "w": 159,
+      "h": 284
+     }
+    },
+    {
+     "type": "picture",
+     "x": 83,
+     "y": 4770,
+     "w": 284,
+     "h": 509,
+     "z": 313,
+     "file": "media/03-breton/img/image-0e5d7fc1-4c3d-44b1-a735-0c18f08542f0.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 0,
+      "cropW": 1071,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 161,
+      "y": 4915,
+      "w": 159,
+      "h": 286
+     }
+    },
+    {
+     "type": "video",
+     "x": 367,
+     "y": 4770,
+     "w": 290,
+     "h": 509,
+     "z": 314,
+     "file": "media/03-breton/video/wPzcAV79s3Tp1X3Atc7t6.mp4",
+     "poster": "media/03-breton/poster/wPzcAV79s3Tp1X3Atc7t6.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 5198,
+      "w": 162,
+      "h": 283
+     }
+    },
+    {
+     "type": "picture",
+     "x": 83,
+     "y": 5279,
+     "w": 284,
+     "h": 500,
+     "z": 317,
+     "file": "media/03-breton/img/image-07ea20b2-a4dd-40a1-bbfc-fb32cd6401ca.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 9,
+      "cropW": 1080,
+      "cropH": 1901,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 161,
+      "y": 5759,
+      "w": 159,
+      "h": 281
+     }
+    },
+    {
+     "type": "picture",
+     "x": 367,
+     "y": 5279,
+     "w": 289,
+     "h": 500,
+     "z": 316,
+     "file": "media/03-breton/img/image-4b643a70-1c87-4e71-9a94-7eefa251d8dc.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 30,
+      "cropW": 1076,
+      "cropH": 1862,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 0,
+      "y": 5480,
+      "w": 161,
+      "h": 279
+     }
+    },
+    {
+     "type": "picture",
+     "x": 656,
+     "y": 5279,
+     "w": 286,
+     "h": 500,
+     "z": 318,
+     "file": "media/03-breton/img/image-f34f1856-70d9-4fe7-a0f3-7bb800e5219a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 16,
+      "cropW": 1080,
+      "cropH": 1888,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 161,
+      "y": 5480,
+      "w": 159,
+      "h": 279
+     }
+    }
+   ]
+  },
+  {
+   "uri": "beyoung",
+   "height": 6379,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#269d85",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 606,
+     "y": 209,
+     "w": 179,
+     "h": 232,
+     "z": 303,
+     "animation": [
+      {
+       "UUID": "c538e055-2ac0-4888-8665-aaa54ec16607",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -9,
+         "dy": 90
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-d8562e29-f541-45db-ae1f-bb2d578fdbae.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 836,
+      "cropH": 1084,
+      "originalW": 840,
+      "originalH": 1084
+     },
+     "phone": {
+      "x": 177,
+      "y": 42,
+      "w": 140,
+      "h": 171
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 240,
+     "w": 215,
+     "h": 20,
+     "z": 321,
+     "file": "media/04-beyoung/img/image-f431abbd-8745-46b4-9151-2260ebf8afc3.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 750,
+      "cropH": 70,
+      "originalW": 750,
+      "originalH": 73
+     },
+     "phone": {
+      "x": 43,
+      "y": 87,
+      "w": 164,
+      "h": 16
+     }
+    },
+    {
+     "type": "picture",
+     "x": 354,
+     "y": 240,
+     "w": 316,
+     "h": 228,
+     "z": 302,
+     "file": "media/04-beyoung/img/image-54476079-0a3f-46b6-bb6a-5a0f1da4bc7c.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 1677,
+      "cropH": 1210,
+      "originalW": 1684,
+      "originalH": 1210
+     },
+     "phone": {
+      "x": 43,
+      "y": 129,
+      "w": 227,
+      "h": 164
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 281,
+     "w": 260,
+     "h": 112,
+     "z": 319,
+     "text": "O lançamento da linha Hydra da Beyoung partiu da ideia de traduzir hidratação e frescor em uma linguagem visual leve e luminosa. A partir desse conceito, desenvolvi o key visual da campanha e a identidade aplicada às redes sociais da marca, criando uma narrativa visual consistente para o lançamento da linha.",
+     "phone": {
+      "x": 36,
+      "y": 327,
+      "w": 248,
+      "h": 105
+     }
+    },
+    {
+     "type": "picture",
+     "x": 616,
+     "y": 291,
+     "w": 256,
+     "h": 250,
+     "z": 301,
+     "file": "media/04-beyoung/img/image-2ea14863-aa78-4d8e-8082-68d52f87fad2.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1203,
+      "cropH": 1175,
+      "originalW": 1203,
+      "originalH": 1177
+     },
+     "phone": {
+      "x": 191,
+      "y": 42,
+      "w": 202,
+      "h": 183
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 413,
+     "w": 262,
+     "h": 28,
+     "z": 320,
+     "text": "ART DIRECTION • KEY VISUAL • SOCIAL CONTENT• DIGITAL CAMPAIGN",
+     "phone": {
+      "x": 36,
+      "y": 444,
+      "w": 259,
+      "h": 28
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 541,
+     "w": 286,
+     "h": 509,
+     "z": 306,
+     "file": "media/04-beyoung/video/zSDvUVLtjC4TzC1U18LJi.mp4",
+     "poster": "media/04-beyoung/poster/zSDvUVLtjC4TzC1U18LJi.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -1,
+      "y": 531,
+      "w": 107,
+      "h": 190
+     }
+    },
+    {
+     "type": "picture",
+     "x": 369,
+     "y": 541,
+     "w": 287,
+     "h": 509,
+     "z": 308,
+     "file": "media/04-beyoung/img/image-9d18b771-9b8e-48ad-95c5-e96787856a89.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 1080,
+      "cropH": 1915,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 106,
+      "y": 531,
+      "w": 107,
+      "h": 190
+     }
+    },
+    {
+     "type": "picture",
+     "x": 654,
+     "y": 541,
+     "w": 287,
+     "h": 509,
+     "z": 307,
+     "file": "media/04-beyoung/img/image-f1f5a758-b7d2-4d45-9b5e-98b599691936.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 1080,
+      "cropH": 1915,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 213,
+      "y": 531,
+      "w": 107,
+      "h": 190
+     }
+    },
+    {
+     "type": "picture",
+     "x": 327,
+     "y": 1104,
+     "w": 531,
+     "h": 355,
+     "z": 305,
+     "file": "media/04-beyoung/img/image-8e9b7975-4c0b-4eeb-921b-f514ac638279.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1762,
+      "cropH": 1178,
+      "originalW": 1764,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 9,
+      "y": 739,
+      "w": 299,
+      "h": 200
+     }
+    },
+    {
+     "type": "video",
+     "x": 166,
+     "y": 1180,
+     "w": 194,
+     "h": 347,
+     "z": 304,
+     "animation": [
+      {
+       "UUID": "cdb3795f-3a81-424c-8ca6-4c634fbbdff9",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_bezier": false
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/video/uQZJ0pGJJYAHtvrIg37ce.mp4",
+     "poster": "media/04-beyoung/poster/uQZJ0pGJJYAHtvrIg37ce.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 181,
+      "y": 902,
+      "w": 109,
+      "h": 196
+     }
+    },
+    {
+     "type": "picture",
+     "x": 483.39,
+     "y": 1345.07,
+     "w": 271,
+     "h": 265,
+     "z": 318,
+     "angle": 27,
+     "file": "media/04-beyoung/img/image-2ea14863-aa78-4d8e-8082-68d52f87fad2.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1203,
+      "cropH": 1176,
+      "originalW": 1203,
+      "originalH": 1177
+     },
+     "phone": {
+      "x": 96.26,
+      "y": 871.66,
+      "w": 153,
+      "h": 148
+     }
+    },
+    {
+     "type": "picture",
+     "x": 324,
+     "y": 1595,
+     "w": 534,
+     "h": 356,
+     "z": 311,
+     "file": "media/04-beyoung/img/image-f0c0a31e-2a32-4b36-aae8-c22155c5b2c1.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1764,
+      "cropH": 1176,
+      "originalW": 1764,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 9,
+      "y": 1116,
+      "w": 299,
+      "h": 199
+     }
+    },
+    {
+     "type": "video",
+     "x": 166,
+     "y": 1678,
+     "w": 197,
+     "h": 351,
+     "z": 309,
+     "file": "media/04-beyoung/video/bBac7StRFr9MPBrSuO9KH.mp4",
+     "poster": "media/04-beyoung/poster/bBac7StRFr9MPBrSuO9KH.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 40,
+      "y": 959,
+      "w": 110,
+      "h": 196
+     }
+    },
+    {
+     "type": "picture",
+     "x": 48.58,
+     "y": 1872.38,
+     "w": 170,
+     "h": 225,
+     "z": 310,
+     "angle": 155,
+     "file": "media/04-beyoung/img/image-8c20d45c-60b2-4e55-9525-cca80cf6d4da.png",
+     "crop": {
+      "cropX": 609,
+      "cropY": 685,
+      "cropW": 1095,
+      "cropH": 1449,
+      "originalW": 2306,
+      "originalH": 2769
+     },
+     "phone": {
+      "x": -31.75,
+      "y": 1035.45,
+      "w": 95,
+      "h": 126.12
+     }
+    },
+    {
+     "type": "video",
+     "x": 632,
+     "y": 2019,
+     "w": 199,
+     "h": 354,
+     "z": 315,
+     "file": "media/04-beyoung/video/S13Zj8vIzCLuMFCUgyjie.mp4",
+     "poster": "media/04-beyoung/poster/S13Zj8vIzCLuMFCUgyjie.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 181,
+      "y": 1332,
+      "w": 110,
+      "h": 196
+     }
+    },
+    {
+     "type": "picture",
+     "x": 112,
+     "y": 2123,
+     "w": 531,
+     "h": 355,
+     "z": 316,
+     "file": "media/04-beyoung/img/image-19eee239-66ab-472c-b0c1-30320f0fdc17.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1762,
+      "cropH": 1178,
+      "originalW": 1764,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 9,
+      "y": 1478,
+      "w": 299,
+      "h": 200
+     }
+    },
+    {
+     "type": "picture",
+     "x": 762.43,
+     "y": 2193.67,
+     "w": 187,
+     "h": 326.99,
+     "z": 317,
+     "angle": -3,
+     "file": "media/04-beyoung/img/image-dabb419d-2075-46e1-b487-b43b6fe6dccc.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 4,
+      "cropW": 1770,
+      "cropH": 3095,
+      "originalW": 1770,
+      "originalH": 3104
+     },
+     "phone": {
+      "x": 111.23,
+      "y": 1364.17,
+      "w": 93.12,
+      "h": 163
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 2589,
+     "w": 274,
+     "h": 487,
+     "z": 312,
+     "file": "media/04-beyoung/video/KIic8Q7wjMHM44-4e9Lqu.mp4",
+     "poster": "media/04-beyoung/poster/KIic8Q7wjMHM44-4e9Lqu.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 373,
+     "y": 2589,
+     "w": 274,
+     "h": 488,
+     "z": 313,
+     "file": "media/04-beyoung/img/image-741b0ccf-9aa6-4832-a0e8-09bbba79c917.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1078,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 163,
+      "y": 1695,
+      "w": 157,
+      "h": 286
+     }
+    },
+    {
+     "type": "video",
+     "x": 647,
+     "y": 2589,
+     "w": 274,
+     "h": 487,
+     "z": 314,
+     "file": "media/04-beyoung/video/eFQIuWepsaUE_oDhC7PJ9.mp4",
+     "poster": "media/04-beyoung/poster/eFQIuWepsaUE_oDhC7PJ9.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "shape",
+     "x": -2516,
+     "y": 3179,
+     "w": 6056,
+     "h": 3269,
+     "z": 325,
+     "shape": "rectangle",
+     "color": "#000000",
+     "phone": {
+      "x": -48,
+      "y": 1942,
+      "w": 416,
+      "h": 4659
+     }
+    },
+    {
+     "type": "picture",
+     "x": 639.75,
+     "y": 3251.2,
+     "w": 123,
+     "h": 277,
+     "z": 328,
+     "angle": -15,
+     "animation": [
+      {
+       "UUID": "0751ad4f-561a-43fe-9c81-cd5d2e9b5ab1",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": -27
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-f511576d-b881-44e8-ae77-1b5cdc292d62.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 1411,
+      "cropH": 3178,
+      "originalW": 1411,
+      "originalH": 3181
+     },
+     "phone": {
+      "x": 259.83,
+      "y": 1968.47,
+      "w": 83,
+      "h": 186.45
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 3354,
+     "w": 215,
+     "h": 20,
+     "z": 352,
+     "file": "media/04-beyoung/img/image-f431abbd-8745-46b4-9151-2260ebf8afc3.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 750,
+      "cropH": 70,
+      "originalW": 750,
+      "originalH": 73
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 355,
+     "y": 3354,
+     "w": 314,
+     "h": 167,
+     "z": 326,
+     "file": "media/04-beyoung/img/image-0d72db21-47d5-41a0-a579-41b1bce07724.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 2730,
+      "cropH": 1452,
+      "originalW": 2730,
+      "originalH": 1453
+     },
+     "phone": {
+      "x": 34,
+      "y": 2014,
+      "w": 254,
+      "h": 135
+     }
+    },
+    {
+     "type": "picture",
+     "x": 328.23,
+     "y": 3358.95,
+     "w": 213,
+     "h": 318,
+     "z": 327,
+     "angle": 150,
+     "animation": [
+      {
+       "UUID": "b1d0eb6e-4f5c-4d18-bb61-3777d51188c7",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -13,
+         "dy": 13
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-d6c8ce99-85d9-4ad9-a1af-fa675915b9fd.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 4,
+      "cropW": 2931,
+      "cropH": 4376,
+      "originalW": 2931,
+      "originalH": 4384
+     },
+     "phone": {
+      "x": 21.93,
+      "y": 2032.38,
+      "w": 130,
+      "h": 194
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 3401,
+     "w": 274,
+     "h": 112,
+     "z": 350,
+     "text": "A direção de arte parte da ideia de um novo olhar sobre a beleza, posicionando a marca como pioneira na categoria de cuidados para cílios e sobrancelhas no Brasil. A narrativa visual explora proximidade, textura e expressão para construir uma linguagem contemporânea para o território de lash care.",
+     "phone": {
+      "x": 27,
+      "y": 2233,
+      "w": 274,
+      "h": 112
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 3539,
+     "w": 242,
+     "h": 28,
+     "z": 351,
+     "text": "ART DIRECTION • KEY VISUAL • CAMPAIGN • BEAUTY • SOCIAL MEDIA • DIGITAL DESIGN",
+     "phone": {
+      "x": 27,
+      "y": 2363,
+      "w": 245,
+      "h": 28
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 3671,
+     "w": 291,
+     "h": 479,
+     "z": 331,
+     "file": "media/04-beyoung/video/fAmKu1526StbHoaeVfrB7.mp4",
+     "poster": "media/04-beyoung/poster/fAmKu1526StbHoaeVfrB7.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 1,
+      "y": 3022,
+      "w": 164,
+      "h": 270
+     }
+    },
+    {
+     "type": "picture",
+     "x": 374,
+     "y": 3671,
+     "w": 277,
+     "h": 479,
+     "z": 329,
+     "file": "media/04-beyoung/img/image-90d75201-bb7b-4307-a992-904f72e4dca5.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 26,
+      "cropW": 1080,
+      "cropH": 1868,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 164,
+      "y": 3022,
+      "w": 156,
+      "h": 270
+     }
+    },
+    {
+     "type": "video",
+     "x": 650,
+     "y": 3671,
+     "w": 291,
+     "h": 479,
+     "z": 330,
+     "file": "media/04-beyoung/video/X5DG3Tnmupz_9zpVPGYhM.mp4",
+     "poster": "media/04-beyoung/poster/X5DG3Tnmupz_9zpVPGYhM.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 1,
+      "y": 2449,
+      "w": 320,
+      "h": 573
+     }
+    },
+    {
+     "type": "picture",
+     "x": 166,
+     "y": 4205,
+     "w": 253,
+     "h": 309,
+     "z": 335,
+     "file": "media/04-beyoung/img/image-a24bf28d-b465-4b25-bfc6-2b57ba2b217e.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 965,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": -5,
+      "y": 3319,
+      "w": 174,
+      "h": 213
+     }
+    },
+    {
+     "type": "picture",
+     "x": 411,
+     "y": 4219,
+     "w": 223,
+     "h": 278,
+     "z": 333,
+     "file": "media/04-beyoung/img/image-c62bd8cd-14e8-4185-ada6-e1cbe637839d.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 854,
+      "cropH": 1065,
+      "originalW": 854,
+      "originalH": 1067
+     },
+     "phone": {
+      "x": 164,
+      "y": 3328,
+      "w": 154,
+      "h": 192
+     }
+    },
+    {
+     "type": "picture",
+     "x": 635,
+     "y": 4219,
+     "w": 223,
+     "h": 278,
+     "z": 334,
+     "file": "media/04-beyoung/img/image-276ef89d-bd85-45d3-9b54-b2097be95c55.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 854,
+      "cropH": 1065,
+      "originalW": 854,
+      "originalH": 1067
+     },
+     "phone": {
+      "x": 38,
+      "y": 3532,
+      "w": 244,
+      "h": 304
+     }
+    },
+    {
+     "type": "video",
+     "x": 422,
+     "y": 4563,
+     "w": 161,
+     "h": 287,
+     "z": 337,
+     "file": "media/04-beyoung/video/YMr_Jc1Yfw7cgG9BIi4pZ.mp4",
+     "poster": "media/04-beyoung/poster/YMr_Jc1Yfw7cgG9BIi4pZ.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 148,
+      "y": 3851,
+      "w": 132,
+      "h": 235
+     }
+    },
+    {
+     "type": "video",
+     "x": 205,
+     "y": 4664,
+     "w": 161,
+     "h": 287,
+     "z": 336,
+     "file": "media/04-beyoung/video/fASr7peZ2-Jy7hwy_br9s.mp4",
+     "poster": "media/04-beyoung/poster/fASr7peZ2-Jy7hwy_br9s.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -4,
+      "y": 3974,
+      "w": 132,
+      "h": 235
+     }
+    },
+    {
+     "type": "video",
+     "x": 645,
+     "y": 4664,
+     "w": 161,
+     "h": 287,
+     "z": 338,
+     "file": "media/04-beyoung/video/v9oPeHZAljic6Pz1l2E9Z.mp4",
+     "poster": "media/04-beyoung/poster/v9oPeHZAljic6Pz1l2E9Z.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 188,
+      "y": 4116,
+      "w": 132,
+      "h": 235
+     }
+    },
+    {
+     "type": "picture",
+     "x": 103,
+     "y": 4717,
+     "w": 818,
+     "h": 156,
+     "z": 332,
+     "file": "media/04-beyoung/img/image-d1e0b73f-78cd-479c-94fc-9c55d08b008d.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 2742,
+      "cropH": 523,
+      "originalW": 2746,
+      "originalH": 523
+     },
+     "phone": {
+      "x": -2,
+      "y": 3973,
+      "w": 324,
+      "h": 62
+     }
+    },
+    {
+     "type": "picture",
+     "x": 166,
+     "y": 5001,
+     "w": 253,
+     "h": 309,
+     "z": 341,
+     "file": "media/04-beyoung/img/image-31c9bed4-07ca-4bb2-9186-03ec63b69f6d.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 965,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": -4,
+      "y": 4388,
+      "w": 179,
+      "h": 219
+     }
+    },
+    {
+     "type": "picture",
+     "x": 411,
+     "y": 5014,
+     "w": 223,
+     "h": 280,
+     "z": 340,
+     "file": "media/04-beyoung/img/image-4c8b1b5c-91ca-41b6-a692-ec80bafdc23c.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 850,
+      "cropH": 1067,
+      "originalW": 854,
+      "originalH": 1067
+     },
+     "phone": {
+      "x": 34,
+      "y": 4607,
+      "w": 252,
+      "h": 315
+     }
+    },
+    {
+     "type": "picture",
+     "x": 635,
+     "y": 5014,
+     "w": 223,
+     "h": 280,
+     "z": 339,
+     "file": "media/04-beyoung/img/image-22e4cbed-ba6f-42b5-a64a-1d4f642579fa.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 850,
+      "cropH": 1067,
+      "originalW": 854,
+      "originalH": 1067
+     },
+     "phone": {
+      "x": 163,
+      "y": 4400,
+      "w": 155,
+      "h": 195
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 5370,
+     "w": 291,
+     "h": 479,
+     "z": 345,
+     "file": "media/04-beyoung/video/eEhc_GNjI2XYGW7riBoCT.mp4",
+     "poster": "media/04-beyoung/poster/eEhc_GNjI2XYGW7riBoCT.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 4932,
+      "w": 320,
+      "h": 527
+     }
+    },
+    {
+     "type": "picture",
+     "x": 373,
+     "y": 5370,
+     "w": 277,
+     "h": 479,
+     "z": 342,
+     "file": "media/04-beyoung/img/image-c5e02713-cc92-4173-8963-1c5809920fe1.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 28,
+      "cropW": 1078,
+      "cropH": 1865,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 0,
+      "y": 5459,
+      "w": 156,
+      "h": 270
+     }
+    },
+    {
+     "type": "picture",
+     "x": 650,
+     "y": 5370,
+     "w": 291,
+     "h": 479,
+     "z": 343,
+     "file": "media/04-beyoung/img/image-493dbace-4a7b-4fbb-8fdd-7490344f43a5.png",
+     "crop": {
+      "cropX": 294,
+      "cropY": 0,
+      "cropW": 1298,
+      "cropH": 2136,
+      "originalW": 1885,
+      "originalH": 2136
+     },
+     "phone": {
+      "x": 156,
+      "y": 5459,
+      "w": 164,
+      "h": 270
+     }
+    },
+    {
+     "type": "picture",
+     "x": 416,
+     "y": 5904.6,
+     "w": 245,
+     "h": 298,
+     "z": 346,
+     "angle": 8,
+     "animation": [
+      {
+       "UUID": "74a2ae8e-1307-40e5-8c19-a95722fd9b7d",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 462,
+         "dy": 12
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-036fbc5b-51ed-4a07-8ef6-87170f00ac99.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 965,
+      "cropH": 1174,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 89.66,
+      "y": 5779.16,
+      "w": 191,
+      "h": 232
+     }
+    },
+    {
+     "type": "picture",
+     "x": 407,
+     "y": 5906.6,
+     "w": 242,
+     "h": 296,
+     "z": 347,
+     "angle": -2,
+     "animation": [
+      {
+       "UUID": "b13f302d-a6d4-4503-a348-9c613da202a3",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -501,
+         "dy": 18
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-6cb4f61f-8d7a-41d2-82a8-5c37c1a86bd1.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 963,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 82.66,
+      "y": 5820.16,
+      "w": 188,
+      "h": 230
+     }
+    },
+    {
+     "type": "picture",
+     "x": 369,
+     "y": 5915.6,
+     "w": 248,
+     "h": 303,
+     "z": 344,
+     "animation": [
+      {
+       "UUID": "8be613a4-6aa0-4ae4-8320-b4ebdfc51cd2",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 289,
+         "dy": -15
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-c8bc9ceb-fad0-467d-9c31-0e54d6a8a428.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 964,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 52.66,
+      "y": 5827.16,
+      "w": 193,
+      "h": 236
+     }
+    },
+    {
+     "type": "picture",
+     "x": 368,
+     "y": 5916.6,
+     "w": 246,
+     "h": 302,
+     "z": 348,
+     "angle": -11,
+     "animation": [
+      {
+       "UUID": "8279b5df-4a00-4bab-b2b1-8ea03ba87c63",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.8,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -202,
+         "dy": 9
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/04-beyoung/img/image-562001af-7ce1-4941-a03b-4b87d3bf671c.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 960,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 44.66,
+      "y": 5827.16,
+      "w": 192,
+      "h": 235
+     }
+    },
+    {
+     "type": "picture",
+     "x": 371,
+     "y": 5916.6,
+     "w": 246,
+     "h": 302,
+     "z": 349,
+     "angle": 6,
+     "file": "media/04-beyoung/img/image-47e68a33-a772-4a45-8c4f-1d1adee23ccf.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 960,
+      "cropH": 1178,
+      "originalW": 965,
+      "originalH": 1178
+     },
+     "phone": {
+      "x": 53.66,
+      "y": 5828.16,
+      "w": 192,
+      "h": 235
+     }
+    }
+   ]
+  },
+  {
+   "uri": "loccitanebresil",
+   "height": 7153,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#a41c31",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "text",
+     "x": 896,
+     "y": 212,
+     "w": 108,
+     "h": 22,
+     "z": 322,
+     "text": "episódio 1",
+     "phone": {
+      "x": 184,
+      "y": 441,
+      "w": 108,
+      "h": 22
+     }
+    },
+    {
+     "type": "video",
+     "x": 354,
+     "y": 243,
+     "w": 650,
+     "h": 304,
+     "z": 302,
+     "file": "media/05-loccitanebresil/video/nm6sISDjPSLY1-rtOhIwY.mp4",
+     "poster": "media/05-loccitanebresil/poster/nm6sISDjPSLY1-rtOhIwY.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -2,
+      "y": 463,
+      "w": 322,
+      "h": 304
+     }
+    },
+    {
+     "type": "picture",
+     "x": 21,
+     "y": 245,
+     "w": 213,
+     "h": 47,
+     "z": 301,
+     "file": "media/05-loccitanebresil/img/image-126d16a0-e07b-4a89-a0e5-8997ed866545.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 5887,
+      "cropH": 1299,
+      "originalW": 5888,
+      "originalH": 1300
+     },
+     "phone": {
+      "x": 67,
+      "y": 102,
+      "w": 181,
+      "h": 40
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 319,
+     "w": 287,
+     "h": 128,
+     "z": 320,
+     "text": "A fragrância Brésil, nasce do encontro entre os campos floridos do sul da França e os cheiros\ne sotaques do Brasil. Inspirada por diferentes paisagens e histórias do país, a campanha constrói uma narrativa sensorial em torno do perfume.\nA partir desse universo, desenvolvi a direção de arte e os desdobramentos visuais da campanha para as redes sociais da marca.",
+     "phone": {
+      "x": 18,
+      "y": 186,
+      "w": 287,
+      "h": 128
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 462,
+     "w": 202,
+     "h": 28,
+     "z": 321,
+     "text": "ART DIRECTION • DIGITAL CAMPAIGN • SOCIAL CONTENT • BEAUTY",
+     "phone": {
+      "x": 18,
+      "y": 329,
+      "w": 202,
+      "h": 28
+     }
+    },
+    {
+     "type": "picture",
+     "x": 766,
+     "y": 504,
+     "w": 238,
+     "h": 423,
+     "z": 305,
+     "file": "media/05-loccitanebresil/img/image-c4f2ee32-8846-473e-9e10-0c320673698e.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1919,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": -3,
+      "y": 767,
+      "w": 323,
+      "h": 565
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 547,
+     "w": 496,
+     "h": 311,
+     "z": 304,
+     "file": "media/05-loccitanebresil/img/image-d952d003-5afa-4e67-85a4-328cd6ff4236.jpg",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 2153,
+      "cropH": 1350,
+      "originalW": 2156,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 86,
+      "y": 1332,
+      "w": 451,
+      "h": 282
+     }
+    },
+    {
+     "type": "picture",
+     "x": 516,
+     "y": 547,
+     "w": 250,
+     "h": 311,
+     "z": 303,
+     "file": "media/05-loccitanebresil/img/image-6354920b-d930-4230-8982-0eb7b990f669.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 3,
+      "cropW": 1080,
+      "cropH": 1344,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 537,
+      "y": 1332,
+      "w": 227,
+      "h": 282
+     }
+    },
+    {
+     "type": "text",
+     "x": 115,
+     "y": 970,
+     "w": 108,
+     "h": 22,
+     "z": 324,
+     "text": "episódio 2",
+     "phone": {
+      "x": 23,
+      "y": 1657,
+      "w": 108,
+      "h": 22
+     }
+    },
+    {
+     "type": "video",
+     "x": 115,
+     "y": 1001,
+     "w": 651,
+     "h": 306,
+     "z": 306,
+     "file": "media/05-loccitanebresil/video/DKXhcdalX8MgsBdC5WArA.mp4",
+     "poster": "media/05-loccitanebresil/poster/DKXhcdalX8MgsBdC5WArA.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 1679,
+      "w": 320,
+      "h": 306
+     }
+    },
+    {
+     "type": "video",
+     "x": 764,
+     "y": 1074,
+     "w": 240,
+     "h": 425,
+     "z": 307,
+     "file": "media/05-loccitanebresil/video/QHT2IsrwL7JlOEytt3SPC.mp4",
+     "poster": "media/05-loccitanebresil/poster/QHT2IsrwL7JlOEytt3SPC.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -2,
+      "y": 1985,
+      "w": 322,
+      "h": 551
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 1307,
+     "w": 744,
+     "h": 310,
+     "z": 308,
+     "file": "media/05-loccitanebresil/img/image-d4852045-1dc3-47aa-9063-8ccf47d6b862.jpg",
+     "crop": {
+      "cropX": 1,
+      "cropY": 1,
+      "cropW": 3233,
+      "cropH": 1347,
+      "originalW": 3236,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 87,
+      "y": 2536,
+      "w": 672,
+      "h": 280
+     }
+    },
+    {
+     "type": "text",
+     "x": 896,
+     "y": 1718,
+     "w": 108,
+     "h": 22,
+     "z": 325,
+     "text": "episódio 3",
+     "phone": {
+      "x": 178,
+      "y": 2873,
+      "w": 108,
+      "h": 22
+     }
+    },
+    {
+     "type": "video",
+     "x": 353,
+     "y": 1752,
+     "w": 651,
+     "h": 304,
+     "z": 309,
+     "file": "media/05-loccitanebresil/video/hGetLRW1yRHp2pQ4Kmrew.mp4",
+     "poster": "media/05-loccitanebresil/poster/hGetLRW1yRHp2pQ4Kmrew.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 2895,
+      "w": 320,
+      "h": 304
+     }
+    },
+    {
+     "type": "video",
+     "x": 765,
+     "y": 2012,
+     "w": 239,
+     "h": 423,
+     "z": 311,
+     "file": "media/05-loccitanebresil/video/6mvDAz27E0zr9lLOPdUrP.mp4",
+     "poster": "media/05-loccitanebresil/poster/6mvDAz27E0zr9lLOPdUrP.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 3481,
+      "w": 320,
+      "h": 566
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 2056,
+     "w": 745,
+     "h": 311,
+     "z": 310,
+     "file": "media/05-loccitanebresil/img/image-f3576375-079a-4dda-abdd-bf054e12a5c1.jpg",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 3234,
+      "cropH": 1350,
+      "originalW": 3236,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 83,
+      "y": 3199,
+      "w": 676,
+      "h": 282
+     }
+    },
+    {
+     "type": "text",
+     "x": 115,
+     "y": 2513,
+     "w": 108,
+     "h": 22,
+     "z": 326,
+     "text": "episódio 4",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 115,
+     "y": 2545,
+     "w": 651,
+     "h": 306,
+     "z": 312,
+     "file": "media/05-loccitanebresil/video/mqDLKG25zwKzgYp-EIhaS.mp4",
+     "poster": "media/05-loccitanebresil/poster/mqDLKG25zwKzgYp-EIhaS.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -5,
+      "y": 4124,
+      "w": 325,
+      "h": 306
+     }
+    },
+    {
+     "type": "video",
+     "x": 765,
+     "y": 2618,
+     "w": 240,
+     "h": 426,
+     "z": 313,
+     "file": "media/05-loccitanebresil/video/UCFsFmII0udN4l4sKIujm.mp4",
+     "poster": "media/05-loccitanebresil/poster/UCFsFmII0udN4l4sKIujm.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -6,
+      "y": 4430,
+      "w": 326,
+      "h": 564
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 2851,
+     "w": 745,
+     "h": 310,
+     "z": 314,
+     "file": "media/05-loccitanebresil/img/image-9d75e281-eb70-408f-960f-adf60f9ae2ef.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 3236,
+      "cropH": 1347,
+      "originalW": 3236,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 94,
+      "y": 4994,
+      "w": 683,
+      "h": 284
+     }
+    },
+    {
+     "type": "text",
+     "x": 896,
+     "y": 3271,
+     "w": 108,
+     "h": 22,
+     "z": 327,
+     "text": "episódio 5",
+     "phone": {
+      "x": 2,
+      "y": 4097,
+      "w": 108,
+      "h": 22
+     }
+    },
+    {
+     "type": "video",
+     "x": 353,
+     "y": 3299,
+     "w": 651,
+     "h": 306,
+     "z": 315,
+     "file": "media/05-loccitanebresil/video/-P1I3kARIShJU5ePfVO3K.mp4",
+     "poster": "media/05-loccitanebresil/poster/-P1I3kARIShJU5ePfVO3K.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 5363,
+      "w": 320,
+      "h": 306
+     }
+    },
+    {
+     "type": "video",
+     "x": 765,
+     "y": 3559,
+     "w": 239,
+     "h": 425,
+     "z": 317,
+     "file": "media/05-loccitanebresil/video/cgJX0t9c6RfvclYdfSras.mp4",
+     "poster": "media/05-loccitanebresil/poster/cgJX0t9c6RfvclYdfSras.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 5669,
+      "w": 320,
+      "h": 569
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 3605,
+     "w": 745,
+     "h": 311,
+     "z": 316,
+     "file": "media/05-loccitanebresil/img/image-03bb8c33-8ef9-40f8-a78e-4ec2d5697565.jpg",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 3232,
+      "cropH": 1349,
+      "originalW": 3236,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 100,
+      "y": 6238,
+      "w": 690,
+      "h": 288
+     }
+    },
+    {
+     "type": "text",
+     "x": 896,
+     "y": 4062,
+     "w": 108,
+     "h": 22,
+     "z": 323,
+     "text": "episódio 6",
+     "phone": {
+      "x": 170,
+      "y": 5330,
+      "w": 108,
+      "h": 22
+     }
+    },
+    {
+     "type": "video",
+     "x": 211,
+     "y": 4094,
+     "w": 793,
+     "h": 448,
+     "z": 318,
+     "embed": "https://www.youtube.com/watch?v=Rct_uEJoXDc&list=PLl2EvKz-ERvD2HdKNmb9BJv-BdbccPnXG&index=6",
+     "phone": {
+      "x": 0,
+      "y": 7095,
+      "w": 320,
+      "h": 323
+     }
+    },
+    {
+     "type": "picture",
+     "x": 13,
+     "y": 4192,
+     "w": 291,
+     "h": 517,
+     "z": 319,
+     "file": "media/05-loccitanebresil/img/image-bc898c65-5a0c-42b4-9c39-b526ed163f64.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1080,
+      "cropH": 1919,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 0,
+      "y": 6526,
+      "w": 320,
+      "h": 569
+     }
+    },
+    {
+     "type": "shape",
+     "x": -2516,
+     "y": 4839,
+     "w": 6056,
+     "h": 2350,
+     "z": 328,
+     "shape": "rectangle",
+     "color": "#EAC8DB",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 13,
+     "y": 4997,
+     "w": 245,
+     "h": 90,
+     "z": 332,
+     "file": "media/05-loccitanebresil/img/image-a6c2aa5c-f73b-416b-a592-be11430723e5.png",
+     "crop": {
+      "cropX": 176,
+      "cropY": 401,
+      "cropW": 756,
+      "cropH": 278,
+      "originalW": 1080,
+      "originalH": 1080
+     },
+     "phone": {
+      "x": 35,
+      "y": 7551,
+      "w": 245,
+      "h": 90
+     }
+    },
+    {
+     "type": "picture",
+     "x": 354,
+     "y": 5018,
+     "w": 650,
+     "h": 366,
+     "z": 333,
+     "animation": [
+      {
+       "UUID": "ec43b076-55b5-4658-aa79-9381fd7d024c",
+       "type": "hover",
+       "steps": [
+        {
+         "duration": 0.5,
+         "acceleration": "ease-both",
+         "use_move": true,
+         "dx": 0,
+         "dy": 0
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/05-loccitanebresil/img/image-297e2d93-9548-40de-ae2d-8ab8608fba1f.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 3836,
+      "cropH": 2160,
+      "originalW": 3840,
+      "originalH": 2160
+     },
+     "phone": {
+      "x": 0,
+      "y": 7861,
+      "w": 320,
+      "h": 198
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 5096,
+     "w": 292,
+     "h": 112,
+     "z": 330,
+     "text": "Direção de arte para o programa de fidelidade da marca, desenvolvendo uma linguagem visual exclusiva que conecta benefícios e experiência de consumo. O projeto abrangeu a criação de identidades para campanhas de CRM e desdobramentos digitais focados em engajamento e fidelização.",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 5225,
+     "w": 202,
+     "h": 28,
+     "z": 331,
+     "text": "ART DIRECTION • DIGITAL CAMPAIGN • SOCIAL CONTENT • BEAUTY",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 274,
+     "y": 5341,
+     "w": 480,
+     "h": 270,
+     "z": 334,
+     "file": "media/05-loccitanebresil/img/image-43830eb4-d6c9-4f20-9c92-a7df91d46843.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 3840,
+      "cropH": 2160,
+      "originalW": 3840,
+      "originalH": 2160
+     },
+     "phone": {
+      "x": 0,
+      "y": 8059,
+      "w": 320,
+      "h": 183
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 5625,
+     "w": 818,
+     "h": 460,
+     "z": 329,
+     "file": "media/05-loccitanebresil/video/GpIIs00b_cm-3yHD3H9QV.mp4",
+     "poster": "media/05-loccitanebresil/poster/GpIIs00b_cm-3yHD3H9QV.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 8242,
+      "w": 320,
+      "h": 180
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 6100,
+     "w": 818,
+     "h": 460,
+     "z": 335,
+     "file": "media/05-loccitanebresil/video/uIzQbCoL_50NpUre09fBD.mp4",
+     "poster": "media/05-loccitanebresil/poster/uIzQbCoL_50NpUre09fBD.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 8422,
+      "w": 320,
+      "h": 180
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 6576,
+     "w": 818,
+     "h": 460,
+     "z": 336,
+     "file": "media/05-loccitanebresil/video/rOIb8egFQG9aq38U7rAwe.mp4",
+     "poster": "media/05-loccitanebresil/poster/rOIb8egFQG9aq38U7rAwe.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 8602,
+      "w": 320,
+      "h": 184
+     }
+    }
+   ]
+  },
+  {
+   "uri": "botteh",
+   "height": 3407,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#6c2625",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 690,
+     "y": 165,
+     "w": 228,
+     "h": 324,
+     "z": 316,
+     "file": "media/06-botteh/img/image-d37f925f-bad1-4197-a415-d61c46a61bdb.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 747,
+      "cropH": 1062,
+      "originalW": 747,
+      "originalH": 1065
+     },
+     "phone": {
+      "x": 0,
+      "y": 545,
+      "w": 201,
+      "h": 285
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 221,
+     "w": 184,
+     "h": 43,
+     "z": 301,
+     "file": "media/06-botteh/img/image-bcb84d03-4804-4c8d-883f-e812246e3b86.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 0,
+      "cropW": 398,
+      "cropH": 93,
+      "originalW": 406,
+      "originalH": 93
+     },
+     "phone": {
+      "x": 80,
+      "y": 91,
+      "w": 158,
+      "h": 37
+     }
+    },
+    {
+     "type": "video",
+     "x": 410.32,
+     "y": 221,
+     "w": 326,
+     "h": 407,
+     "z": 304,
+     "file": "media/06-botteh/video/LjT6qGulCu3t_w8yihizT.mp4",
+     "poster": "media/06-botteh/poster/LjT6qGulCu3t_w8yihizT.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 351,
+      "w": 320,
+      "h": 399
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 287,
+     "w": 275,
+     "h": 80,
+     "z": 302,
+     "text": "Inspirada nos cobogós da fachada da nova casa, a identidade visual criada para o lançamento da Botteh nas redes sociais se desdobra em posts, stories e recebidos desenvolvidos para a festa de abertura da loja.",
+     "phone": {
+      "x": 21,
+      "y": 166,
+      "w": 275,
+      "h": 80
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 383,
+     "w": 191,
+     "h": 28,
+     "z": 303,
+     "text": "ART DIRECTION • BRANDING • SOCIAL CONTENT • VISUAL IDENTITY",
+     "phone": {
+      "x": 21,
+      "y": 262,
+      "w": 191,
+      "h": 28
+     }
+    },
+    {
+     "type": "picture",
+     "x": 140.32,
+     "y": 476,
+     "w": 304,
+     "h": 303,
+     "z": 314,
+     "angle": -107,
+     "animation": [
+      {
+       "UUID": "f0d0f75f-b47e-403e-a58c-4d56a31bc474",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.6,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 22,
+         "dy": -44
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/06-botteh/img/image-93945eea-0977-4eea-8e51-7591e40f9acc.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 490,
+      "cropH": 488,
+      "originalW": 490,
+      "originalH": 489
+     },
+     "phone": {
+      "x": 72.05,
+      "y": 878.04,
+      "w": 198,
+      "h": 196.8
+     }
+    },
+    {
+     "type": "picture",
+     "x": 218,
+     "y": 849,
+     "w": 226,
+     "h": 322,
+     "z": 312,
+     "file": "media/06-botteh/img/image-7eac8110-2e8a-479a-9253-d36512ade52a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 747,
+      "cropH": 1064,
+      "originalW": 747,
+      "originalH": 1065
+     },
+     "phone": {
+      "x": 118,
+      "y": 1156,
+      "w": 202,
+      "h": 288
+     }
+    },
+    {
+     "type": "picture",
+     "x": 364,
+     "y": 898,
+     "w": 295,
+     "h": 369,
+     "z": 307,
+     "file": "media/06-botteh/img/image-c69ec89c-4286-448d-9c11-a93764009dd2.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1439,
+      "cropH": 1800,
+      "originalW": 1440,
+      "originalH": 1800
+     },
+     "phone": {
+      "x": -41,
+      "y": 1131,
+      "w": 233,
+      "h": 339
+     }
+    },
+    {
+     "type": "picture",
+     "x": 142,
+     "y": 965,
+     "w": 191,
+     "h": 235,
+     "z": 309,
+     "file": "media/06-botteh/img/image-d623c8f1-8699-4a04-b6ec-bf652c35d370.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 0,
+      "cropW": 3602,
+      "cropH": 4432,
+      "originalW": 3610,
+      "originalH": 4432
+     },
+     "phone": {
+      "x": -62,
+      "y": 860,
+      "w": 191,
+      "h": 235
+     }
+    },
+    {
+     "type": "picture",
+     "x": 690,
+     "y": 965,
+     "w": 191,
+     "h": 235,
+     "z": 310,
+     "file": "media/06-botteh/img/image-d623c8f1-8699-4a04-b6ec-bf652c35d370.png",
+     "crop": {
+      "cropX": 4,
+      "cropY": 0,
+      "cropW": 3602,
+      "cropH": 4432,
+      "originalW": 3610,
+      "originalH": 4432
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 103,
+     "y": 1368,
+     "w": 818,
+     "h": 357,
+     "z": 306,
+     "file": "media/06-botteh/img/image-39a5445e-3d71-4cf5-b20b-1fbc75d7bca5.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 2067,
+      "cropH": 902,
+      "originalW": 2070,
+      "originalH": 902
+     },
+     "phone": {
+      "x": 99,
+      "y": 1497,
+      "w": 818,
+      "h": 357
+     }
+    },
+    {
+     "type": "picture",
+     "x": 186,
+     "y": 1725,
+     "w": 652,
+     "h": 455,
+     "z": 305,
+     "file": "media/06-botteh/img/image-3dfbcf10-aa5a-4572-b498-08686d4c109e.png",
+     "crop": {
+      "cropX": 124,
+      "cropY": 0,
+      "cropW": 1032,
+      "cropH": 720,
+      "originalW": 1280,
+      "originalH": 720
+     },
+     "phone": {
+      "x": -74.68,
+      "y": 1864,
+      "w": 468,
+      "h": 326.85
+     }
+    },
+    {
+     "type": "picture",
+     "x": 456,
+     "y": 2077.73,
+     "w": 491,
+     "h": 460,
+     "z": 318,
+     "angle": -17,
+     "file": "media/06-botteh/img/image-d9ee2916-6aea-4ce5-9204-c3190192c1a9.png",
+     "crop": {
+      "cropX": 221,
+      "cropY": 0,
+      "cropW": 1093,
+      "cropH": 1024,
+      "originalW": 1536,
+      "originalH": 1024
+     },
+     "phone": {
+      "x": 30,
+      "y": 2415,
+      "w": 264,
+      "h": 275
+     }
+    },
+    {
+     "type": "video",
+     "x": 342,
+     "y": 2179.73,
+     "w": 197,
+     "h": 351,
+     "z": 315,
+     "file": "media/06-botteh/video/jSkakgY4QPvwjbgepArAm.mp4",
+     "poster": "media/06-botteh/poster/jSkakgY4QPvwjbgepArAm.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 60,
+      "y": 2192,
+      "w": 197,
+      "h": 370
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 2248.73,
+     "w": 197,
+     "h": 351,
+     "z": 317,
+     "file": "media/06-botteh/video/caIPQpWZmOWcRTj5bhtYP.mp4",
+     "poster": "media/06-botteh/poster/caIPQpWZmOWcRTj5bhtYP.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 64,
+      "y": 2626,
+      "w": 197,
+      "h": 351
+     }
+    },
+    {
+     "type": "picture",
+     "x": 670,
+     "y": 2650,
+     "w": 253,
+     "h": 310,
+     "z": 308,
+     "file": "media/06-botteh/img/image-efdcbe4a-e65d-4ac9-aa3a-ee46ff1b80ab.jpg",
+     "crop": {
+      "cropX": 0,
+      "cropY": 13,
+      "cropW": 1080,
+      "cropH": 1323,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 0,
+      "y": 2977,
+      "w": 320,
+      "h": 394
+     }
+    },
+    {
+     "type": "picture",
+     "x": 132,
+     "y": 2700,
+     "w": 306,
+     "h": 231,
+     "z": 311,
+     "file": "media/06-botteh/img/image-97f00df8-5c26-465e-bde6-02db8e083b66.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 445,
+      "cropH": 336,
+      "originalW": 445,
+      "originalH": 336
+     },
+     "phone": {
+      "x": -15,
+      "y": 3392,
+      "w": 247,
+      "h": 186
+     }
+    },
+    {
+     "type": "picture",
+     "x": 472,
+     "y": 2722,
+     "w": 229,
+     "h": 326,
+     "z": 319,
+     "file": "media/06-botteh/img/image-df264995-c392-4ba1-9bbe-0a04668b2b3d.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 747,
+      "cropH": 1063,
+      "originalW": 747,
+      "originalH": 1065
+     },
+     "phone": {
+      "x": 59,
+      "y": 3030,
+      "w": 202,
+      "h": 288
+     }
+    },
+    {
+     "type": "picture",
+     "x": 103,
+     "y": 2973,
+     "w": 567,
+     "h": 298,
+     "z": 313,
+     "file": "media/06-botteh/img/image-a69ed248-351b-46e8-adcb-3b8a4d468282.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 101,
+      "cropW": 1430,
+      "cropH": 752,
+      "originalW": 1430,
+      "originalH": 953
+     },
+     "phone": {
+      "x": 0,
+      "y": 3613,
+      "w": 320,
+      "h": 334
+     }
+    },
+    {
+     "type": "picture",
+     "x": 713.04,
+     "y": 3097.84,
+     "w": 195,
+     "h": 66.94,
+     "z": 320,
+     "angle": -9,
+     "file": "media/06-botteh/img/image-978efa85-7bcf-4ddc-a1a1-902d22cbd512.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1063,
+      "cropH": 365,
+      "originalW": 1065,
+      "originalH": 365
+     },
+     "phone": {
+      "x": 141.29,
+      "y": 3516.42,
+      "w": 149.18,
+      "h": 41
+     }
+    }
+   ]
+  },
+  {
+   "uri": "doterra",
+   "height": 3270,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#e2d7e4",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 222,
+     "w": 210,
+     "h": 38,
+     "z": 301,
+     "file": "media/07-doterra/img/image-1d28c97a-54bf-40be-84b8-081d0167c71f.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1393,
+      "cropH": 252,
+      "originalW": 1394,
+      "originalH": 252
+     },
+     "phone": {
+      "x": 85,
+      "y": 79,
+      "w": 150,
+      "h": 27
+     }
+    },
+    {
+     "type": "video",
+     "x": 354,
+     "y": 222,
+     "w": 325,
+     "h": 578,
+     "z": 302,
+     "file": "media/07-doterra/video/roThgPba84uxhN3uQYcIM.mp4",
+     "poster": "media/07-doterra/poster/roThgPba84uxhN3uQYcIM.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 64,
+      "y": 366,
+      "w": 198,
+      "h": 352
+     }
+    },
+    {
+     "type": "picture",
+     "x": 679,
+     "y": 222,
+     "w": 325,
+     "h": 578,
+     "z": 304,
+     "file": "media/07-doterra/img/image-41bdf530-6bb2-4044-a1e1-63f221a80ae3.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 262,
+      "y": 366,
+      "w": 198,
+      "h": 352
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 287,
+     "w": 276,
+     "h": 112,
+     "z": 321,
+     "text": "A identidade visual criada para as redes sociais da dōTERRA parte de uma linguagem sensorial\ne delicada, inspirada nos aromas e nas sensações presentes no universo dos óleos essenciais.\nAs peças exploram composição, textura e atmosfera para traduzir visualmente o caráter natural e poético da marca no ambiente digital.",
+     "phone": {
+      "x": 25,
+      "y": 136,
+      "w": 276,
+      "h": 112
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 421,
+     "w": 194,
+     "h": 28,
+     "z": 322,
+     "text": "ART DIRECTION • SOCIAL CONTENT • VISUAL IDENTITY • BEAUTY",
+     "phone": {
+      "x": 25,
+      "y": 270,
+      "w": 190,
+      "h": 28
+     }
+    },
+    {
+     "type": "picture",
+     "x": 786,
+     "y": 421,
+     "w": 109,
+     "h": 179,
+     "z": 305,
+     "file": "media/07-doterra/img/image-f55d60b1-6138-4d6c-a80c-5d7b2b936218.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 756,
+      "cropH": 1241,
+      "originalW": 759,
+      "originalH": 1241
+     },
+     "phone": {
+      "x": 327,
+      "y": 487,
+      "w": 66,
+      "h": 109
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 848,
+     "w": 332,
+     "h": 578,
+     "z": 306,
+     "file": "media/07-doterra/img/image-42ab6770-44b9-4a70-a0f3-380445fa6ddb.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 20,
+      "cropW": 1080,
+      "cropH": 1880,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": -132,
+      "y": 718,
+      "w": 199,
+      "h": 346
+     }
+    },
+    {
+     "type": "video",
+     "x": 352,
+     "y": 848,
+     "w": 327,
+     "h": 578,
+     "z": 307,
+     "file": "media/07-doterra/video/WgrklxGzh1--Vo4n27x0h.mp4",
+     "poster": "media/07-doterra/poster/WgrklxGzh1--Vo4n27x0h.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 67,
+      "y": 718,
+      "w": 196,
+      "h": 346
+     }
+    },
+    {
+     "type": "picture",
+     "x": 679,
+     "y": 848,
+     "w": 325,
+     "h": 578,
+     "z": 313,
+     "file": "media/07-doterra/img/image-386b6243-0b32-4319-a48c-437ac585e814.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 2,
+      "cropW": 1077,
+      "cropH": 1916,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 256,
+     "y": 1037,
+     "w": 137,
+     "h": 220,
+     "z": 308,
+     "angle": 12,
+     "file": "media/07-doterra/img/image-36629731-018c-47c4-9a87-99aa6474c52d.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 2,
+      "cropW": 799,
+      "cropH": 1283,
+      "originalW": 799,
+      "originalH": 1288
+     },
+     "phone": {
+      "x": 9,
+      "y": 831,
+      "w": 82,
+      "h": 132
+     }
+    },
+    {
+     "type": "picture",
+     "x": 765,
+     "y": 1041,
+     "w": 130,
+     "h": 212,
+     "z": 314,
+     "angle": -1,
+     "file": "media/07-doterra/img/image-d60ec7ed-1152-4da6-aa52-d6fceaf99504.png",
+     "crop": {
+      "cropX": 2,
+      "cropY": 0,
+      "cropW": 462,
+      "cropH": 753,
+      "originalW": 465,
+      "originalH": 753
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 211,
+     "y": 1394.75,
+     "w": 149,
+     "h": 149,
+     "z": 311,
+     "angle": 21,
+     "file": "media/07-doterra/img/image-292bb799-5c91-45e7-8dc3-f848997f525b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 2500,
+      "cropH": 2500,
+      "originalW": 2500,
+      "originalH": 2500
+     },
+     "phone": {
+      "x": -68.91,
+      "y": 2333.13,
+      "w": 130,
+      "h": 130
+     }
+    },
+    {
+     "type": "picture",
+     "x": 185,
+     "y": 1445.16,
+     "w": 206,
+     "h": 206,
+     "z": 310,
+     "angle": -12,
+     "file": "media/07-doterra/img/image-292bb799-5c91-45e7-8dc3-f848997f525b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 2500,
+      "cropH": 2500,
+      "originalW": 2500,
+      "originalH": 2500
+     },
+     "phone": {
+      "x": -20.91,
+      "y": 2296.13,
+      "w": 179,
+      "h": 179
+     }
+    },
+    {
+     "type": "picture",
+     "x": 310,
+     "y": 1477.75,
+     "w": 313,
+     "h": 387,
+     "z": 312,
+     "file": "media/07-doterra/img/image-e689ac6a-cdeb-4709-9cea-cbe685fb6fba.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 7,
+      "cropW": 1080,
+      "cropH": 1335,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 0,
+      "y": 1410,
+      "w": 320,
+      "h": 396
+     }
+    },
+    {
+     "type": "video",
+     "x": 622,
+     "y": 1477.75,
+     "w": 299,
+     "h": 387,
+     "z": 309,
+     "file": "media/07-doterra/video/AJMbp6-CukE51SrLSD2_A.mp4",
+     "poster": "media/07-doterra/poster/AJMbp6-CukE51SrLSD2_A.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 1806,
+      "w": 320,
+      "h": 414
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 1598.75,
+     "w": 207,
+     "h": 366,
+     "z": 303,
+     "file": "media/07-doterra/video/GM5DTbwNy23eixAUXxSB4.mp4",
+     "poster": "media/07-doterra/poster/GM5DTbwNy23eixAUXxSB4.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 80,
+      "y": 2245,
+      "w": 160,
+      "h": 283
+     }
+    },
+    {
+     "type": "video",
+     "x": -100,
+     "y": 2035,
+     "w": 284,
+     "h": 505,
+     "z": 326,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/Pg3GbVYdwmndx3D2iJ6SK.mp4",
+     "poster": "media/07-doterra/poster/Pg3GbVYdwmndx3D2iJ6SK.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -172,
+      "y": 3993,
+      "w": 195,
+      "h": 347
+     }
+    },
+    {
+     "type": "picture",
+     "x": 184,
+     "y": 2035,
+     "w": 291,
+     "h": 505,
+     "z": 327,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-ef1c2d59-ed37-468e-aae4-e7f1706fece8.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 23,
+      "cropW": 1080,
+      "cropH": 1874,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 23,
+      "y": 3993,
+      "w": 200,
+      "h": 347
+     }
+    },
+    {
+     "type": "video",
+     "x": 474,
+     "y": 2035,
+     "w": 284,
+     "h": 505,
+     "z": 325,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/4Yy6upq6qE927lDmsl5JR.mp4",
+     "poster": "media/07-doterra/poster/4Yy6upq6qE927lDmsl5JR.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 267,
+      "y": 1064,
+      "w": 195,
+      "h": 347
+     }
+    },
+    {
+     "type": "video",
+     "x": 758,
+     "y": 2035,
+     "w": 282,
+     "h": 505,
+     "z": 332,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/aT41AcQXwQsHqlY9V51bO.mp4",
+     "poster": "media/07-doterra/poster/aT41AcQXwQsHqlY9V51bO.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 200,
+      "y": 2838,
+      "w": 193,
+      "h": 346
+     }
+    },
+    {
+     "type": "video",
+     "x": 1040,
+     "y": 2035,
+     "w": 292,
+     "h": 505,
+     "z": 330,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/kl1mK8_zXnhDEttM92Fiu.mp4",
+     "poster": "media/07-doterra/poster/kl1mK8_zXnhDEttM92Fiu.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 2838,
+      "w": 200,
+      "h": 346
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1332,
+     "y": 2035,
+     "w": 285,
+     "h": 505,
+     "z": 329,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-16e55268-b100-4f86-ba20-6fcd654a8be0.png",
+     "crop": {
+      "cropX": 10,
+      "cropY": 21,
+      "cropW": 1060,
+      "cropH": 1878,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 1616,
+     "y": 2035,
+     "w": 284,
+     "h": 505,
+     "z": 334,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/Pg3GbVYdwmndx3D2iJ6SK.mp4",
+     "poster": "media/07-doterra/poster/Pg3GbVYdwmndx3D2iJ6SK.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1900,
+     "y": 2035,
+     "w": 291,
+     "h": 505,
+     "z": 335,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-ef1c2d59-ed37-468e-aae4-e7f1706fece8.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 23,
+      "cropW": 1080,
+      "cropH": 1874,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 2190,
+     "y": 2035,
+     "w": 284,
+     "h": 505,
+     "z": 333,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/4Yy6upq6qE927lDmsl5JR.mp4",
+     "poster": "media/07-doterra/poster/4Yy6upq6qE927lDmsl5JR.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 2474,
+     "y": 2035,
+     "w": 282,
+     "h": 505,
+     "z": 339,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/aT41AcQXwQsHqlY9V51bO.mp4",
+     "poster": "media/07-doterra/poster/aT41AcQXwQsHqlY9V51bO.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 2757,
+     "y": 2035,
+     "w": 292,
+     "h": 505,
+     "z": 337,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/video/kl1mK8_zXnhDEttM92Fiu.mp4",
+     "poster": "media/07-doterra/poster/kl1mK8_zXnhDEttM92Fiu.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1114,
+     "y": 2175,
+     "w": 154,
+     "h": 267,
+     "z": 331,
+     "angle": 6,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-ee3b4777-51a3-4ab0-974a-5e93c901054a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 35,
+      "cropW": 853,
+      "cropH": 1479,
+      "originalW": 853,
+      "originalH": 1549
+     },
+     "phone": {
+      "x": 51,
+      "y": 2934,
+      "w": 105,
+      "h": 183
+     }
+    },
+    {
+     "type": "picture",
+     "x": 2830,
+     "y": 2175,
+     "w": 154,
+     "h": 267,
+     "z": 338,
+     "angle": 6,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-ee3b4777-51a3-4ab0-974a-5e93c901054a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 35,
+      "cropW": 853,
+      "cropH": 1479,
+      "originalW": 853,
+      "originalH": 1549
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -36,
+     "y": 2187,
+     "w": 157,
+     "h": 250,
+     "z": 328,
+     "angle": -5,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-89e0e1d0-d7e8-4317-8beb-0a6a3d8a8082.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 1314,
+      "cropH": 2092,
+      "originalW": 1320,
+      "originalH": 2092
+     },
+     "phone": {
+      "x": -128,
+      "y": 4097,
+      "w": 108,
+      "h": 172
+     }
+    },
+    {
+     "type": "picture",
+     "x": 1680,
+     "y": 2187,
+     "w": 157,
+     "h": 250,
+     "z": 336,
+     "angle": -5,
+     "animation": [
+      {
+       "UUID": "58304af7-f514-4934-9856-5732dd84e254",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.7,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "use_bezier": false,
+         "dx": -2071,
+         "dy": 0,
+         "curve": {
+          "c1": {
+           "x": -372.59999999999997,
+           "y": -390
+          },
+          "c2": {
+           "x": -2302.4,
+           "y": 232
+          }
+         }
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/07-doterra/img/image-89e0e1d0-d7e8-4317-8beb-0a6a3d8a8082.png",
+     "crop": {
+      "cropX": 3,
+      "cropY": 0,
+      "cropW": 1314,
+      "cropH": 2092,
+      "originalW": 1320,
+      "originalH": 2092
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 669,
+     "y": 2596.83,
+     "w": 205,
+     "h": 205,
+     "z": 315,
+     "angle": 66,
+     "file": "media/07-doterra/img/image-292bb799-5c91-45e7-8dc3-f848997f525b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 2500,
+      "cropH": 2500,
+      "originalW": 2500,
+      "originalH": 2500
+     },
+     "phone": {
+      "x": 139.83,
+      "y": 2574.83,
+      "w": 205,
+      "h": 205
+     }
+    },
+    {
+     "type": "picture",
+     "x": 778,
+     "y": 2604.83,
+     "w": 150,
+     "h": 150,
+     "z": 316,
+     "angle": 99,
+     "file": "media/07-doterra/img/image-292bb799-5c91-45e7-8dc3-f848997f525b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 2500,
+      "cropH": 2500,
+      "originalW": 2500,
+      "originalH": 2500
+     },
+     "phone": {
+      "x": 243.64,
+      "y": 2578.81,
+      "w": 150,
+      "h": 150
+     }
+    },
+    {
+     "type": "picture",
+     "x": 128,
+     "y": 2641.83,
+     "w": 313,
+     "h": 387,
+     "z": 318,
+     "file": "media/07-doterra/img/image-a2d81847-c750-4f32-839a-d00f15aa5bf1.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 15,
+      "cropW": 2160,
+      "cropH": 2671,
+      "originalW": 2160,
+      "originalH": 2700
+     },
+     "phone": {
+      "x": 0,
+      "y": 3184,
+      "w": 320,
+      "h": 396
+     }
+    },
+    {
+     "type": "video",
+     "x": 441,
+     "y": 2641.83,
+     "w": 299,
+     "h": 386,
+     "z": 320,
+     "file": "media/07-doterra/video/HzaDJmhrLYjWLxbt02egK.mp4",
+     "poster": "media/07-doterra/poster/HzaDJmhrLYjWLxbt02egK.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 3580,
+      "w": 320,
+      "h": 413
+     }
+    },
+    {
+     "type": "picture",
+     "x": 223,
+     "y": 2732.83,
+     "w": 140,
+     "h": 249,
+     "z": 319,
+     "file": "media/07-doterra/img/image-e71e4375-f285-40ec-ba2e-4c93be9b789b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 4,
+      "cropW": 967,
+      "cropH": 1720,
+      "originalW": 967,
+      "originalH": 1728
+     },
+     "phone": {
+      "x": 97,
+      "y": 3277,
+      "w": 143,
+      "h": 255
+     }
+    },
+    {
+     "type": "video",
+     "x": 740,
+     "y": 2761.83,
+     "w": 206,
+     "h": 366,
+     "z": 317,
+     "file": "media/07-doterra/video/6N_q3boTcO5HgEA-vqOBy.mp4",
+     "poster": "media/07-doterra/poster/6N_q3boTcO5HgEA-vqOBy.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 80,
+      "y": 2528,
+      "w": 160,
+      "h": 285
+     }
+    }
+   ]
+  },
+  {
+   "uri": "basico",
+   "height": 7520,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#000000",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 24,
+     "y": 216,
+     "w": 181,
+     "h": 44,
+     "z": 305,
+     "file": "media/08-basico/img/image-89c82419-eb8b-41a9-84e8-a39d9883b3d0.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 2476,
+      "cropH": 602,
+      "originalW": 2478,
+      "originalH": 602
+     },
+     "phone": {
+      "x": 86,
+      "y": 73,
+      "w": 148,
+      "h": 36
+     }
+    },
+    {
+     "type": "picture",
+     "x": 354,
+     "y": 235,
+     "w": 650,
+     "h": 433,
+     "z": 306,
+     "file": "media/08-basico/img/image-fc07869c-4863-4306-8cd5-a4d1d8729072.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0.3938461538461411,
+      "cropW": 1536,
+      "cropH": 1023.2123076923077,
+      "originalW": 1536,
+      "originalH": 1024
+     },
+     "phone": {
+      "x": 2,
+      "y": 324,
+      "w": 318,
+      "h": 377
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 287,
+     "w": 276,
+     "h": 64,
+     "z": 301,
+     "text": "Campanha de lançamento da nova calça jeans\nda basico.com. O trabalho envolveu conceito criativo, direção de arte, produção fotográfica\ne design da landing page da campanha.",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 375,
+     "y": 306,
+     "w": 607,
+     "h": 289,
+     "z": 307,
+     "file": "media/08-basico/video/Q4PeG_JT_z7jZU8izxAyh.mp4",
+     "poster": "media/08-basico/poster/Q4PeG_JT_z7jZU8izxAyh.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 9,
+      "y": 434,
+      "w": 304,
+      "h": 145
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 365,
+     "w": 191,
+     "h": 28,
+     "z": 302,
+     "text": "CONCEPT • ART DIRECTION • PHOTOGRAPHY • LANDING PAGE",
+     "phone": {
+      "x": 25,
+      "y": 525,
+      "w": 190,
+      "h": 28
+     }
+    },
+    {
+     "type": "picture",
+     "x": -57,
+     "y": 721,
+     "w": 470.2,
+     "h": 360,
+     "z": 309,
+     "file": "media/08-basico/img/image-70735102-7a28-4e4f-87b8-3a0d16d658b0.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 17,
+      "y": 889,
+      "w": 285,
+      "h": 218
+     }
+    },
+    {
+     "type": "picture",
+     "x": 427,
+     "y": 721,
+     "w": 470.2,
+     "h": 360,
+     "z": 308,
+     "file": "media/08-basico/img/image-e3165936-63d6-43e9-ade5-4ad46b25c724.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 18,
+      "y": 661,
+      "w": 285,
+      "h": 218
+     }
+    },
+    {
+     "type": "picture",
+     "x": 911,
+     "y": 721,
+     "w": 165.8,
+     "h": 360,
+     "z": 310,
+     "file": "media/08-basico/img/image-c5342ead-f9eb-4e12-91aa-8f2349bfc1d9.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 44,
+      "y": 1135,
+      "w": 165.8,
+      "h": 360
+     }
+    },
+    {
+     "type": "video",
+     "x": 923,
+     "y": 797,
+     "w": 141,
+     "h": 141,
+     "z": 311,
+     "file": "media/08-basico/video/RRcjf9lCip_ONkHK-QzdB.mp4",
+     "poster": "media/08-basico/poster/RRcjf9lCip_ONkHK-QzdB.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 56,
+      "y": 1211,
+      "w": 141,
+      "h": 141
+     }
+    },
+    {
+     "type": "picture",
+     "x": 102,
+     "y": 1097,
+     "w": 165.8,
+     "h": 360,
+     "z": 312,
+     "file": "media/08-basico/img/image-688824bf-0cc0-4661-862f-ad228787a86f.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 76,
+      "y": 1781,
+      "w": 165.8,
+      "h": 360
+     }
+    },
+    {
+     "type": "picture",
+     "x": 282,
+     "y": 1097,
+     "w": 470.2,
+     "h": 360,
+     "z": 314,
+     "file": "media/08-basico/img/image-841452ce-d368-4bb8-9fb6-69f5a9c0a7c0.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 17,
+      "y": 1529,
+      "w": 286,
+      "h": 219
+     }
+    },
+    {
+     "type": "picture",
+     "x": 767,
+     "y": 1097,
+     "w": 165.8,
+     "h": 360,
+     "z": 313,
+     "file": "media/08-basico/img/image-306c1b99-6677-4238-9f15-6e6834b77a35.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 223,
+      "y": 1135,
+      "w": 165.8,
+      "h": 360
+     }
+    },
+    {
+     "type": "video",
+     "x": 438,
+     "y": 1299,
+     "w": 158,
+     "h": 159,
+     "z": 315,
+     "file": "media/08-basico/video/RRcjf9lCip_ONkHK-QzdB.mp4",
+     "poster": "media/08-basico/poster/RRcjf9lCip_ONkHK-QzdB.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 112,
+      "y": 1652,
+      "w": 95,
+      "h": 95
+     }
+    },
+    {
+     "type": "video",
+     "x": -84,
+     "y": 1484,
+     "w": 288,
+     "h": 360,
+     "z": 320,
+     "file": "media/08-basico/video/DCVoNFjNASdiBZWKIYHn9.mp4",
+     "poster": "media/08-basico/poster/DCVoNFjNASdiBZWKIYHn9.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 2175,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 219,
+     "y": 1484,
+     "w": 288,
+     "h": 360,
+     "z": 321,
+     "file": "media/08-basico/img/image-42f4fd41-986a-4890-bd45-df2a779bfa5d.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 196,
+      "y": 2175,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 522,
+     "y": 1484,
+     "w": 288,
+     "h": 360,
+     "z": 322,
+     "file": "media/08-basico/img/image-b8be730c-ba94-4211-a14c-805982151387.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": -61,
+      "y": 2417,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 825,
+     "y": 1484,
+     "w": 288,
+     "h": 360,
+     "z": 323,
+     "file": "media/08-basico/img/image-c00a2cd3-c750-4d70-a842-549e705f70cc.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 134,
+      "y": 2417,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": -85,
+     "y": 1859,
+     "w": 288,
+     "h": 360,
+     "z": 316,
+     "file": "media/08-basico/img/image-91c58c40-45b6-4cfc-a78b-46a1cba9642c.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 0,
+      "y": 2659,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 218,
+     "y": 1859,
+     "w": 288,
+     "h": 360,
+     "z": 319,
+     "file": "media/08-basico/img/image-be55fe03-3d99-4988-9ce5-eeda9d3f71aa.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 197,
+      "y": 2659,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 522,
+     "y": 1859,
+     "w": 288,
+     "h": 360,
+     "z": 317,
+     "file": "media/08-basico/img/image-e7992a6b-c746-4a1c-b90e-4f2d7a896511.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": -63,
+      "y": 2902,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "picture",
+     "x": 825,
+     "y": 1859,
+     "w": 288,
+     "h": 360,
+     "z": 318,
+     "file": "media/08-basico/img/image-cf2f64cd-2bd5-4783-ab51-8de126de3b04.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 134,
+      "y": 2902,
+      "w": 186,
+      "h": 233
+     }
+    },
+    {
+     "type": "shape",
+     "x": -2516,
+     "y": 2283,
+     "w": 6056,
+     "h": 2157,
+     "z": 326,
+     "shape": "rectangle",
+     "color": "#505B50",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 22,
+     "y": 2401,
+     "w": 181,
+     "h": 44,
+     "z": 346,
+     "file": "media/08-basico/img/image-89c82419-eb8b-41a9-84e8-a39d9883b3d0.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 2476,
+      "cropH": 602,
+      "originalW": 2478,
+      "originalH": 602
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 354,
+     "y": 2401,
+     "w": 650,
+     "h": 452,
+     "z": 329,
+     "file": "media/08-basico/img/image-74feeb38-cb20-4019-a751-64d81653b379.png",
+     "crop": {
+      "cropX": 31.716814159292085,
+      "cropY": 0,
+      "cropW": 1472.5663716814158,
+      "cropH": 1024,
+      "originalW": 1536,
+      "originalH": 1024
+     },
+     "phone": {
+      "x": -13,
+      "y": 3474,
+      "w": 353,
+      "h": 384
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 2471,
+     "w": 276,
+     "h": 112,
+     "z": 327,
+     "text": "A campanha de lançamento da nova cor botânico ganhou forma em uma série de imagens fotografadas no Hospital Matarazzo, em São Paulo. Fui responsável pela direção de arte, produção fotográfica, desenvolvimento da landing page de apresentação e pelas peças digitais da campanha.",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 379,
+     "y": 2479,
+     "w": 599,
+     "h": 296,
+     "z": 330,
+     "file": "media/08-basico/video/caY4PFKH036FkR_xquYKn.mp4",
+     "poster": "media/08-basico/poster/caY4PFKH036FkR_xquYKn.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 10,
+      "y": 3592,
+      "w": 300,
+      "h": 148
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 2596,
+     "w": 191,
+     "h": 42,
+     "z": 328,
+     "text": "ART DIRECTION • PHOTOGRAPHY • CAMPAIGN • LANDING PAGE • SOCIAL MEDIA • DIGITAL DESIGN",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -55,
+     "y": 2884,
+     "w": 470.2,
+     "h": 360,
+     "z": 331,
+     "file": "media/08-basico/img/image-3fddb5a8-ca21-473f-8792-26bc7bbd7bdd.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 3810,
+      "w": 300,
+      "h": 229
+     }
+    },
+    {
+     "type": "picture",
+     "x": 429,
+     "y": 2884,
+     "w": 165.8,
+     "h": 360,
+     "z": 332,
+     "file": "media/08-basico/img/image-e256baed-b891-4e4d-8a92-32c7397edafe.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 4293,
+      "w": 148,
+      "h": 321
+     }
+    },
+    {
+     "type": "picture",
+     "x": 608,
+     "y": 2884,
+     "w": 470.2,
+     "h": 360,
+     "z": 333,
+     "file": "media/08-basico/img/image-478d6e61-514c-4da8-b806-612c0c73ee03.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 4053,
+      "w": 300,
+      "h": 230
+     }
+    },
+    {
+     "type": "picture",
+     "x": -55,
+     "y": 3257,
+     "w": 470.2,
+     "h": 360,
+     "z": 336,
+     "file": "media/08-basico/img/image-8087c109-0034-4190-a2cf-358337170396.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 429,
+     "y": 3257,
+     "w": 165.8,
+     "h": 360,
+     "z": 335,
+     "file": "media/08-basico/img/image-4bf11963-8a38-4a30-b202-915f0b2f238a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 163,
+      "y": 4293,
+      "w": 148,
+      "h": 321
+     }
+    },
+    {
+     "type": "picture",
+     "x": 608,
+     "y": 3257,
+     "w": 470.2,
+     "h": 360,
+     "z": 334,
+     "file": "media/08-basico/img/image-bb15a655-6f51-4168-baf8-7d11e26d22c4.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 4626,
+      "w": 300,
+      "h": 230
+     }
+    },
+    {
+     "type": "picture",
+     "x": -82,
+     "y": 3636,
+     "w": 288,
+     "h": 360,
+     "z": 337,
+     "file": "media/08-basico/img/image-51df917a-da46-4ba0-bed1-e743508c5e5e.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 11,
+      "y": 4868,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": 218,
+     "y": 3636,
+     "w": 288,
+     "h": 360,
+     "z": 338,
+     "file": "media/08-basico/img/image-32c83510-c8a0-4243-be49-f322fb93f7d4.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 164,
+      "y": 4868,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": 518,
+     "y": 3636,
+     "w": 288,
+     "h": 360,
+     "z": 339,
+     "file": "media/08-basico/img/image-55da86c6-3963-470c-b73a-6484f7b6ad22.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 10,
+      "y": 5057,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": 817,
+     "y": 3636,
+     "w": 288,
+     "h": 360,
+     "z": 340,
+     "file": "media/08-basico/img/image-9c8472ce-4353-45d0-84ad-8fe97a076701.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 163,
+      "y": 5057,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": -82,
+     "y": 4011,
+     "w": 288,
+     "h": 360,
+     "z": 341,
+     "file": "media/08-basico/img/image-35241f4b-b618-4ca1-8f16-44ac035907d7.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 10,
+      "y": 5249,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": 218,
+     "y": 4011,
+     "w": 288,
+     "h": 360,
+     "z": 342,
+     "file": "media/08-basico/img/image-602bb7d5-9e8a-4f5b-bb9c-2eed9281d321.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 163,
+      "y": 5249,
+      "w": 146,
+      "h": 184
+     }
+    },
+    {
+     "type": "picture",
+     "x": 518,
+     "y": 4011,
+     "w": 288,
+     "h": 360,
+     "z": 343,
+     "file": "media/08-basico/img/image-514868c6-1638-46af-b1d5-6eeb28bf5a33.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 10,
+      "y": 5440,
+      "w": 146,
+      "h": 183
+     }
+    },
+    {
+     "type": "picture",
+     "x": 817,
+     "y": 4011,
+     "w": 288,
+     "h": 360,
+     "z": 344,
+     "file": "media/08-basico/img/image-fb9f40bf-abe3-48d3-a9e6-0b74be7eb8aa.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 163,
+      "y": 5440,
+      "w": 146,
+      "h": 183
+     }
+    },
+    {
+     "type": "video",
+     "x": 532,
+     "y": 4088,
+     "w": 255,
+     "h": 170,
+     "z": 345,
+     "file": "media/08-basico/video/n1PKO6SLAYCpCRZExlVOV.mp4",
+     "poster": "media/08-basico/poster/n1PKO6SLAYCpCRZExlVOV.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 17,
+      "y": 5479,
+      "w": 128,
+      "h": 86
+     }
+    },
+    {
+     "type": "picture",
+     "x": 20,
+     "y": 4576,
+     "w": 181,
+     "h": 44,
+     "z": 357,
+     "file": "media/08-basico/img/image-89c82419-eb8b-41a9-84e8-a39d9883b3d0.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 2476,
+      "cropH": 602,
+      "originalW": 2478,
+      "originalH": 602
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 354,
+     "y": 4576,
+     "w": 469,
+     "h": 359,
+     "z": 356,
+     "file": "media/08-basico/img/image-8fa73756-5698-4708-bce4-dec49d252122.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 9,
+      "y": 6023,
+      "w": 301,
+      "h": 230
+     }
+    },
+    {
+     "type": "picture",
+     "x": 838,
+     "y": 4576,
+     "w": 165.8,
+     "h": 360,
+     "z": 358,
+     "file": "media/08-basico/img/image-a57b4737-837d-4f59-b0e4-11eb71d13e2a.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 6746,
+      "w": 146,
+      "h": 316
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 4646,
+     "w": 250,
+     "h": 160,
+     "z": 353,
+     "text": "Coordenação da série fotográfica assinada por Jorge Bispo, onde clientes reais expressam a essência da marca, transformando o básico em algo único através de um olhar singular e humano.\n\nDesign e comunicação para a Máquina de Básicos, projeto de varejo autônomo com ativações em pontos icônicos de São Paulo, como o Mirante 9 de Julho e cinemas de rua.",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 4825,
+     "w": 230,
+     "h": 28,
+     "z": 355,
+     "text": "CONCEPT • ART DIRECTION • PHOTOGRAPHY • LANDING PAGE • OOH",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": -60,
+     "y": 4953,
+     "w": 470.2,
+     "h": 360,
+     "z": 354,
+     "file": "media/08-basico/img/image-5cfc2b4d-1a6e-4e73-8f4e-47a5efae18f5.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 9,
+      "y": 6502,
+      "w": 303,
+      "h": 232
+     }
+    },
+    {
+     "type": "picture",
+     "x": 426,
+     "y": 4953,
+     "w": 165.8,
+     "h": 360,
+     "z": 359,
+     "file": "media/08-basico/img/image-da8fedf1-c7f0-4549-9363-8750749ebe53.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 677,
+      "cropH": 1470,
+      "originalW": 677,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 165,
+      "y": 6746,
+      "w": 146,
+      "h": 316
+     }
+    },
+    {
+     "type": "picture",
+     "x": 605,
+     "y": 4953,
+     "w": 470.2,
+     "h": 360,
+     "z": 360,
+     "file": "media/08-basico/img/image-49390c81-e1a8-46d2-a90d-1d38fbb33a80.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 9,
+      "y": 6262,
+      "w": 302,
+      "h": 231
+     }
+    },
+    {
+     "type": "picture",
+     "x": 509,
+     "y": 5275,
+     "w": 510,
+     "h": 462,
+     "z": 361,
+     "file": "media/08-basico/img/image-bdc13376-5fdd-410f-91c7-60ad205ed4c3.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 314,
+      "cropW": 3575,
+      "cropH": 3238,
+      "originalW": 3575,
+      "originalH": 3866
+     },
+     "phone": {
+      "x": -5,
+      "y": 7086,
+      "w": 345,
+      "h": 313
+     }
+    },
+    {
+     "type": "video",
+     "x": -4,
+     "y": 5298,
+     "w": 743,
+     "h": 495,
+     "z": 351,
+     "file": "media/08-basico/video/8w4cPm-4gtflfA51NF0u_.mp4",
+     "poster": "media/08-basico/poster/8w4cPm-4gtflfA51NF0u_.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -57,
+      "y": 7265,
+      "w": 420,
+      "h": 280
+     }
+    },
+    {
+     "type": "picture",
+     "x": 83,
+     "y": 5773,
+     "w": 202.5,
+     "h": 360,
+     "z": 362,
+     "file": "media/08-basico/img/image-891568f6-f053-491f-b193-877c555e22a5.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 11,
+      "y": 7944,
+      "w": 145,
+      "h": 258
+     }
+    },
+    {
+     "type": "picture",
+     "x": 298,
+     "y": 5773,
+     "w": 202.5,
+     "h": 360,
+     "z": 364,
+     "file": "media/08-basico/img/image-51329ca6-9d55-4440-92a1-8739536e9c16.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 165,
+      "y": 7944,
+      "w": 145,
+      "h": 258
+     }
+    },
+    {
+     "type": "picture",
+     "x": 513,
+     "y": 5773,
+     "w": 202.5,
+     "h": 360,
+     "z": 366,
+     "file": "media/08-basico/img/image-87c579aa-15ab-4161-9bbf-b04fa342e7f2.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 11,
+      "y": 8212,
+      "w": 145,
+      "h": 258
+     }
+    },
+    {
+     "type": "picture",
+     "x": 729,
+     "y": 5773,
+     "w": 202.5,
+     "h": 360,
+     "z": 367,
+     "file": "media/08-basico/img/image-28ceedda-92db-4554-b895-418fc4911e8b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1920,
+      "originalW": 1080,
+      "originalH": 1920
+     },
+     "phone": {
+      "x": 165,
+      "y": 8212,
+      "w": 145,
+      "h": 258
+     }
+    },
+    {
+     "type": "video",
+     "x": 729,
+     "y": 5773,
+     "w": 203,
+     "h": 263,
+     "z": 368,
+     "file": "media/08-basico/video/jW06nSf--ZBP-eB2zSjug.mp4",
+     "poster": "media/08-basico/poster/jW06nSf--ZBP-eB2zSjug.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 165,
+      "y": 8212,
+      "w": 146,
+      "h": 188
+     }
+    },
+    {
+     "type": "video",
+     "x": 103,
+     "y": 5793,
+     "w": 163,
+     "h": 199,
+     "z": 363,
+     "file": "media/08-basico/video/jjne9allYfOBIhWAoJW3f.mp4",
+     "poster": "media/08-basico/poster/jjne9allYfOBIhWAoJW3f.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 26,
+      "y": 7959,
+      "w": 117,
+      "h": 143
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 6170,
+     "w": 850,
+     "h": 461,
+     "z": 365,
+     "file": "media/08-basico/video/iraICOo_auZ3v_Gt2qRAl.mp4",
+     "poster": "media/08-basico/poster/iraICOo_auZ3v_Gt2qRAl.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": -3,
+      "y": 7527,
+      "w": 323,
+      "h": 394
+     }
+    },
+    {
+     "type": "picture",
+     "x": 284,
+     "y": 6220,
+     "w": 470.2,
+     "h": 360,
+     "z": 369,
+     "file": "media/08-basico/img/image-ddb5d8cd-4587-435e-a390-74a7826e794e.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1920,
+      "cropH": 1470,
+      "originalW": 1920,
+      "originalH": 1470
+     },
+     "phone": {
+      "x": 10,
+      "y": 7603,
+      "w": 298,
+      "h": 228
+     }
+    },
+    {
+     "type": "video",
+     "x": 284,
+     "y": 6307,
+     "w": 302,
+     "h": 170,
+     "z": 370,
+     "file": "media/08-basico/video/iraICOo_auZ3v_Gt2qRAl.mp4",
+     "poster": "media/08-basico/poster/iraICOo_auZ3v_Gt2qRAl.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 10,
+      "y": 7658,
+      "w": 191,
+      "h": 108
+     }
+    },
+    {
+     "type": "picture",
+     "x": 60,
+     "y": 6652,
+     "w": 288,
+     "h": 360,
+     "z": 372,
+     "file": "media/08-basico/img/image-39a20ab7-0b17-40f7-ab93-706768d6bc25.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 6,
+      "y": 8487,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 366,
+     "y": 6652,
+     "w": 288,
+     "h": 360,
+     "z": 373,
+     "file": "media/08-basico/img/image-292792c5-e216-4ba8-b1d7-76ca126dbf4e.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 165,
+      "y": 8487,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 673,
+     "y": 6652,
+     "w": 288,
+     "h": 360,
+     "z": 374,
+     "file": "media/08-basico/img/image-cf660672-f6aa-4c22-9bbc-e702827863e8.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 6,
+      "y": 8873,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 60,
+     "y": 7024,
+     "w": 288,
+     "h": 360,
+     "z": 371,
+     "file": "media/08-basico/img/image-6a0f6913-da8c-41e1-8d5e-dad160425285.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 6,
+      "y": 8680,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 366,
+     "y": 7024,
+     "w": 288,
+     "h": 360,
+     "z": 376,
+     "file": "media/08-basico/img/image-afd065d0-0e38-49c2-a6c1-f3f3a0f28141.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 165,
+      "y": 8680,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 673,
+     "y": 7024,
+     "w": 288,
+     "h": 360,
+     "z": 375,
+     "file": "media/08-basico/img/image-ce69c95d-c80c-44a6-8a35-1e01304ccfcd.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1080,
+      "cropH": 1350,
+      "originalW": 1080,
+      "originalH": 1350
+     },
+     "phone": {
+      "x": 165,
+      "y": 8873,
+      "w": 150,
+      "h": 187
+     }
+    },
+    {
+     "type": "picture",
+     "x": 433,
+     "y": 7043,
+     "w": 154,
+     "h": 123,
+     "z": 378,
+     "file": "media/08-basico/img/image-ed8afcbd-0f2e-4086-afcc-c30865d30712.png",
+     "crop": {
+      "cropX": 5,
+      "cropY": 0,
+      "cropW": 1360,
+      "cropH": 1086,
+      "originalW": 1369,
+      "originalH": 1086
+     },
+     "phone": {
+      "x": 200,
+      "y": 8690,
+      "w": 80,
+      "h": 64
+     }
+    },
+    {
+     "type": "video",
+     "x": 406,
+     "y": 7143,
+     "w": 208,
+     "h": 212,
+     "z": 377,
+     "file": "media/08-basico/video/82z4swA8hnhrL70KG9HUE.mp4",
+     "poster": "media/08-basico/poster/82z4swA8hnhrL70KG9HUE.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 186,
+      "y": 8742,
+      "w": 108,
+      "h": 110
+     }
+    }
+   ]
+  },
+  {
+   "uri": "sobre",
+   "height": 1849,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#000000",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "picture",
+     "x": 752.71,
+     "y": 214.06,
+     "w": 230,
+     "h": 351,
+     "z": 313,
+     "angle": -2,
+     "animation": [
+      {
+       "UUID": "26b87f17-c3a1-495e-883b-563b50d5eb96",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 2.4,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -11,
+         "dy": -18
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-e6f9a917-9250-49f9-bf66-09bcad2dd4d3.png",
+     "crop": {
+      "cropX": 71,
+      "cropY": 93,
+      "cropW": 547,
+      "cropH": 834,
+      "originalW": 692,
+      "originalH": 1009
+     },
+     "phone": {
+      "x": 143,
+      "y": 263.5,
+      "w": 177,
+      "h": 274
+     }
+    },
+    {
+     "type": "text",
+     "x": 103,
+     "y": 216,
+     "w": 567,
+     "h": 124,
+     "z": 302,
+     "text": "Sou Bruno Gonzalez, designer e diretor de arte nascido em Osasco, a terra do cachorro-quente. Há mais de 13 anos crio identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.",
+     "phone": {
+      "x": 27,
+      "y": 116,
+      "w": 264,
+      "h": 110
+     }
+    },
+    {
+     "type": "text",
+     "x": 187,
+     "y": 376,
+     "w": 484,
+     "h": 110,
+     "z": 314,
+     "text": "Nesse caminho passei por agências, estúdios e também dentro de marcas, participando de projetos para empresas como Breton, L’Occitane au Brésil, Leroy Merlin, basico.com, Westwing, dōTERRA e Makro Portugal. Meu trabalho combina branding, direção de arte e design digital, com atenção ao craft, à composição e à construção de linguagens visuais consistentes.",
+     "phone": {
+      "x": 131,
+      "y": 605,
+      "w": 163,
+      "h": 216
+     }
+    },
+    {
+     "type": "audio",
+     "x": 719.38,
+     "y": 472.38,
+     "w": 153,
+     "h": 153,
+     "z": 315,
+     "angle": 5,
+     "animation": [
+      {
+       "UUID": "7fb47a7e-6c15-49e0-b6a0-914be3de9141",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": 10
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "embed": "https://soundcloud.com/setmerdj/grace-jones-slave-to-the?si=94101ddd49da49c2b6e8515889666810&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+     "title": "Grace Jones - Slave to the Rhythm by setmerdj",
+     "phone": {
+      "x": 5,
+      "y": 283.03,
+      "w": 153,
+      "h": 153
+     }
+    },
+    {
+     "type": "text",
+     "x": 187,
+     "y": 514,
+     "w": 484,
+     "h": 88,
+     "z": 316,
+     "text": "Nos projetos, busco unir conceito criativo, estratégia e senso estético para construir experiências de marca que vão do branding ao e-commerce, passando por interfaces, campanhas e redes sociais. Também liderei times de criação e acompanhei projetos do conceito à execução.",
+     "phone": {
+      "x": 131,
+      "y": 853,
+      "w": 163,
+      "h": 182
+     }
+    },
+    {
+     "type": "audio",
+     "x": 837.38,
+     "y": 554.38,
+     "w": 153,
+     "h": 153,
+     "z": 326,
+     "angle": -11,
+     "animation": [
+      {
+       "UUID": "1b7b44a8-6d98-4801-bd73-152a008f20d7",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -14,
+         "dy": 28
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "embed": "https://soundcloud.com/mark-e-quark/donna-summer-sunset-people-meq",
+     "title": "Donna  Summer - Sunset People (MEQ Slow Mo Edit) by Mark E Quark",
+     "phone": {
+      "x": 6.24,
+      "y": 412.24,
+      "w": 142,
+      "h": 142
+     }
+    },
+    {
+     "type": "text",
+     "x": 187,
+     "y": 637,
+     "w": 484,
+     "h": 66,
+     "z": 303,
+     "text": "Fora do trabalho, sou apaixonado por fotografia analógica e por explorar cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.",
+     "phone": {
+      "x": 131,
+      "y": 1064,
+      "w": 163,
+      "h": 144
+     }
+    },
+    {
+     "type": "shape",
+     "x": 187,
+     "y": 721,
+     "w": 483,
+     "h": 24,
+     "z": 310,
+     "shape": "line",
+     "color": "#FFFFFF",
+     "phone": {
+      "x": -2,
+      "y": 849,
+      "w": 114,
+      "h": 24
+     }
+    },
+    {
+     "type": "text",
+     "x": 187,
+     "y": 765,
+     "w": 107,
+     "h": 96,
+     "z": 305,
+     "text": "Branding\nIdentidade Visual\nCampanhas\nDigital Design\nE-commerce\nUI",
+     "phone": {
+      "x": 19,
+      "y": 740,
+      "w": 107,
+      "h": 96
+     }
+    },
+    {
+     "type": "text",
+     "x": 353,
+     "y": 765,
+     "w": 125,
+     "h": 128,
+     "z": 306,
+     "text": "Photoshop\nIllustrator\nIndesign\nFigma\nFramer\nFreepik AI\nNano Banana\nRunway",
+     "phone": {
+      "x": 19,
+      "y": 882,
+      "w": 125,
+      "h": 128
+     }
+    },
+    {
+     "type": "text",
+     "x": 523,
+     "y": 765,
+     "w": 85,
+     "h": 22,
+     "z": 307,
+     "text": "Linkedin",
+     "phone": {
+      "x": 27,
+      "y": 58,
+      "w": 85,
+      "h": 22
+     }
+    },
+    {
+     "type": "text",
+     "x": 522,
+     "y": 809,
+     "w": 216,
+     "h": 22,
+     "z": 308,
+     "text": "E-mail",
+     "phone": {
+      "x": 242,
+      "y": 58,
+      "w": 55,
+      "h": 22
+     }
+    },
+    {
+     "type": "text",
+     "x": 523,
+     "y": 850,
+     "w": 85,
+     "h": 22,
+     "z": 309,
+     "text": "WhatsApp",
+     "phone": {
+      "x": 127,
+      "y": 58,
+      "w": 85,
+      "h": 22
+     }
+    },
+    {
+     "type": "picture",
+     "x": 396.67,
+     "y": 989.82,
+     "w": 191,
+     "h": 260,
+     "z": 312,
+     "angle": 3,
+     "animation": [
+      {
+       "UUID": "ae059e52-7350-4284-b058-8d5de53803e9",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 180,
+         "dy": -22
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-24217b37-e62c-42c5-ad94-f4a4b42ddd02.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 454,
+      "cropH": 618,
+      "originalW": 454,
+      "originalH": 618
+     },
+     "phone": {
+      "x": -230.59,
+      "y": 1768.08,
+      "w": 241,
+      "h": 327.67
+     }
+    },
+    {
+     "type": "picture",
+     "x": 393.23,
+     "y": 1026.21,
+     "w": 284.86,
+     "h": 360,
+     "z": 311,
+     "angle": 3,
+     "animation": [
+      {
+       "UUID": "80c660cb-ffd4-411f-b68b-23f5ec9784e0",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "from_scale": 100,
+         "use_move": true,
+         "use_scale": true,
+         "dx": 407,
+         "dy": 299,
+         "scale": 78
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-727fc5af-4df8-457b-a12c-f45f97737304.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 417,
+      "cropH": 527,
+      "originalW": 417,
+      "originalH": 527
+     },
+     "phone": {
+      "x": -328.77,
+      "y": 1482.21,
+      "w": 284.86,
+      "h": 360
+     }
+    },
+    {
+     "type": "picture",
+     "x": 327.71,
+     "y": 1034.85,
+     "w": 418,
+     "h": 255,
+     "z": 304,
+     "angle": -8,
+     "animation": [
+      {
+       "UUID": "6f85e25f-2bf4-4482-8402-fa073756e878",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -312,
+         "dy": 378
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-735c5132-ed9f-469d-b1b4-084b27709e76.png",
+     "crop": {
+      "cropX": 66,
+      "cropY": 86,
+      "cropW": 1383,
+      "cropH": 844,
+      "originalW": 1516,
+      "originalH": 1022
+     },
+     "phone": {
+      "x": -349.74,
+      "y": 2067.86,
+      "w": 344,
+      "h": 209.92
+     }
+    },
+    {
+     "type": "picture",
+     "x": 404.11,
+     "y": 1061.89,
+     "w": 157,
+     "h": 259.22,
+     "z": 317,
+     "angle": 90,
+     "animation": [
+      {
+       "UUID": "be88d789-834a-4d8e-a273-f6196f3e55d9",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.5,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 296,
+         "dy": 80
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-2a29dc0f-4423-412c-ad13-1451b355f520.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 436,
+      "cropH": 720,
+      "originalW": 436,
+      "originalH": 721
+     },
+     "phone": {
+      "x": -63.73,
+      "y": 2625.74,
+      "w": 157,
+      "h": 259.22
+     }
+    },
+    {
+     "type": "picture",
+     "x": 414.52,
+     "y": 1089.27,
+     "w": 204,
+     "h": 250.12,
+     "z": 321,
+     "angle": 16,
+     "animation": [
+      {
+       "UUID": "7248afd9-2891-4ce0-8b42-ae08cf242ff8",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 0,
+         "dy": 309
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-ddfa3b54-4eae-4875-8e50-6c42dedbcfd7.webp",
+     "crop": {
+      "cropX": 92,
+      "cropY": 0,
+      "cropW": 818,
+      "cropH": 1003,
+      "originalW": 1003,
+      "originalH": 1003
+     },
+     "phone": {
+      "x": -401.48,
+      "y": 1785.27,
+      "w": 204,
+      "h": 250.12
+     }
+    },
+    {
+     "type": "picture",
+     "x": 312,
+     "y": 1103,
+     "w": 229,
+     "h": 223,
+     "z": 319,
+     "angle": -5,
+     "file": "media/09-sobre/img/image-b70ee22f-c508-4be7-a3aa-b5ec63e52545.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 747,
+      "cropH": 727,
+      "originalW": 747,
+      "originalH": 728
+     },
+     "phone": {
+      "x": -422.72,
+      "y": 1380.56,
+      "w": 229,
+      "h": 223
+     }
+    },
+    {
+     "type": "picture",
+     "x": 379.98,
+     "y": 1111.84,
+     "w": 194,
+     "h": 291,
+     "z": 323,
+     "angle": -11,
+     "animation": [
+      {
+       "UUID": "cbf82ad2-7346-4769-8bf1-f1fbe94a63f2",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -297,
+         "dy": -125
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-e13cd4df-3d71-48d0-a53a-dfa05685344c.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 1024,
+      "cropH": 1536,
+      "originalW": 1024,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": -235.02,
+      "y": 1287.84,
+      "w": 194,
+      "h": 291
+     }
+    },
+    {
+     "type": "picture",
+     "x": 407.75,
+     "y": 1114.72,
+     "w": 199,
+     "h": 202,
+     "z": 301,
+     "angle": -1,
+     "animation": [
+      {
+       "UUID": "d2b3a0e5-3c51-411e-820d-26ef50954b8a",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": -202,
+         "dy": 129
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-13007d3d-b844-45d3-b052-7124f000133a.png",
+     "crop": {
+      "cropX": 71,
+      "cropY": 84,
+      "cropW": 837,
+      "cropH": 849,
+      "originalW": 989,
+      "originalH": 1022
+     },
+     "phone": {
+      "x": -120,
+      "y": 2469,
+      "w": 194,
+      "h": 199
+     }
+    },
+    {
+     "type": "picture",
+     "x": 270,
+     "y": 1117,
+     "w": 243,
+     "h": 177,
+     "z": 322,
+     "animation": [
+      {
+       "UUID": "a5553910-b701-447a-a919-8612183d7c8a",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 511,
+         "dy": -68
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-906f0b93-981a-4d2f-b936-30e4aca354f3.webp",
+     "crop": {
+      "cropX": 0,
+      "cropY": 0,
+      "cropW": 999,
+      "cropH": 728,
+      "originalW": 999,
+      "originalH": 728
+     },
+     "phone": {
+      "x": -248,
+      "y": 2412,
+      "w": 243,
+      "h": 177
+     }
+    },
+    {
+     "type": "picture",
+     "x": 509.72,
+     "y": 1119.33,
+     "w": 168,
+     "h": 277.42,
+     "z": 318,
+     "angle": 75,
+     "animation": [
+      {
+       "UUID": "90fc40e6-b474-41ca-b42c-1bee44877196",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 0.4,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 64,
+         "dy": 90
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-5e8c8c7c-bde5-41f1-8d7b-3d5bb1dee095.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 441,
+      "cropH": 728,
+      "originalW": 442,
+      "originalH": 728
+     },
+     "phone": {
+      "x": -244.28,
+      "y": 2214.33,
+      "w": 168,
+      "h": 277.42
+     }
+    },
+    {
+     "type": "picture",
+     "x": 564.93,
+     "y": 1135.52,
+     "w": 202,
+     "h": 274.57,
+     "z": 320,
+     "angle": -16,
+     "animation": [
+      {
+       "UUID": "c6b108bf-7344-4350-89b1-5ae130f8adde",
+       "type": "scroll",
+       "steps": [
+        {
+         "speed": 1,
+         "acceleration": "ease-both",
+         "start_point": "bottom",
+         "start_offset": 0,
+         "use_move": true,
+         "dx": 81,
+         "dy": 239
+        }
+       ],
+       "playOnce": false,
+       "resetWhenOutOfView": false,
+       "trigger": []
+      }
+     ],
+     "file": "media/09-sobre/img/image-62267ff6-f68f-4a5e-b222-585de7f89ce3.webp",
+     "crop": {
+      "cropX": 133,
+      "cropY": 0,
+      "cropW": 738,
+      "cropH": 1003,
+      "originalW": 1003,
+      "originalH": 1003
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 59,
+     "y": 1720,
+     "w": 895,
+     "h": 131,
+     "z": 324,
+     "text": "Let's work together",
+     "phone": {
+      "x": -40,
+      "y": 2873,
+      "w": 401,
+      "h": 116
+     }
+    }
+   ]
+  },
+  {
+   "uri": "off",
+   "height": 3070,
+   "elements": [
+    {
+     "type": "background",
+     "color": "#000000",
+     "phone": {
+      "hidden": false
+     }
+    },
+    {
+     "type": "text",
+     "x": -215.3,
+     "y": 58.6,
+     "w": 54,
+     "h": 28,
+     "z": 326,
+     "fixed": "n",
+     "text": "OFF",
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 20,
+     "y": 211,
+     "w": 314,
+     "h": 93,
+     "z": 324,
+     "text": "OFF",
+     "phone": {
+      "x": 15,
+      "y": 28,
+      "w": 251,
+      "h": 16
+     }
+    },
+    {
+     "type": "video",
+     "x": 496,
+     "y": 278,
+     "w": 500,
+     "h": 281.25,
+     "z": 317,
+     "file": "media/10-off/video/rp1uQge4oCrHuYjD9pzpj.mp4",
+     "poster": "media/10-off/poster/rp1uQge4oCrHuYjD9pzpj.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "text",
+     "x": 182,
+     "y": 321,
+     "w": 314,
+     "h": 40,
+     "z": 302,
+     "text": "Aqui, nem tudo precisa fazer sentido ainda.",
+     "phone": {
+      "x": 15,
+      "y": 138,
+      "w": 251,
+      "h": 32
+     }
+    },
+    {
+     "type": "text",
+     "x": 181,
+     "y": 376,
+     "w": 315,
+     "h": 108,
+     "z": 306,
+     "text": "Um lugar onde testo ideias, exploro caminhos e coloco em prática tudo que venho estudando sobre inteligência artificial nos últimos meses. Nem tudo nasce pronto. Tem tentativa, erro, ajuste e descoberta. Às vezes começa no papel, às vezes direto no digital. O importante aqui é experimentar sem muita regra.",
+     "phone": {
+      "x": 15,
+      "y": 186,
+      "w": 253,
+      "h": 114
+     }
+    },
+    {
+     "type": "video",
+     "x": 33,
+     "y": 484,
+     "w": 500,
+     "h": 281.25,
+     "z": 318,
+     "file": "media/10-off/video/eyvTxFJ2pxA2LEp4mp98i.mp4",
+     "poster": "media/10-off/poster/eyvTxFJ2pxA2LEp4mp98i.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "picture",
+     "x": 566,
+     "y": 571,
+     "w": 386,
+     "h": 210,
+     "z": 321,
+     "file": "media/10-off/img/image-dd832d8f-6790-49b9-a09e-e6fda221aefe.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1408,
+      "cropH": 766,
+      "originalW": 1408,
+      "originalH": 768
+     },
+     "phone": {
+      "hidden": true
+     }
+    },
+    {
+     "type": "video",
+     "x": 308,
+     "y": 705,
+     "w": 372,
+     "h": 207,
+     "z": 319,
+     "file": "media/10-off/video/hgK-62OFflZ_D7wScUHr2.mp4",
+     "poster": "media/10-off/poster/hgK-62OFflZ_D7wScUHr2.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 8,
+      "y": 745,
+      "w": 305.6,
+      "h": 177
+     }
+    },
+    {
+     "type": "picture",
+     "x": 113,
+     "y": 1083,
+     "w": 259,
+     "h": 388,
+     "z": 322,
+     "file": "media/10-off/img/image-c758e1f3-04f7-4c1a-a3ab-ef8b29cda57b.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1024,
+      "cropH": 1534,
+      "originalW": 1024,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": 30,
+      "y": 973,
+      "w": 254,
+      "h": 379
+     }
+    },
+    {
+     "type": "video",
+     "x": 362,
+     "y": 1214,
+     "w": 304,
+     "h": 540,
+     "z": 320,
+     "file": "media/10-off/video/Z-DXhf5jE2laD6U_RuVjO.mp4",
+     "poster": "media/10-off/poster/Z-DXhf5jE2laD6U_RuVjO.jpg",
+     "loop": false,
+     "autoplay": false,
+     "phone": {
+      "x": 8,
+      "y": 1373,
+      "w": 298,
+      "h": 529
+     }
+    },
+    {
+     "type": "picture",
+     "x": 662,
+     "y": 1498,
+     "w": 259,
+     "h": 388,
+     "z": 323,
+     "file": "media/10-off/img/image-bc4053de-56c0-4854-b6fb-1ff594acbbdb.png",
+     "crop": {
+      "cropX": 0,
+      "cropY": 1,
+      "cropW": 1024,
+      "cropH": 1534,
+      "originalW": 1024,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": 30,
+      "y": 1924,
+      "w": 254,
+      "h": 379
+     }
+    },
+    {
+     "type": "video",
+     "x": 97,
+     "y": 2045,
+     "w": 225,
+     "h": 338,
+     "z": 312,
+     "file": "media/10-off/video/-ID0RwRA43v_iIEVnrctt.mp4",
+     "poster": "media/10-off/poster/-ID0RwRA43v_iIEVnrctt.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 0,
+      "y": 3418,
+      "w": 320,
+      "h": 294
+     }
+    },
+    {
+     "type": "video",
+     "x": 363,
+     "y": 2045,
+     "w": 251,
+     "h": 376,
+     "z": 311,
+     "file": "media/10-off/video/jxlQkScXfrMdaBIdbl0P7.mp4",
+     "poster": "media/10-off/poster/jxlQkScXfrMdaBIdbl0P7.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 39,
+      "y": 3065,
+      "w": 218,
+      "h": 327
+     }
+    },
+    {
+     "type": "picture",
+     "x": 692,
+     "y": 2073,
+     "w": 213,
+     "h": 320,
+     "z": 309,
+     "file": "media/10-off/img/image-95b6e8cd-df53-4ad8-8057-8ad01c3e9c62.png",
+     "crop": {
+      "cropX": 1,
+      "cropY": 0,
+      "cropW": 1022,
+      "cropH": 1536,
+      "originalW": 1024,
+      "originalH": 1536
+     },
+     "phone": {
+      "x": 60,
+      "y": 3755,
+      "w": 182,
+      "h": 273
+     }
+    },
+    {
+     "type": "video",
+     "x": 83,
+     "y": 2437,
+     "w": 251,
+     "h": 376,
+     "z": 308,
+     "file": "media/10-off/video/FPaukxGakPevQXI8od9Rw.mp4",
+     "poster": "media/10-off/poster/FPaukxGakPevQXI8od9Rw.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 52,
+      "y": 4028,
+      "w": 218,
+      "h": 326
+     }
+    },
+    {
+     "type": "video",
+     "x": 682,
+     "y": 2456,
+     "w": 251,
+     "h": 376,
+     "z": 307,
+     "file": "media/10-off/video/ItA18ZeSjG9DC2OPySFtw.mp4",
+     "poster": "media/10-off/poster/ItA18ZeSjG9DC2OPySFtw.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 19,
+      "y": 2679,
+      "w": 258,
+      "h": 386
+     }
+    },
+    {
+     "type": "video",
+     "x": 398,
+     "y": 2465,
+     "w": 251,
+     "h": 376,
+     "z": 301,
+     "file": "media/10-off/video/rWA4Sgxn3nMDwllbarydV.mp4",
+     "poster": "media/10-off/poster/rWA4Sgxn3nMDwllbarydV.jpg",
+     "loop": true,
+     "autoplay": true,
+     "phone": {
+      "x": 49,
+      "y": 2361,
+      "w": 208,
+      "h": 310
+     }
+    },
+    {
+     "type": "text",
+     "x": 83,
+     "y": 2940,
+     "w": 895,
+     "h": 79,
+     "z": 303,
+     "text": "brunoelgonzalez@gmail.com",
+     "phone": {
+      "x": 2,
+      "y": 4354,
+      "w": 318,
+      "h": 64
+     }
+    }
+   ]
+  }
+ ]
+}
