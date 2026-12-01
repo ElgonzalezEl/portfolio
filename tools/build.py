@@ -280,6 +280,13 @@ def compute_gaps(widgets, page_h):
 
 
 
+def page_dir(uri):
+    for p in SD['pages']:
+        if p['uri'] == uri:
+            return f"{p['num']:02d}-{uri}"
+    return uri
+
+
 def render_widget(w, page_uri):
     fix = PHONE_FIXES.get(w.get('_id'), {})
     if 'gradient' in fix:
@@ -339,8 +346,16 @@ def render_widget(w, page_uri):
                 vid = url.split('v=')[1].split('&')[0]
             elif 'youtu.be/' in url:
                 vid = url.split('youtu.be/')[1].split('?')[0]
-            inner = (f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" loading="lazy" '
-                     'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+            # capa local + botão de play que abre o vídeo no YouTube (players externos
+            # não carregam em todo lugar, ex.: na prévia do claude.ai)
+            cover = f'site-media/{page_dir(page_uri)}/img/youtube-{vid}.webp'
+            if os.path.exists(os.path.join(ROOT, cover)):
+                inner = (f'<a class="yt-card" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" '
+                         f'><img src="{cover}" alt="" loading="lazy">'
+                         '<span class="yt-play">Assistir no YouTube</span></a>')
+            else:
+                inner = (f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" loading="lazy" '
+                         'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>')
         return f'<div class="{" ".join(cls)}" style="{style}"{attrs}>{inner}</div>'
     if t == 'shape':
         tp = w.get('tp')
@@ -358,6 +373,8 @@ def render_widget(w, page_uri):
                 css.append('border-radius:50%')
         return f'<div class="{" ".join(cls)}" style="{style};{";".join(css)}"{attrs}></div>'
     if t == 'audio':
+        return ''  # players do SoundCloud removidos a pedido
+    if t == 'audio-soundcloud':
         url = w.get('url', '').split('?')[0]
         src = ('https://w.soundcloud.com/player/?url=' + html.escape(url)
                + '&visual=true&show_comments=false&show_user=false&show_reposts=false&hide_related=true')

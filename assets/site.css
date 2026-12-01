@@ -212,3 +212,29 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 700px) {
   .fix-lwt span { font-size: 60px !important; }
 }
+
+/* capa do vídeo do YouTube com botão de play */
+.yt-card { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: #111; }
+.yt-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.yt-card:hover { opacity: 1; }
+.yt-card:hover img { transform: scale(1.03); }
+.yt-play {
+  position: absolute; right: 20px; top: 20px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: #fff; font-size: 14px; line-height: 1;
+  backdrop-filter: blur(6px);
+}
+.yt-play::before {
+  content: ''; width: 32px; height: 32px; border-radius: 50%;
+  background: #fff;
+  -webkit-mask: conic-gradient(#000 0 0);
+}
+.yt-play::after {
+  content: ''; position: absolute; left: 21px; top: 50%; margin-top: -7px;
+  border-style: solid; border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent #000;
+}
+@media (max-width: 700px) { .yt-play { right: auto; top: auto; left: 12px; bottom: 12px; font-size: 12px; } }
