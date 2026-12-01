@@ -51,6 +51,20 @@ def upper_body(path, keep=0.60):
     return im.crop((0, 0, w, int(h * keep)))
 
 
+def with_border(im, color, size=15, dx=9, dy=0):
+    """Contorno sólido levemente deslocado atrás do recorte (efeito adesivo)."""
+    from PIL import ImageFilter
+    a = im.split()[3].point(lambda v: 255 if v > 40 else 0)
+    grown = a.filter(ImageFilter.MaxFilter(size)).filter(ImageFilter.GaussianBlur(1))
+    pad = size + abs(dx) + 2
+    out = Image.new('RGBA', (im.width + pad * 2, im.height + pad), (0, 0, 0, 0))
+    border = Image.new('RGBA', im.size, hexrgb(color) + (255,))
+    border.putalpha(grown)
+    out.alpha_composite(border, (pad + dx, pad + dy))
+    out.alpha_composite(im, (pad, pad))
+    return out.crop((0, 0, out.width, out.height))
+
+
 def fit_h(im, h):
     return im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
 
@@ -73,8 +87,10 @@ def build(name, bg, ink, hen_color, hen_file, lines, cuts, small):
     L, R = (upper_body(os.path.join(T, c)) for c in cuts)
     hh = {1: 520, 2: 470, 3: 430}[len(lines)]
     L, R = fit_h(L, hh), fit_h(R, hh)
-    canvas.alpha_composite(L, (-40, H - L.height))
-    canvas.alpha_composite(R, (W - R.width + 40, H - R.height))
+    bcol = '#FFFFFF' if bg == 'lilas' else ('lilas' if bg == 'ferrugem' else 'off')
+    L, R = with_border(L, bcol), with_border(R, bcol)
+    canvas.alpha_composite(L, (-40 - 26, H - L.height + 26))
+    canvas.alpha_composite(R, (W - R.width + 40 + 26, H - R.height + 26))
     # título na manuscrita, centralizado no topo, com contorno na cor do fundo
     d = ImageDraw.Draw(canvas)
     size = 128 if len(lines) == 1 else (104 if len(lines) == 2 else 74)
