@@ -319,7 +319,8 @@ ANALOG = [  # fotografias analógicas (vinham da colagem do Sobre e do GIF da ho
     'image-62267ff6-f68f-4a5e-b222-585de7f89ce3',
 ]
 OFF_ROW = {'slug': 'off', 'name': 'Off', 'tags': ['Experimentos', 'IA'],
-           'hero': {'kind': 'img', 'src': 'site-media/10-off/img/image-95b6e8cd-df53-4ad8-8057-8ad01c3e9c62.webp'}}
+           'hero': {'kind': 'vid', 'src': 'site-media/10-off/video/FPaukxGakPevQXI8od9Rw.mp4',
+                    'poster': 'site-media/10-off/poster/FPaukxGakPevQXI8od9Rw.webp'}}
 
 
 def build_home(projects):
