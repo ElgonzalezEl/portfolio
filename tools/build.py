@@ -34,7 +34,13 @@ def media(url):
         return None
     if url.startswith('//'):
         url = 'https:' + url
-    return MEDIA.get(url)
+    path = MEDIA.get(url)
+    if not path:
+        return None
+    # usa a versão otimizada (tools/optimize.py) quando existir
+    base, ext = os.path.splitext(os.path.relpath(path, 'media'))
+    opt = os.path.join('site-media', base + (ext if ext in ('.mp4', '.gif') else '.webp'))
+    return opt if os.path.exists(os.path.join(ROOT, opt)) else path
 
 
 def color(c, alpha=None):
@@ -150,6 +156,10 @@ def geo_vars(w):
         pv = ph.get(k, v.get(k))
         if pv is not None:
             v['p' + k] = pv
+    if 'py' in v and PHONE_SHIFT:
+        # usa o centro do elemento para decidir em que lado do vão ele está
+        c = v['py'] + (v.get('ph') or 0) / 2
+        v['py'] = v['py'] - (c - phone_shift(c))
     a = w.get('angle') or 0
     pa = ph.get('angle', a) or 0
     css = ';'.join(f'--{k}:{num(val)}px' for k, val in v.items())
@@ -223,7 +233,51 @@ PHONE_FIXES = {
     # cobrindo a mesma área (y 1913→3015), do preto ao roxo do bloco de baixo.
     '6ac52f84ad5d6ecbadc12771': {'gradient': {'x': -205, 'y': 1913, 'w': 704, 'h': 1102,
                                               'from': '#000000', 'to': '#240c24', 'z': 301}},
+    # Sobre: "Let's work together" — a fonte substituta é mais larga; reduz um pouco no celular.
+    '69b2e35c17d92c5c5d1b2c42': {'phone_class': 'fix-lwt'},
 }
+
+# Vãos verticais vazios maiores que isso (em px da prancheta de celular, 320 de largura)
+# são encurtados para GAP_KEEP, deixando a rolagem no celular mais fluida.
+GAP_MAX = 300
+GAP_KEEP = 120
+PHONE_SHIFT = []   # [(y_fim_do_vao, quanto_removido)] da página atual
+
+
+def phone_shift(y):
+    return y - sum(rem for end, rem in PHONE_SHIFT if y >= end)
+
+
+def phone_ranges(widgets):
+    """Faixas verticais ocupadas por elementos visíveis no celular."""
+    import math
+    out = []
+    for w in widgets:
+        if w['type'] == 'background' or w.get('fixed_position') == 'n':
+            continue
+        ph = w.get('viewport_phone_portrait') or {}
+        if ph.get('hidden', w.get('hidden')) is True:
+            continue
+        y, h, wd = ph.get('y', w.get('y')), ph.get('h', w.get('h')), ph.get('w', w.get('w'))
+        if y is None or h is None:
+            continue
+        a = math.radians(ph.get('angle', w.get('angle')) or 0)
+        hh = abs(h * math.cos(a)) + abs((wd or 0) * math.sin(a))  # caixa girada
+        cy = y + h / 2
+        out.append((cy - hh / 2, cy + hh / 2))
+    fix = [PHONE_FIXES[w['_id']]['gradient'] for w in widgets if 'gradient' in PHONE_FIXES.get(w.get('_id'), {})]
+    out += [(g['y'], g['y'] + g['h']) for g in fix]
+    return sorted(out)
+
+
+def compute_gaps(widgets, page_h):
+    gaps, cur = [], 0
+    for a, b in phone_ranges(widgets) + [(page_h, page_h)]:
+        if a - cur > GAP_MAX:
+            gaps.append((a, a - cur - GAP_KEEP))
+        cur = max(cur, b)
+    return gaps
+
 
 
 def render_widget(w, page_uri):
@@ -233,7 +287,7 @@ def render_widget(w, page_uri):
         ph = {**(w.get('viewport_phone_portrait') or {}), 'hidden': True}
         img = render_widget({**w, '_id': None, 'viewport_phone_portrait': ph}, page_uri)
         div = (f'<div class="el el-shape hide-d" style="--x:0px;--y:0px;--w:0px;--h:0px;'
-               f'--px:{g["x"]}px;--py:{g["y"]}px;--pw:{g["w"]}px;--ph:{g["h"]}px;z-index:{g["z"]};'
+               f'--px:{g["x"]}px;--py:{phone_shift(g["y"] + g["h"] / 2) - g["h"] / 2}px;--pw:{g["w"]}px;--ph:{g["h"]}px;z-index:{g["z"]};'
                f'background:linear-gradient(to bottom,{g["from"]},{g["to"]})"></div>')
         return img + '\n' + div
     t = w['type']
@@ -250,6 +304,8 @@ def render_widget(w, page_uri):
         w = {**w, **ph}
         w['viewport_phone_portrait'] = ph
     cls = ['el', 'el-' + t] + vc
+    if PHONE_FIXES.get(w.get('_id'), {}).get('phone_class'):
+        cls.append(PHONE_FIXES[w['_id']]['phone_class'])
     style = geo_vars(w)
     attrs = anim_attr(w)
     if t == 'text':
@@ -352,10 +408,14 @@ def build(selected):
     for p in pages:
         f = os.path.join(BK, 'data', f"{p['num']:02d}-{p['uri']}.json")
         widgets = json.load(open(f))
+        ph = (p.get('viewport_phone_portrait') or {}).get('height') or p['height']
+        PHONE_SHIFT[:] = compute_gaps(widgets, ph)
+        ph -= sum(r for _, r in PHONE_SHIFT)
+        if PHONE_SHIFT:
+            print(f"  {p['uri']}: celular encurtado em {sum(r for _, r in PHONE_SHIFT):.0f}px ({len(PHONE_SHIFT)} vãos)")
         # widgets fixos (menu/e-mail) são desenhados uma vez no cabeçalho
         body = '\n'.join(filter(None, (render_widget(w, p['uri']) for w in widgets
                                         if w.get('fixed_position') != 'n')))
-        ph = (p.get('viewport_phone_portrait') or {}).get('height') or p['height']
         sections.append(
             f'<section class="page" id="{p["uri"]}" style="--ph-d:{p["height"]}px;--ph-p:{ph}px;background:{page_bg(widgets)}">'
             f'<div class="canvas">\n{body}\n</div></section>')
