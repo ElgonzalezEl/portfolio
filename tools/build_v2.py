@@ -38,8 +38,8 @@ PROJECTS = [
 
 # prévias escolhidas à mão (vídeos mais limpos)
 HERO_PICK = {
-    'basico': {'kind': 'vid', 'src': 'site-media/08-basico/video/RRcjf9lCip_ONkHK-QzdB.mp4',
-               'poster': 'site-media/08-basico/poster/RRcjf9lCip_ONkHK-QzdB.webp'},
+    'basico': {'kind': 'vid', 'src': 'site-media/extra/basico-hover.mp4',
+               'poster': 'site-media/extra/basico-hover.webp'},
     'beyoung': {'kind': 'vid', 'src': 'site-media/04-beyoung/video/KIic8Q7wjMHM44-4e9Lqu.mp4',
                 'poster': 'site-media/04-beyoung/poster/KIic8Q7wjMHM44-4e9Lqu.webp'},
 }
