@@ -299,6 +299,31 @@ def page_bg(widgets):
     return '#000'
 
 
+PROJECTS = [
+    ('jack', "Jack Daniel's", 'Key visual · OOH · Campanha'),
+    ('breton', 'Breton Casa', 'Branding · E-commerce'),
+    ('beyoung', 'Beyoung', 'Key visual · Campanha'),
+    ('loccitanebresil', "L'Occitane au Brésil", 'Campanha digital'),
+    ('botteh', 'Botteh', 'Identidade visual'),
+    ('doterra', 'dōTERRA', 'Social · Identidade'),
+    ('basico', 'basico.com', 'Conceito · Fotografia'),
+]
+
+
+def menu_items(pages):
+    have = {p['uri'] for p in pages}
+    return '\n'.join(
+        f'      <li><a href="#{uri}"><span class="mp-name">{esc(name)}</span>'
+        f'<span class="mp-tags">{esc(tags)}</span></a></li>'
+        for uri, name, tags in PROJECTS if uri in have)
+
+
+def menu_pages(pages):
+    have = {p['uri'] for p in pages}
+    items = [('home', 'Início'), ('sobre', 'Sobre'), ('off', 'Off')]
+    return '\n'.join(f'      <li><a href="#{u}">{n}</a></li>' for u, n in items if u in have)
+
+
 def build(selected):
     pages = SD['pages']
     if selected:
@@ -335,12 +360,26 @@ def build(selected):
 </head>
 <body>
 <header class="site-header">
-  <div class="canvas">
-    <a class="hd hd-sobre" href="#sobre">SOBRE</a>
-    <a class="hd hd-off" href="#off">OFF</a>
-    <a class="hd hd-mail" href="mailto:brunoelgonzalez@gmail.com">brunoelgonzalez@gmail.com</a>
-  </div>
+  <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
 </header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <div class="menu-inner">
+    <ol class="menu-projects">
+{menu_items(pages)}
+    </ol>
+    <ul class="menu-pages">
+{menu_pages(pages)}
+    </ul>
+    <div class="menu-contact">
+      <a href="mailto:brunoelgonzalez@gmail.com">brunoelgonzalez@gmail.com</a>
+      <a href="https://www.linkedin.com/in/el-bruno-gonzalez" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/5511971295115" target="_blank" rel="noopener">WhatsApp</a>
+      <span>São Paulo, Brasil</span>
+    </div>
+  </div>
+</nav>
 <main>
 {chr(10).join(sections)}
 </main>

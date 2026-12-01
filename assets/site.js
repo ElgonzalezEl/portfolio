@@ -99,6 +99,30 @@
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
 
+  // ---------- menu hambúrguer ----------
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  function setMenu(open) {
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(function () { menu.classList.add('is-open'); });
+    } else {
+      menu.classList.remove('is-open');
+      setTimeout(function () { if (!menu.classList.contains('is-open')) menu.hidden = true; }, reduce ? 0 : 350);
+    }
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (open) { var first = menu.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+  }
+  if (btn && menu) {
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+    });
+  }
+
   window.addEventListener('resize', layout);
   window.addEventListener('load', function () { measure(); onScroll(); });
   layout();
