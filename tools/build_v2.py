@@ -625,11 +625,12 @@ def phone_gaps(key, widgets, page_h):
                 if y is not None and h:
                     moved.append((y, y + h))
     gaps, cur = [], 0
-    content = [w for w in widgets if not (w['type'] == 'shape' and ((w.get('viewport_phone_portrait') or {}).get('h') or w.get('h') or 0) > 300)]
-    for a, b_ in build.phone_ranges(content) + [(page_h, page_h)]:
+    for a, b_ in build.phone_ranges(widgets) + [(page_h, page_h)]:
         g = a - cur
-        if g > 110:
-            gaps.append((a, g - 40))
+        if g > build.GAP_MAX:
+            gaps.append((a, g - build.GAP_KEEP))
+        elif g > 80 and any(m0 < a and m1 > cur for m0, m1 in moved):
+            gaps.append((a, g - 50))
         cur = max(cur, b_)
     return gaps
 
@@ -697,7 +698,7 @@ def rm_section(key, mono=None):
     drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i} | set(PHONE_DUPS.get(key, []))
     widgets = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
     widgets = center_first_row(key, widgets)
-    widgets, extra_p = fix_phone_layout(widgets)
+    extra_p = 0  # fix_phone_layout desligado: celular segue a diagramação original
     saved_fix = dict(build.PHONE_FIXES)
     if mono:
         widgets, bgcol = mono_widgets(widgets, mono)

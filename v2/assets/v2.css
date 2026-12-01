@@ -372,8 +372,11 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
   .rm-m .mm-txt { margin: 18px 22px; font-size: 16px; line-height: 1.45; }
   .rm-m .mm-tag { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin: 6px 22px; }
   /* cabeçalho legível sobre as cores dos projetos */
-  .project .hd { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); padding-bottom: 10px; }
+  .project .hd { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); padding-bottom: 10px; transition: transform .35s ease; }
+  .project .hd.hd-hide { transform: translateY(-110%); }
   .project .hd .lbl { opacity: .55; }
 }
 
-@media (max-width: 700px) { .rm .el { z-index: var(--pz) !important; } }
+
+/* celular: blocos de cor de fundo sempre atrás das fotos e vídeos */
+@media (max-width: 700px) { .rm .el-shape { z-index: 1 !important; } }

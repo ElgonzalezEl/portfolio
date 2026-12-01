@@ -34,10 +34,8 @@
   function rmScroll() {
     if (!rmEls.length || reduce) return;
     var y = scrollY, vh = innerHeight, s = Number(rm.dataset.s) || 1;
-    var phone = innerWidth <= 700;
     rmEls.forEach(function (o) {
       var a = o.a;
-      if (phone && (o.el.dataset.pstatic || Math.abs(a.dx || 0) > Math.abs(a.dy || 0))) { o.el.style.translate = ''; return; }
       var start = Math.max(0, o.top - vh + (a.offset || 0) * s);
       var d = Math.max(0, (y - start) / s) * (a.speed || 1);
       var len = Math.hypot(a.dx || 0, a.dy || 0) || 300;
@@ -229,4 +227,12 @@
     document.body.classList.remove('leaving');
     if (pv) pv.style.opacity = '';
   });
+  // celular: cabeçalho some ao rolar para baixo e volta ao rolar para cima (deixa as imagens à vista)
+  var hd = document.querySelector('.hd'), lastY = scrollY;
+  if (hd) addEventListener('scroll', function () {
+    var y = scrollY;
+    if (innerWidth <= 700 && y > 120 && y > lastY + 4) hd.classList.add('hd-hide');
+    else if (y < lastY - 4 || y <= 120) hd.classList.remove('hd-hide');
+    lastY = y;
+  }, { passive: true });
 })();
