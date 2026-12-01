@@ -274,6 +274,7 @@ figure { margin: 0; }
   .offx-txt p { grid-column: 1 / -1; text-align: left; }
   .ol { grid-column: span 6 !important; margin-top: 0 !important; }
   .ol:nth-child(3n) { grid-column: 3 / span 8 !important; }
+  .ol.ol-big { grid-column: 1 / -1 !important; }
   .ol:nth-child(2n) { margin-top: 10vh !important; }
   .ft-row span { margin-left: 0; }
 }
