@@ -359,7 +359,6 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
 /* ---------- celular: diagramação própria dos projetos ---------- */
 .rm-m { display: none; }
 @media (max-width: 700px) {
-  .rm { display: none; }
   .rm-m { display: flex; flex-direction: column; gap: 14px; padding: 14px 0 56px; }
   .rm-m .m { width: 100%; background: transparent; }
   .rm-m .mm-full { padding: 0 14px; }
@@ -376,3 +375,5 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
   .project .hd { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); padding-bottom: 10px; }
   .project .hd .lbl { opacity: .55; }
 }
+
+@media (max-width: 700px) { .rm .el { z-index: var(--pz) !important; } }

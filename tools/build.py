@@ -159,13 +159,15 @@ def geo_vars(w):
     if 'py' in v and PHONE_SHIFT:
         # usa o centro do elemento para decidir em que lado do vão ele está
         c = v['py'] + (v.get('ph') or 0) / 2
+        if w.get('type') == 'shape' and (v.get('ph') or 0) > 300:
+            c = v['py'] + 1  # blocos de fundo acompanham pelo topo
         v['py'] = v['py'] - (c - phone_shift(c))
     a = w.get('angle') or 0
     pa = ph.get('angle', a) or 0
     css = ';'.join(f'--{k}:{num(val)}px' for k, val in v.items())
     if a or pa:
         css += f';--a:{num(a)}deg;--pa:{num(pa)}deg'
-    css += f';z-index:{w.get("z", 1)}'
+    css += f';z-index:{w.get("z", 1)};--pz:{ph.get("z", w.get("z", 1))}'
     return css
 
 
@@ -364,6 +366,8 @@ def render_widget(w, page_uri):
     attrs = anim_attr(w)
     if w.get('marquee'):
         attrs += f' data-marquee="{w["marquee"]}"'
+    if w.get('phone_static'):
+        attrs += ' data-pstatic="1"'
     if t == 'text':
         ph = w.get('viewport_phone_portrait') or {}
         d_html = render_blocks(w, w.get('styles'), w.get('blocksMeta'))

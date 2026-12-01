@@ -477,6 +477,100 @@ def top_blocks(key, titles):
     return out
 
 
+def fix_phone_layout(widgets):
+    """Celular: mantém a diagramação do Readymag, mas
+    1) peças com animação horizontal (saem pelas laterais) viram uma grade vertical de 2 colunas;
+    2) foto/vídeo que cobre muito outra foto/vídeo desce até mostrar a de baixo (sobreposição leve);
+    devolve (widgets ajustados, altura extra da página)."""
+    import copy
+    ws = copy.deepcopy(widgets)
+
+    def P(w):
+        ph = w.setdefault('viewport_phone_portrait', {})
+        return ph
+
+    def g(w, k):
+        return P(w).get(k, w.get(k))
+
+    def vis(w):
+        return (g(w, 'hidden') is not True and w['type'] not in ('background',) and w.get('fixed_position') != 'n'
+                and g(w, 'y') is not None and g(w, 'h'))
+
+    def opaque(w):
+        if w['type'] == 'video':
+            return True
+        if w['type'] != 'picture' or 'picture' not in w:
+            return False
+        src = build.media(w['picture']['url'])
+        return bool(src) and img_kind(src) == ''
+
+    def hanim(w):
+        for a in w.get('animation') or []:
+            st = (a.get('steps') or [{}])[0]
+            if a.get('type') == 'scroll' and st.get('use_move') and abs(st.get('dx', 0)) > 150 and abs(st.get('dx', 0)) > abs(st.get('dy', 0)):
+                return True
+        return False
+
+    shifts = []  # (y_original, delta): soma em quem está em y >= y_original
+
+    def apply_shifts(skip=()):
+        for w in ws:
+            if id(w) in skip or not vis(w):
+                continue
+            y0 = w.setdefault('_py0', g(w, 'y'))
+            P(w)['y'] = y0 + sum(d for t, d in shifts if y0 >= t)
+
+    # 1) grupos com animação horizontal -> grade vertical
+    hs = sorted([w for w in ws if vis(w) and hanim(w)], key=lambda w: g(w, 'y'))
+    groups = []
+    for w in hs:
+        if groups and g(w, 'y') - groups[-1][-1]['_gy'] < 400:
+            groups[-1].append(w)
+        else:
+            groups.append([w])
+        w['_gy'] = g(w, 'y')
+    placed = set()
+    for grp in groups:
+        top = min(g(w, 'y') for w in grp)
+        bot0 = max(g(w, 'y') + g(w, 'h') for w in grp)
+        grp.sort(key=lambda w: (round(g(w, 'y') / 80), g(w, 'x')))
+        colw, gap, x0 = 148, 10, 7
+        y = [top, top + 30]
+        for k, w in enumerate(grp):
+            c = k % 2
+            h = round(colw * g(w, 'h') / g(w, 'w'))
+            P(w).update({'x': x0 + c * (colw + gap), 'y': y[c], 'w': colw, 'h': h, 'angle': 0})
+            w['_py0'] = y[c]
+            w['_nohanim'] = True
+            y[c] += h + gap
+            placed.add(id(w))
+        delta = max(y) - bot0
+        if delta > 0:
+            shifts.append((bot0 - 1, delta))
+    apply_shifts(placed)
+
+    # 2) foto/vídeo cobrindo outra foto/vídeo: desce a de cima
+    meds = sorted([w for w in ws if vis(w) and opaque(w) and id(w) not in placed], key=lambda w: (g(w, 'y'), g(w, 'x')))
+    for i, top_w in enumerate(meds):
+        for low in meds[:i]:
+            ax0, ay0, ax1, ay1 = g(low, 'x'), g(low, 'y'), g(low, 'x') + g(low, 'w'), g(low, 'y') + g(low, 'h')
+            bx0, by0, bx1, by1 = g(top_w, 'x'), g(top_w, 'y'), g(top_w, 'x') + g(top_w, 'w'), g(top_w, 'y') + g(top_w, 'h')
+            iw, ih = min(ax1, bx1) - max(ax0, bx0), min(ay1, by1) - max(ay0, by0)
+            if iw <= 0 or ih <= 0:
+                continue
+            area = min((ax1 - ax0) * (ay1 - ay0), (bx1 - bx0) * (by1 - by0))
+            if (top_w.get('z') or 0) >= (low.get('z') or 0) and iw * ih > 0.3 * area:
+                d = ay1 - round(0.08 * (ay1 - ay0)) - by0
+                if d > 0:
+                    shifts.append((top_w['_py0'], d))
+                    apply_shifts(placed)
+    extra = sum(d for _, d in shifts)
+    for w in ws:
+        if w.get('_nohanim'):
+            w['phone_static'] = True
+    return ws, extra
+
+
 def center_first_row(key, widgets):
     """Sem o texto/logo à esquerda, a primeira composição fica centralizada (só no computador)."""
     import copy
@@ -514,12 +608,11 @@ def phone_gaps(key, widgets, page_h):
                 if y is not None and h:
                     moved.append((y, y + h))
     gaps, cur = [], 0
-    for a, b_ in build.phone_ranges(widgets) + [(page_h, page_h)]:
+    content = [w for w in widgets if not (w['type'] == 'shape' and ((w.get('viewport_phone_portrait') or {}).get('h') or w.get('h') or 0) > 300)]
+    for a, b_ in build.phone_ranges(content) + [(page_h, page_h)]:
         g = a - cur
-        if g > build.GAP_MAX:
-            gaps.append((a, g - build.GAP_KEEP))
-        elif g > 80 and any(m0 < a and m1 > cur for m0, m1 in moved):
-            gaps.append((a, g - 50))
+        if g > 110:
+            gaps.append((a, g - 40))
         cur = max(cur, b_)
     return gaps
 
@@ -587,13 +680,14 @@ def rm_section(key, mono=None):
     drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i} | set(PHONE_DUPS.get(key, []))
     widgets = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
     widgets = center_first_row(key, widgets)
+    widgets, extra_p = fix_phone_layout(widgets)
     saved_fix = dict(build.PHONE_FIXES)
     if mono:
         widgets, bgcol = mono_widgets(widgets, mono)
         for k, v in list(build.PHONE_FIXES.items()):
             if 'gradient' in v:
                 build.PHONE_FIXES[k] = {'gradient': {**v['gradient'], 'from': bgcol, 'to': bgcol}}
-    ph = (pg.get('viewport_phone_portrait') or {}).get('height') or pg['height']
+    ph = ((pg.get('viewport_phone_portrait') or {}).get('height') or pg['height']) + extra_p
     build.PHONE_SHIFT[:] = phone_gaps(key, widgets, ph)
     ph -= sum(r for _, r in build.PHONE_SHIFT)
     inner = '\n'.join(filter(None, (build.render_widget(w, uri) for w in widgets if w.get('fixed_position') != 'n')))
@@ -637,7 +731,6 @@ def build_project(p, i, projects, mono=None):
 <div class="rm">
 {rm_section(p['key'], mono)}
 </div>
-{mobile_section(p['key'])}
 <a class="next" href="{nxt["slug"]}{sfx}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''
