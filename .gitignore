@@ -2,3 +2,4 @@ preview/
 __pycache__/
 .DS_Store
 *.tmp.mp4
+dist-v2/

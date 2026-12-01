@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Layout novo (v2): site em páginas separadas, gerado a partir dos dados do Readymag.
+
+Uso:  python3 tools/build_v2.py
+Gera: v2/index.html, v2/<projeto>.html, v2/sobre.html, v2/off.html
+      (os arquivos de v2/assets/ são escritos à mão; as mídias vêm de site-media/)
+"""
+import html
+import json
+import os
+import subprocess
+import sys
+from functools import lru_cache
+
+sys.argv = sys.argv[:1]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build  # noqa: E402  (reaproveita o mapa de mídias otimizadas)
+
+ROOT = build.ROOT
+OUT = os.path.join(ROOT, 'v2')
+DATA = os.path.join(ROOT, 'readymag-backup', 'data')
+
+EMAIL = 'brunoelgonzalez@gmail.com'
+LINKEDIN = 'https://www.linkedin.com/in/el-bruno-gonzalez'
+WHATSAPP = 'https://wa.me/5511971295115'
+YEAR = 2026
+
+# (arquivo de dados, endereço da página, nome, títulos dos capítulos quando há mais de um)
+PROJECTS = [
+    ('02-jack', 'jack-daniels', "Jack Daniel's", []),
+    ('03-breton', 'breton-casa', 'Breton Casa', []),
+    ('04-beyoung', 'beyoung', 'Beyoung', ['Hydra', 'Lash Care Duo']),
+    ('05-loccitanebresil', 'loccitane-au-bresil', "L'Occitane au Brésil", ['Brésil', 'Programa de fidelidade']),
+    ('06-botteh', 'botteh', 'Botteh', []),
+    ('07-doterra', 'doterra', 'dōTERRA', []),
+    ('08-basico', 'basico', 'basico.com', ['Jeans', 'Botânico', '#telaembranco']),
+]
+
+TAG_PT = {
+    'ART DIRECTION': 'Direção de arte', 'KEY VISUAL': 'Key visual', 'OOH': 'OOH', 'CAMPAIGN': 'Campanha',
+    'PRODUCT LAUNCH': 'Lançamento', 'SOCIAL CONTENT': 'Social', 'BRANDING': 'Branding',
+    'DIGITAL EXPERIENCE': 'Experiência digital', 'E-COMMERCE': 'E-commerce', 'PHOTOGRAPHY': 'Fotografia',
+    'DIGITAL CAMPAIGN': 'Campanha digital', 'BEAUTY': 'Beleza', 'SOCIAL MEDIA': 'Social',
+    'DIGITAL DESIGN': 'Design digital', 'VISUAL IDENTITY': 'Identidade visual', 'CONCEPT': 'Conceito',
+    'LANDING PAGE': 'Landing page',
+}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------- mídias
+
+@lru_cache(None)
+def dims(path):
+    full = os.path.join(ROOT, path)
+    if path.endswith('.mp4'):
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                            'stream=width,height', '-of', 'csv=p=0', full], capture_output=True, text=True)
+        w, h = r.stdout.strip().split(',')[:2]
+    else:
+        r = subprocess.run(['identify', '-format', '%w %h\n', full + '[0]'], capture_output=True, text=True)
+        w, h = r.stdout.split()[:2]
+    return int(w), int(h)
+
+
+@lru_cache(None)
+def is_decor(path):
+    """Logos/recortes com fundo transparente e degradês: não funcionam no fundo claro do layout novo."""
+    if path.endswith(('.mp4', '.gif')):
+        return False
+    full = os.path.join(ROOT, path)
+    r = subprocess.run(['convert', full, '-alpha', 'extract', '-format', '%[fx:mean]', 'info:'],
+                       capture_output=True, text=True)
+    alpha = float(r.stdout or 1)
+    r = subprocess.run(['convert', full, '-background', 'black', '-alpha', 'remove', '-colorspace', 'gray',
+                        '-format', '%[fx:standard_deviation]', 'info:'], capture_output=True, text=True)
+    sd = float(r.stdout or 1)
+    return alpha < 0.95 or sd < 0.05
+
+
+def media_item(w):
+    if w['type'] == 'video' and w.get('file_meta'):
+        src = build.media(build.VID + w['file_meta']['url'])
+        poster = build.media(build.VID + (w.get('thumbnail_url') or ''))
+        return {'kind': 'vid', 'src': src, 'poster': poster}
+    if w['type'] == 'picture' and 'picture' in w:
+        src = build.media(w['picture']['url'])
+        if src:
+            return {'kind': 'img', 'src': src}
+    if w['type'] == 'video' and w.get('provider_name') != 'File':
+        url = w.get('url', '')
+        vid = url.split('v=')[1].split('&')[0] if 'v=' in url else ''
+        cover = f'site-media/05-loccitanebresil/img/youtube-{vid}.webp'
+        if vid and os.path.exists(os.path.join(ROOT, cover)):
+            return {'kind': 'yt', 'src': cover, 'href': f'https://www.youtube.com/watch?v={vid}'}
+    return None
+
+
+def figure(m, cls='', sizes='', eager=False):
+    w, h = dims(m['src'])
+    ratio = f'{w} / {h}'
+    load = '' if eager else ' loading="lazy"'
+    if m['kind'] == 'vid':
+        poster = f' poster="{esc(m["poster"])}"' if m.get('poster') else ''
+        inner = (f'<video muted loop playsinline preload="none" data-src="{esc(m["src"])}"{poster}></video>')
+    elif m['kind'] == 'yt':
+        inner = (f'<a class="yt" href="{esc(m["href"])}" target="_blank" rel="noopener">'
+                 f'<img src="{esc(m["src"])}" alt=""{load} decoding="async"><span>Assistir no YouTube ↗</span></a>')
+    else:
+        inner = f'<img src="{esc(m["src"])}" alt=""{load} decoding="async">'
+    return f'<figure class="m {cls}" style="aspect-ratio:{ratio}" data-r>{inner}</figure>'
+
+
+# ---------------------------------------------------------------- conteúdo dos projetos
+
+def block_text(w):
+    return [b['text'].replace('‍', '').strip() for b in w.get('blocks', [])]
+
+
+def load_project(key, titles):
+    ws = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('hidden') is not True]
+    texts = sorted([w for w in ws if w['type'] == 'text'], key=lambda w: w.get('y', 0))
+    tag_ws = [w for w in texts if '•' in ' '.join(block_text(w))]
+    chapters = []
+    used = set()
+    for tw in tag_ws:
+        # descrição = texto mais próximo acima das tags
+        cands = [w for w in texts if w is not tw and w.get('y', 0) < tw['y'] and tw['y'] - w.get('y', 0) < 400
+                 and id(w) not in used and len(' '.join(block_text(w))) > 60]
+        desc_w = max(cands, key=lambda w: w['y']) if cands else None
+        used.update({id(tw)} | ({id(desc_w)} if desc_w else set()))
+        paras, credits = [], []
+        lines = [ln.strip() for t in (block_text(desc_w) if desc_w else []) for ln in t.split('\n')]
+        for t in lines:
+            if not t:
+                continue
+            if ':' in t and len(t) < 40:
+                k, v = t.split(':', 1)
+                credits.append((k.strip(), v.strip()))
+            else:
+                paras.append(t)
+        tags = [TAG_PT.get(t.strip().upper(), t.strip().title()) for t in ' '.join(block_text(tw)).split('•') if t.strip()]
+        tags = list(dict.fromkeys(tags))
+        start = (desc_w or tw)['y']
+        chapters.append({'start': start, 'paras': paras, 'credits': credits, 'tags': tags})
+    chapters.sort(key=lambda c: c['start'])
+    for i, c in enumerate(chapters):
+        c['title'] = titles[i] if i < len(titles) else ''
+        c['lo'] = -1e9 if i == 0 else c['start'] - 250
+        c['hi'] = chapters[i + 1]['start'] - 250 if i + 1 < len(chapters) else 1e9
+        c['items'] = []
+    # demais textos viram legendas no meio das imagens
+    captions = [w for w in texts if id(w) not in used]
+    seen = set()
+    flow = []
+    for w in ws:
+        if w['type'] in ('picture', 'video'):
+            m = media_item(w)
+            if not m or m['src'] in seen:
+                continue
+            if m['kind'] == 'img' and (is_decor(m['src']) or dims(m['src'])[0] < 260):
+                continue
+            seen.add(m['src'])
+            flow.append((w.get('y', 0), w.get('x', 0), m))
+    for w in captions:
+        t = '\n'.join(x for x in block_text(w) if x)
+        if t:
+            flow.append((w.get('y', 0), w.get('x', 0), {'kind': 'text', 'text': t}))
+    for y, x, m in sorted(flow, key=lambda f: (f[0], f[1])):
+        for c in chapters:
+            if c['lo'] <= y < c['hi']:
+                c['items'].append(m)
+                break
+    return chapters
+
+
+def rows(items):
+    """Distribui as mídias num grid editorial de 12 colunas, alternando composições."""
+    out, i, n = [], 0, 0
+    while i < len(items):
+        m = items[i]
+        if m['kind'] == 'text':
+            side = 'r' if n % 2 == 0 else 'l'
+            paras = ''.join(f'<p>{esc(p)}</p>' for p in m['text'].split('\n'))
+            out.append(f'<div class="row row-text {side}" data-r>{paras}</div>')
+            i += 1
+            n += 1
+            continue
+        w, h = dims(m['src'])
+        land = w / h > 1.15
+        nxt = [x for x in items[i:i + 3] if x['kind'] != 'text']
+        if land:
+            pair = items[i + 1] if i + 1 < len(items) and items[i + 1]['kind'] != 'text' else None
+            if pair and dims(pair['src'])[0] / dims(pair['src'])[1] > 1.15 and n % 3 == 1:
+                out.append(f'<div class="row row-2l">{figure(m)}{figure(pair)}</div>')
+                i += 2
+            else:
+                out.append(f'<div class="row row-1 {"a" if n % 2 == 0 else "b"}">{figure(m)}</div>')
+                i += 1
+        else:
+            run = []
+            while i < len(items) and len(run) < 3 and items[i]['kind'] != 'text':
+                ww, hh = dims(items[i]['src'])
+                if ww / hh > 1.15:
+                    break
+                run.append(items[i])
+                i += 1
+            cls = {1: 'row-p1', 2: 'row-p2', 3: 'row-p3'}[len(run)]
+            out.append(f'<div class="row {cls} {"a" if n % 2 == 0 else "b"}">{"".join(figure(x) for x in run)}</div>')
+        n += 1
+    return '\n'.join(out)
+
+
+def first_video(chapters):
+    for c in chapters:
+        for m in c['items']:
+            if m['kind'] == 'vid':
+                return m
+    for c in chapters:
+        for m in c['items']:
+            if m['kind'] == 'img':
+                return m
+    return None
+
+
+# ---------------------------------------------------------------- moldura das páginas
+
+def page(title, body, desc='', cls='', current=''):
+    def nav(href, label, key):
+        cur = ' aria-current="page"' if key == current else ''
+        return f'<a href="{href}"{cur}>{label}</a>'
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css">
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+</head>
+<body class="{cls}">
+<header class="hd">
+  <a class="hd-c hd-name" href="index.html"><span class="lbl">Bruno Gonzalez</span><span>Brand Designer &amp; Diretor de Arte</span></a>
+  <div class="hd-c hd-loc"><span class="lbl">São Paulo, BR</span><span data-clock>&nbsp;</span></div>
+  <nav class="hd-c hd-nav" aria-label="Navegação"><span class="lbl">Navegação</span><span>{nav('index.html#work', 'Work', 'work')}, {nav('sobre.html', 'Sobre', 'sobre')}, {nav('off.html', 'Off', 'off')}</span></nav>
+  <div class="hd-c hd-theme"><span class="lbl">Tema</span><span><button type="button" data-theme-set="light">Claro</button>, <button type="button" data-theme-set="dark">Escuro</button></span></div>
+</header>
+<main>
+{body}
+</main>
+<footer class="ft">
+  <a class="ft-big" href="mailto:{EMAIL}" data-r>Contato<span aria-hidden="true">↘</span></a>
+  <div class="ft-row">
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
+    <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <span>© {YEAR} Bruno Gonzalez</span>
+  </div>
+</footer>
+<div class="pv" aria-hidden="true"></div>
+<script src="assets/v2.js" defer></script>
+</body>
+</html>
+'''
+
+
+def words(text):
+    """Cada palavra num <span> para a animação de entrada do título."""
+    return ' '.join(f'<span class="w"><span>{esc(t)}</span></span>' for t in text.split())
+
+
+def build_home(projects):
+    chips = [p['hero'] for p in projects if p['hero'] and p['hero']['kind'] == 'vid'][:2]
+
+    def chip(m):
+        return (f'<span class="chip" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" '
+                f'src="{esc(m["src"])}"></video></span>') if m else ''
+    hero = (f'<h1 class="hero-t">{words("Brand designer")} {chip(chips[0] if chips else None)} '
+            f'{words("e diretor de arte.")} {chip(chips[1] if len(chips) > 1 else None)}</h1>')
+    rows_html = []
+    for i, p in enumerate(projects):
+        m = p['hero']
+        data = f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else ''
+        thumb = ''
+        if m:
+            thumb = (f'<span class="thumb"><video muted loop playsinline preload="none" data-src="{esc(m["src"])}"'
+                     + (f' poster="{esc(m["poster"])}"' if m.get('poster') else '') + '></video></span>'
+                     if m['kind'] == 'vid' else f'<span class="thumb"><img src="{esc(m["src"])}" alt="" loading="lazy"></span>')
+        rows_html.append(
+            f'<li data-r><a class="row" href="{p["slug"]}.html"{data}>'
+            f'<span class="n">{i + 1:02d}</span><span class="nm">{esc(p["name"])}</span>'
+            f'<span class="sc">{esc(", ".join(p["tags"][:3]))}</span>{thumb}</a></li>')
+    body = f'''<section class="hero">
+  {hero}
+  <p class="hero-s" data-r>14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.</p>
+  <a class="hero-down" href="#work" data-r>Projetos selecionados ↓</a>
+</section>
+<section class="work" id="work">
+  <div class="work-head" data-r><h2 class="big">Work</h2><span class="count">({len(projects):02d})</span></div>
+  <div class="th"><span>Nº</span><span>Projeto</span><span>Escopo</span></div>
+  <ul class="list">
+    {chr(10).join(rows_html)}
+  </ul>
+</section>'''
+    desc = ('Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências digitais '
+            'para moda, beleza, tecnologia e varejo.')
+    return page('Bruno Gonzalez — Brand Designer & Diretor de Arte', body, desc, 'home', 'work')
+
+
+def build_project(p, i, projects):
+    chs = []
+    for k, c in enumerate(p['chapters']):
+        meta = ''.join(f'<dt>{esc(a)}</dt><dd>{esc(b)}</dd>' for a, b in c['credits'])
+        if c['tags']:
+            meta += f'<dt>Escopo</dt><dd>{esc(", ".join(c["tags"]))}</dd>'
+        head = (f'<div class="ch-l" data-r><span class="lbl">{"Capítulo " + str(k + 1).zfill(2) if len(p["chapters"]) > 1 else "Projeto"}</span>'
+                + (f'<h2 class="ch-t">{esc(c["title"])}</h2>' if c['title'] else '') + '</div>')
+        paras = ''.join(f'<p>{esc(t)}</p>' for t in c['paras'])
+        chs.append(f'''<section class="ch">
+  <div class="ch-grid">{head}<div class="ch-r" data-r><div class="lead">{paras}</div><dl class="meta">{meta}</dl></div></div>
+  <div class="media">
+{rows(c["items"])}
+  </div>
+</section>''')
+    nxt = projects[(i + 1) % len(projects)]
+    hero = figure(p['hero'], 'p-hero-m', eager=True) if p['hero'] else ''
+    name = esc(p['name'])
+    body = f'''<section class="p-hero">
+  {hero}
+  <div class="p-hero-info"><span>{i + 1:02d} / {len(projects):02d}</span><span>{esc(", ".join(p["tags"][:3]))}</span></div>
+</section>
+<section class="p-title" aria-label="{name}">
+  <div class="p-title-track" data-slide><h1>{name}</h1><span aria-hidden="true">{name}</span><span aria-hidden="true">{name}</span></div>
+</section>
+{chr(10).join(chs)}
+<a class="next" href="{nxt["slug"]}.html"{f' data-media="{esc(nxt["hero"]["src"])}" data-kind="{nxt["hero"]["kind"]}"' if nxt["hero"] else ''} data-r>
+  <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
+</a>'''
+    desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')[:160]
+    return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project', 'work')
+
+
+def build_sobre():
+    photo = 'site-media/09-sobre/img/image-e6f9a917-9250-49f9-bf66-09bcad2dd4d3.webp'
+    brands = ["Jack Daniel's", 'Breton', "L'Occitane au Brésil", 'Leroy Merlin', 'basico.com', 'Westwing',
+              'dōTERRA', 'Beyoung', 'Makro Portugal']
+    areas = ['Branding', 'Identidade visual', 'Campanhas', 'Design digital', 'E-commerce', 'UI']
+    tools = ['Photoshop', 'Illustrator', 'InDesign', 'Figma', 'Framer', 'Freepik AI', 'Nano Banana', 'Runway']
+    w, h = dims(photo)
+
+    def lst(xs):
+        return '<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in xs) + '</ul>'
+    body = f'''<section class="ab">
+  <h1 class="ab-lead" data-r>Sou Bruno Gonzalez, brand designer e diretor de arte nascido em Osasco, a terra do cachorro-quente.<sup>*</sup> Há 14 anos crio identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.</h1>
+  <div class="ab-grid">
+    <div class="ab-rows">
+      <div class="ab-row" data-r><span class="lbl">Perfil</span><div><p>Nesse caminho passei por agências, estúdios e também dentro de marcas. Meu trabalho combina branding, direção de arte e design digital, com atenção ao craft, à composição e à construção de linguagens visuais consistentes.</p><p>Nos projetos, busco unir conceito criativo, estratégia e senso estético para construir experiências de marca que vão do branding ao e-commerce, passando por interfaces, campanhas e redes sociais. Também liderei times de criação e acompanhei projetos do conceito à execução.</p></div></div>
+      <div class="ab-row" data-r><span class="lbl">Marcas</span>{lst(brands)}</div>
+      <div class="ab-row ab-2" data-r><span class="lbl">Áreas</span>{lst(areas)}<span class="lbl">Ferramentas</span>{lst(tools)}</div>
+      <div class="ab-row" data-r><span class="lbl">Fora do trabalho</span><div><p>Sou apaixonado por fotografia analógica e por explorar cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p></div></div>
+    </div>
+    <figure class="ab-photo m" style="aspect-ratio:{w} / {h}" data-r><img src="{photo}" alt="Bruno Gonzalez"></figure>
+  </div>
+  <p class="ab-note" data-r><sup>*</sup> Osasco, na Grande São Paulo, disputa com o mundo o título de capital do cachorro-quente.</p>
+</section>'''
+    return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo.', 'sobre', 'sobre')
+
+
+def build_off():
+    ws = [w for w in json.load(open(os.path.join(DATA, '10-off.json'))) if w.get('hidden') is not True]
+    items, seen = [], set()
+    for w in sorted(ws, key=lambda w: (w.get('y', 0), w.get('x', 0))):
+        m = media_item(w) if w['type'] in ('picture', 'video') else None
+        if m and m['src'] not in seen:
+            seen.add(m['src'])
+            items.append(m)
+    grid = '\n'.join(figure(m) for m in items)
+    body = f'''<section class="off">
+  <div class="off-head"><h1 class="big" data-r>Off</h1>
+  <div class="off-txt" data-r><p class="lead-s">Aqui, nem tudo precisa fazer sentido ainda.</p><p>Um lugar onde testo ideias, exploro caminhos e coloco em prática tudo que venho estudando sobre inteligência artificial nos últimos meses. Nem tudo nasce pronto. Tem tentativa, erro, ajuste e descoberta. Às vezes começa no papel, às vezes direto no digital. O importante aqui é experimentar sem muita regra.</p></div></div>
+  <div class="off-grid">
+{grid}
+  </div>
+</section>'''
+    return page('Off — Bruno Gonzalez', body, 'Experimentos e estudos com inteligência artificial.', 'offp', 'off')
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    projects = []
+    for key, slug, name, titles in PROJECTS:
+        chapters = load_project(key, titles)
+        tags = list(dict.fromkeys(t for c in chapters for t in c['tags'] if t != 'Direção de arte'))
+        p = {'slug': slug, 'name': name, 'chapters': chapters, 'tags': tags}
+        p['hero'] = first_video(chapters)
+        if p['hero']:
+            for c in chapters:
+                c['items'] = [m for m in c['items'] if m.get('src') != p['hero']['src']]
+        projects.append(p)
+    pages = {'index.html': build_home(projects), 'sobre.html': build_sobre(), 'off.html': build_off()}
+    for i, p in enumerate(projects):
+        pages[p['slug'] + '.html'] = build_project(p, i, projects)
+    for fn, doc in pages.items():
+        open(os.path.join(OUT, fn), 'w').write(doc)
+    print('v2 gerado:', ', '.join(pages))
+
+
+if __name__ == '__main__':
+    main()
