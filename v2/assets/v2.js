@@ -81,6 +81,11 @@
   var photo = document.querySelector('[data-parallax]');
   var fill = document.querySelector('[data-fill]');
   var fillWords = fill ? fill.querySelectorAll('span') : [];
+  // Off: as peças saem de trás da palavra conforme a rolagem
+  var burst = document.querySelector('[data-burst]');
+  var bursts = burst ? burst.querySelectorAll('.ob') : [];
+  var word = burst ? burst.querySelector('.offx-word') : null;
+  var loose = document.querySelectorAll('.ol[data-speed]');
   var linesReady = false;
   setTimeout(function () { linesReady = true; lines.forEach(function (l) { l.classList.add('moving'); }); onScroll(); }, 1500);
 
@@ -95,6 +100,25 @@
       lines.forEach(function (l, i) {
         var dir = i % 2 === 0 ? -1 : 1;
         l.style.setProperty('--sx', (dir * y * 0.18).toFixed(1) + 'px');
+      });
+    }
+    if (burst) {
+      var br = burst.getBoundingClientRect();
+      var prog = Math.min(1, Math.max(0, -br.top / (br.height - vh)));
+      bursts.forEach(function (el, i) {
+        var t = Math.min(1, Math.max(0, (prog - i * 0.045) / 0.55));
+        t = 1 - Math.pow(1 - t, 3);
+        el.style.setProperty('--t', t.toFixed(4));
+        el.style.setProperty('--o', Math.min(1, t * 4).toFixed(3));
+      });
+      if (word) word.style.setProperty('--ws', (1 - prog * 0.18).toFixed(4));
+    }
+    if (loose.length) {
+      loose.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var off = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed);
+        el.style.setProperty('--py', (-off).toFixed(1) + 'px');
+        if (el.classList.contains('in')) el.style.transform = 'translateY(' + (-off).toFixed(1) + 'px)';
       });
     }
     // foto do Sobre: leve parallax

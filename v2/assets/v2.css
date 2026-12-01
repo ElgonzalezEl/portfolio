@@ -189,14 +189,32 @@ figure { margin: 0; }
 .ab2-tools { grid-column: 7 / span 2; grid-row: 3; margin-top: clamp(40px, 6vw, 100px); }
 .ab2-off { grid-column: 10 / span 3; grid-row: 3; margin-top: clamp(140px, 16vw, 260px); max-width: 34ch; }
 
-/* ---------- off ---------- */
-.off { padding: clamp(110px, 14vw, 200px) var(--pad) 0; }
-.off-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pad); align-items: end; }
-.off-head .big { grid-column: 1 / span 7; }
-.off-txt { grid-column: 8 / span 5; font-size: 15px; }
-.lead-s { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; margin-bottom: 14px; letter-spacing: -.01em; }
-.off-grid { columns: 4; column-gap: var(--gap); margin-top: clamp(48px, 8vw, 120px); }
-.off-grid .m { break-inside: avoid; margin-bottom: var(--gap); }
+/* ---------- off: a palavra no centro, as peças saem dela ---------- */
+.offx { position: relative; height: 280vh; }
+.offx-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.offx-word {
+  position: absolute; left: 50%; top: 50%; z-index: 5; margin: 0;
+  transform: translate(-50%, -54%) scale(var(--ws, 1));
+  font: 500 clamp(140px, 30vw, 560px)/.8 var(--sans); letter-spacing: -.07em;
+  color: var(--ink); pointer-events: none; white-space: nowrap;
+}
+.offx-lead {
+  position: absolute; left: 50%; bottom: clamp(28px, 6vh, 64px); transform: translateX(-50%);
+  font-size: clamp(15px, 1.2vw, 18px); white-space: nowrap; z-index: 6;
+}
+.ob video, .ol video { object-fit: cover; }
+.ob {
+  position: absolute; left: 50%; top: 50%; width: var(--w); overflow: hidden; background: var(--soft);
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--t, 0)), calc(var(--y) * var(--t, 0)))
+             rotate(calc(var(--r) * var(--t, 0))) scale(calc(.25 + .75 * var(--t, 0)));
+  opacity: var(--o, 0); will-change: transform;
+}
+.offx-txt { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pad); padding: clamp(40px, 8vw, 120px) var(--pad); }
+.offx-txt p { grid-column: 4 / span 6; font: 400 clamp(20px, 2vw, 30px)/1.3 var(--sans); letter-spacing: -.02em; text-align: center; }
+.offx-loose { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); row-gap: clamp(40px, 7vw, 120px); padding: 0 var(--pad) clamp(60px, 10vw, 160px); align-items: start; }
+.ol { position: relative; overflow: hidden; background: var(--soft); will-change: transform; }
+.ol[data-r] { opacity: 0; transform: translateY(60px); }
+.ol[data-r].in { opacity: 1; transform: translateY(var(--py, 0px)); transition: opacity 1s var(--ease); }
 
 /* ---------- rodapé ---------- */
 .ft { padding: clamp(28px, 4vw, 56px) var(--pad) calc(env(safe-area-inset-bottom, 0px) + clamp(18px, 2vw, 28px)); }
@@ -250,8 +268,13 @@ figure { margin: 0; }
   .ab2-photo { width: 62%; justify-self: end; }
   .ab2-areas, .ab2-tools { grid-column: span 6 !important; }
   .hd-nav { align-items: flex-end; }
-  .off-head .big, .off-txt { grid-column: 1 / -1; }
-  .off-grid { columns: 2; }
+  .offx { height: 240vh; }
+  .ob { width: calc(var(--w) * 1.7); }
+  .offx-word { font-size: 38vw; }
+  .offx-txt p { grid-column: 1 / -1; text-align: left; }
+  .ol { grid-column: span 6 !important; margin-top: 0 !important; }
+  .ol:nth-child(3n) { grid-column: 3 / span 8 !important; }
+  .ol:nth-child(2n) { margin-top: 10vh !important; }
   .ft-row span { margin-left: 0; }
 }
 

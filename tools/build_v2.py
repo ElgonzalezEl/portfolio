@@ -40,8 +40,8 @@ PROJECTS = [
 HERO_PICK = {
     'basico': {'kind': 'vid', 'src': 'site-media/extra/basico-hover.mp4',
                'poster': 'site-media/extra/basico-hover.webp'},
-    'beyoung': {'kind': 'vid', 'src': 'site-media/04-beyoung/video/KIic8Q7wjMHM44-4e9Lqu.mp4',
-                'poster': 'site-media/04-beyoung/poster/KIic8Q7wjMHM44-4e9Lqu.webp'},
+    'beyoung': {'kind': 'vid', 'src': 'site-media/extra/beyoung-hover.mp4',
+                'poster': 'site-media/extra/beyoung-hover.webp'},
 }
 
 TAG_PT = {
@@ -421,6 +421,40 @@ def build_sobre():
     return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo.', 'sobre', 'sobre')
 
 
+OFF_BURST = [  # (x em vw, y em vh a partir do centro, largura em vw, rotação)
+    (-32, -20, 19, -4), (30, -24, 16, 3), (-38, 20, 15, 2), (34, 20, 18, -3),
+    (-6, -34, 12, 2), (8, 36, 14, -2), (-18, 40, 11, -1), (44, -2, 11, 4),
+]
+# vídeos com faixas pretas gravadas: mostra só a área da imagem (largura, altura útil)
+LETTERBOX = {'amMSW1Hcpl7J2RA98HVrG': (462, 254, 90, 54), 'eyvTxFJ2pxA2LEp4mp98i': (722, 394, 142, 86),
+             'rp1uQge4oCrHuYjD9pzpj': (722, 406, 142, 80), 'zmFGJb7BnFS0wj48wcqnZ': (462, 258, 90, 52)}
+BURST_PICK = ['off-1', 'FPaukxGakPevQXI8od9Rw', 'off-2', 'rWA4Sgxn3nMDwllbarydV', 'Z-DXhf5jE2laD6U_RuVjO',
+              'off-3', '-ID0RwRA43v_iIEVnrctt', 'hgK-62OFflZ_D7wScUHr2']
+OFF_LOOSE = [  # (coluna inicial, colunas, deslocamento vertical em vh, velocidade do parallax)
+    (2, 4, 0, .10), (8, 3, 14, -.06), (5, 3, 6, .14), (10, 3, -6, .04),
+    (1, 3, 18, -.08), (6, 4, 4, .08), (11, 2, 22, .16), (3, 3, 0, -.04),
+    (8, 4, 10, .12), (1, 4, 6, .06),
+]
+
+
+def off_media(m, cls, style, extra=''):
+    w, h = dims(m['src'])
+    key = os.path.splitext(os.path.basename(m['src']))[0]
+    vstyle = ''
+    if key in LETTERBOX:
+        cw, ch, cx, cy = LETTERBOX[key]
+        cw, ch, cx, cy = cw - 6, ch - 6, cx + 3, cy + 3  # margem para não sobrar fio preto
+        vstyle = (f' style="position:absolute;width:{w / cw * 100:.2f}%;height:{h / ch * 100:.2f}%;'
+                  f'left:{-cx / cw * 100:.2f}%;top:{-cy / ch * 100:.2f}%;max-width:none"')
+        w, h = cw, ch
+    if m['kind'] == 'vid':
+        poster = f' poster="{esc(m["poster"])}"' if m.get('poster') else ''
+        inner = f'<video muted loop playsinline preload="none" data-src="{esc(m["src"])}"{poster}{vstyle}></video>'
+    else:
+        inner = f'<img src="{esc(m["src"])}" alt="" loading="lazy" decoding="async">'
+    return f'<figure class="{cls}" style="aspect-ratio:{w} / {h};{style}"{extra}>{inner}</figure>'
+
+
 def build_off():
     ws = [w for w in json.load(open(os.path.join(DATA, '10-off.json'))) if w.get('hidden') is not True]
     items = [{'kind': 'vid', 'src': f'site-media/extra/off/off-{k}.mp4', 'poster': f'site-media/extra/off/off-{k}.webp'}
@@ -431,13 +465,28 @@ def build_off():
         if m and m['src'] not in seen:
             seen.add(m['src'])
             items.append(m)
-    grid = '\n'.join(figure(m) for m in items)
-    body = f'''<section class="off">
-  <div class="off-head"><h1 class="big" data-r>Off</h1>
-  <div class="off-txt" data-r><p class="lead-s">Aqui, nem tudo precisa fazer sentido ainda.</p><p>Um lugar onde testo ideias, exploro caminhos e coloco em prática tudo que venho estudando sobre inteligência artificial nos últimos meses. Nem tudo nasce pronto. Tem tentativa, erro, ajuste e descoberta. Às vezes começa no papel, às vezes direto no digital. O importante aqui é experimentar sem muita regra.</p></div></div>
-  <div class="off-grid">
-{grid}
+    # vídeos repetidos (mesma cena) ficam de fora da explosão
+    by_key = {os.path.splitext(os.path.basename(m['src']))[0]: m for m in items}
+    burst = [by_key[k] for k in BURST_PICK if k in by_key]
+    rest = [m for m in items if m not in burst]
+    burst_html = '\n'.join(
+        off_media(m, 'ob', f'--x:{x}vw;--y:{y}vh;--w:{w}vw;--r:{r}deg', f' data-i="{k}"')
+        for k, (m, (x, y, w, r)) in enumerate(zip(burst, OFF_BURST)))
+    loose_html = '\n'.join(
+        off_media(m, 'ol', f'grid-column:{c} / span {sp};margin-top:{dy}vh', f' data-speed="{sp_}" data-r')
+        for m, (c, sp, dy, sp_) in ((m, OFF_LOOSE[k % len(OFF_LOOSE)]) for k, m in enumerate(rest)))
+    body = f'''<section class="offx" data-burst>
+  <div class="offx-stage">
+    {burst_html}
+    <h1 class="offx-word">Off</h1>
+    <p class="offx-lead">Aqui, nem tudo precisa fazer sentido ainda.</p>
   </div>
+</section>
+<section class="offx-txt" data-r>
+  <p>Um lugar onde testo ideias, exploro caminhos e coloco em prática tudo que venho estudando sobre inteligência artificial nos últimos meses. Nem tudo nasce pronto. Tem tentativa, erro, ajuste e descoberta. Às vezes começa no papel, às vezes direto no digital. O importante aqui é experimentar sem muita regra.</p>
+</section>
+<section class="offx-loose">
+{loose_html}
 </section>'''
     return page('Off — Bruno Gonzalez', body, 'Experimentos e estudos com inteligência artificial.', 'offp', 'off')
 
