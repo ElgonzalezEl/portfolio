@@ -330,3 +330,28 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
 
 /* lista Work: "Escopo" alinhado à direita, como os valores */
 .th span:last-child { text-align: right; }
+
+/* topo das páginas de projeto: nome + texto de abertura lado a lado (sem logo da marca) */
+.pt-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pad); align-items: start;
+  padding-bottom: clamp(56px, 8vw, 130px) !important; border-bottom: 0 !important; }
+.pt-split .pt-head { grid-column: 1 / span 5; }
+.pt-split .p-name { font-size: clamp(44px, 6.4vw, 116px); white-space: normal; line-height: .9; overflow-wrap: break-word; }
+.pt-text { grid-column: 7 / span 6; display: grid; gap: clamp(20px, 2.4vw, 40px); padding-top: 26px; }
+.pt-text.pt-n2 { grid-column: 6 / span 7; grid-template-columns: 1fr 1fr; }
+.pt-col { display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; }
+.pt-col p { margin: 0; }
+.pt-ttl { font-size: 13px; color: var(--mute); }
+.pt-cred { display: flex; flex-direction: column; font-size: 13px; color: var(--mute); }
+.pt-tags { font-size: 12px; letter-spacing: .02em; color: var(--mute); text-transform: uppercase; }
+@media (max-width: 760px) {
+  .pt-split .pt-head, .pt-text, .pt-text.pt-n2 { grid-column: 1 / -1; }
+  .pt-text.pt-n2 { grid-template-columns: 1fr; }
+  .pt-text { padding-top: 8px; }
+}
+
+.rm .page { height: calc((var(--ph-d) - var(--cut-d, 0px)) * var(--s)); }
+.rm .canvas { top: calc(-1 * var(--cut-d, 0px) * var(--s)); }
+@media (max-width: 700px) {
+  .rm .page { height: calc((var(--ph-p) - var(--cut-p, 0px)) * var(--s)); }
+  .rm .canvas { top: calc(-1 * var(--cut-p, 0px) * var(--s)); }
+}

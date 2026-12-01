@@ -14,7 +14,7 @@
     if (vw <= 700) { s = vw / 320; ox = 0; } else { s = Math.min(vw, 1440) / 1224; ox = (vw - 1024 * s) / 2; }
     rm.style.setProperty('--s', s); rm.style.setProperty('--ox', ox + 'px');
     rm.dataset.s = s;
-    rmEls.forEach(function (o) { o.top = o.el.closest('.page').getBoundingClientRect().top + scrollY + o.el.offsetTop * s; });
+    rmEls.forEach(function (o) { o.top = o.el.closest('.canvas').getBoundingClientRect().top + scrollY + o.el.offsetTop * s; });
   }
   if (rm) {
     rm.querySelectorAll('[data-anim]').forEach(function (el) {

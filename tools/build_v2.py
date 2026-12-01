@@ -430,11 +430,54 @@ def mono_widgets(widgets, mode='pb'):
     return out, '#' + bg
 
 
+# Textos de abertura que sobem para a área branca, ao lado do nome: (texto, tags) — no máximo 2 por projeto
+TOP_TEXT = {
+    '02-jack': [('6ac416730e44151f9296b4cf', '6ac416730e44151f9296b4d0')],
+    '03-breton': [('69af838811f23697d2b647a0', '69af83891234d667b55848d8'), ('69b30365d927e9e564ce1107', None)],
+    '04-beyoung': [('69af7c067a8f92add1e54ebf', '69af7c071234d667b5565752'),
+                   ('69b5598e67de90b6fe9d82c8', '69b5598eeed180be6d88a27d')],
+    '05-loccitanebresil': [('69af8020e7c4f5fd589f3d54', '69af8020a35cee2b15457a82'),
+                           ('69c48897e709b860e94a54c2', '69c48897ce02c956d68001ea')],
+    '06-botteh': [('699f00a13303c893640c9544', '699f00a1de95cee271e5de12')],
+    '07-doterra': [('69af7eac11f23697d2b42641', '69af7ead9823dc8dd9b5bc7f')],
+    '08-basico': [('69b4947c48c42b06caa4e012', '69b4947c48c42b06caa4e013'),
+                  ('69b5dbf320c33fc6f2ef56ff', '69b5dbf3ee90a2cf26d8a4cf')],
+}
+# logos das marcas: saem das páginas
+BRAND_LOGOS = {
+    '6ac41830293ccce49425414c', '69adc2ae616a0bb3ee6482f4', '69b248e3a10d9d2db250de76', '69b5598e7d943ad7241dec67',
+    '69a6f848a181301b7841c41b', '69c4892de709b860e94ab0c7', '699f00a0a86ea69874f45342', '69a304cd1a334a69139d9f49',
+    '69b494ac8950708798ecd04a', '69b5e45567de90b6fecd075f', '69c47865069acd678fd1249b',
+}
+
+
+def top_blocks(key, titles):
+    """Parágrafos de abertura (texto corrido, créditos e tags) para a área branca do topo."""
+    ws = {w['_id']: w for w in json.load(open(os.path.join(DATA, key + '.json')))}
+    out = []
+    for n, (tid, gid) in enumerate(TOP_TEXT.get(key, [])):
+        lines = [ln.strip() for b in block_text(ws[tid]) for ln in b.split('\n') if ln.strip()]
+        paras, credits = [], []
+        for t in lines:
+            if ':' in t and len(t) < 40:
+                k, v = t.split(':', 1)
+                credits.append((k.strip(), v.strip()))
+            elif paras and not paras[-1].rstrip().endswith(('.', '!', '?', ':')):
+                paras[-1] = paras[-1].rstrip() + ' ' + t
+            else:
+                paras.append(t)
+        tags = ' '.join(block_text(ws[gid])).strip() if gid else ''
+        out.append({'title': titles[n] if len(TOP_TEXT[key]) > 1 and n < len(titles) else '',
+                    'paras': paras, 'credits': credits, 'tags': tags})
+    return out
+
+
 def rm_section(key, mono=None):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
     pg = next(x for x in build.SD['pages'] if x['uri'] == uri)
-    widgets = json.load(open(os.path.join(DATA, key + '.json')))
+    drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i}
+    widgets = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
     saved_fix = dict(build.PHONE_FIXES)
     if mono:
         widgets, bgcol = mono_widgets(widgets, mono)
@@ -446,7 +489,23 @@ def rm_section(key, mono=None):
     ph -= sum(r for _, r in build.PHONE_SHIFT)
     inner = '\n'.join(filter(None, (build.render_widget(w, uri) for w in widgets if w.get('fixed_position') != 'n')))
     build.PHONE_FIXES.clear(); build.PHONE_FIXES.update(saved_fix)
-    return (f'<section class="page" style="--ph-d:{pg["height"]}px;--ph-p:{ph}px;background:{build.page_bg(widgets)}">'
+    # recolhe o espaço vazio no topo deixado pelo texto/logo que subiram para a área branca
+    def vis_top(phone):
+        ys = []
+        for w in widgets:
+            if w['type'] not in ('picture', 'video', 'text') or w.get('fixed_position') == 'n':
+                continue
+            ph_ = w.get('viewport_phone_portrait') or {}
+            hid = ph_.get('hidden', w.get('hidden')) if phone else w.get('hidden')
+            if hid is True:
+                continue
+            y = ph_.get('y', w.get('y')) if phone else w.get('y')
+            if y is not None:
+                ys.append(y)
+        return min(ys) if ys else 0
+    cut_d = max(0, int(vis_top(False)) - 90) if key in TOP_TEXT else 0
+    cut_p = max(0, int(build.phone_shift(vis_top(True))) - 40) if key in TOP_TEXT else 0
+    return (f'<section class="page" style="--ph-d:{pg["height"]}px;--ph-p:{ph}px;--cut-d:{cut_d}px;--cut-p:{cut_p}px;background:{build.page_bg(widgets)}">'
             f'<div class="canvas">\n{inner}\n</div></section>')
 
 
@@ -455,7 +514,17 @@ def build_project(p, i, projects, mono=None):
     sfx = f'-{mono}' if mono else ''
     name = esc(p['name'])
     nm = f' data-media="{esc(nxt["hero"]["src"])}" data-kind="{nxt["hero"]["kind"]}"' if nxt['hero'] else ''
-    body = f'''<section class="p-title"><span class="p-num">{i + 1:02d} / {len(projects):02d}</span><h1 class="p-name" data-fit>{name}</h1></section>
+    titles = next((t for k, sl, nmx, t in PROJECTS if k == p['key']), [])
+    blocks = top_blocks(p['key'], titles)
+    cols = ''
+    for b in blocks:
+        ttl = f'<span class="pt-ttl">{esc(b["title"])}</span>' if b['title'] else ''
+        paras = ''.join(f'<p>{esc(t)}</p>' for t in b['paras'])
+        cred = ''.join(f'<span>{esc(a)}: {esc(v)}</span>' for a, v in b['credits'])
+        cred = f'<div class="pt-cred">{cred}</div>' if cred else ''
+        tags = f'<div class="pt-tags">{esc(b["tags"])}</div>' if b['tags'] else ''
+        cols += f'<div class="pt-col" data-r>{ttl}{paras}{cred}{tags}</div>'
+    body = f'''<section class="p-title pt-split"><div class="pt-head"><span class="p-num">{i + 1:02d} / {len(projects):02d}</span><h1 class="p-name">{name}</h1></div><div class="pt-text pt-n{len(blocks)}">{cols}</div></section>
 <div class="rm">
 {rm_section(p['key'], mono)}
 </div>
