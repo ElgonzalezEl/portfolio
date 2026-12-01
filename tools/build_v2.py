@@ -524,6 +524,62 @@ def phone_gaps(key, widgets, page_h):
     return gaps
 
 
+def mobile_section(key):
+    """Diagramação própria do celular: peças em sequência, sem sobreposição, fotos inteiras."""
+    uri = key.split('-', 1)[1]
+    drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i} | set(PHONE_DUPS.get(key, []))
+    ws = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
+    bg = build.page_bg(ws)
+    hexbg = bg.lstrip('#')[:6] if bg.startswith('#') else '000000'
+    dark = (0.2126 * int(hexbg[0:2], 16) + 0.7152 * int(hexbg[2:4], 16) + 0.0722 * int(hexbg[4:6], 16)) / 255 < 0.55
+    ink = '#F1EAE3' if dark else '#232220'
+
+    def pos(w):
+        ph = w.get('viewport_phone_portrait') or {}
+        return (ph.get('y', w.get('y') or 0), ph.get('x', w.get('x') or 0))
+    items, seen = [], set()
+    for w in sorted(ws, key=pos):
+        ph = w.get('viewport_phone_portrait') or {}
+        if ph.get('hidden', w.get('hidden')) is True and w.get('hidden') is True:
+            continue
+        if w['type'] in ('picture', 'video'):
+            m = media_item(w)
+            if not m or m['src'] in seen:
+                continue
+            if m['kind'] == 'img':
+                k = img_kind(m['src'])
+                if k == 'skip':
+                    continue
+                m['cls'] = k
+            seen.add(m['src'])
+            items.append(m)
+        elif w['type'] == 'text':
+            t = ' '.join(x for b in block_text(w) for x in b.split('\n') if x.strip()).strip()
+            if t and t not in seen:
+                seen.add(t)
+                items.append({'kind': 'text', 'text': t})
+    out, i = [], 0
+    while i < len(items):
+        m = items[i]
+        if m['kind'] == 'text':
+            cls = 'mm-txt mm-tag' if (len(m['text']) < 40 or '•' in m['text']) else 'mm-txt'
+            out.append(f'<p class="{cls}" data-r>{esc(m["text"])}</p>')
+            i += 1
+            continue
+        w, h = dims(m['src'])
+        nxt = items[i + 1] if i + 1 < len(items) else None
+        portrait = h / w > 1.1 and m.get('cls') not in ('cut',)
+        if (portrait and nxt and nxt['kind'] != 'text' and nxt.get('cls') not in ('cut',)
+                and dims(nxt['src'])[1] / dims(nxt['src'])[0] > 1.1):
+            out.append(f'<div class="mm-pair">{figure(m)}{figure(nxt)}</div>')
+            i += 2
+            continue
+        cls = 'mm-cut' if m.get('cls') in ('cut', 'dark') else 'mm-full'
+        out.append(f'<div class="{cls}">{figure(m)}</div>')
+        i += 1
+    return f'<section class="rm-m" style="background:{bg};color:{ink}">\n' + '\n'.join(out) + '\n</section>'
+
+
 def rm_section(key, mono=None):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
@@ -581,6 +637,7 @@ def build_project(p, i, projects, mono=None):
 <div class="rm">
 {rm_section(p['key'], mono)}
 </div>
+{mobile_section(p['key'])}
 <a class="next" href="{nxt["slug"]}{sfx}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''

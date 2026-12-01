@@ -355,3 +355,24 @@ body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); 
   .rm .page { height: calc((var(--ph-p) - var(--cut-p, 0px)) * var(--s)); }
   .rm .canvas { top: calc(-1 * var(--cut-p, 0px) * var(--s)); }
 }
+
+/* ---------- celular: diagramação própria dos projetos ---------- */
+.rm-m { display: none; }
+@media (max-width: 700px) {
+  .rm { display: none; }
+  .rm-m { display: flex; flex-direction: column; gap: 14px; padding: 14px 0 56px; }
+  .rm-m .m { width: 100%; background: transparent; }
+  .rm-m .mm-full { padding: 0 14px; }
+  .rm-m .mm-full .m { border-radius: 4px; }
+  .rm-m .mm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; align-items: start; }
+  .rm-m .mm-pair .m:last-child { margin-top: 36px; }
+  .rm-m .mm-cut { padding: 10px 22%; }
+  .rm-m .mm-cut .m { overflow: visible; }
+  .rm-m .mm-cut .m, .rm-m .mm-cut .m.dark { background: transparent !important; overflow: visible; }
+  .rm-m .mm-cut .m.dark img { padding: 0; }
+  .rm-m .mm-txt { margin: 18px 22px; font-size: 16px; line-height: 1.45; }
+  .rm-m .mm-tag { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .75; margin: 6px 22px; }
+  /* cabeçalho legível sobre as cores dos projetos */
+  .project .hd { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,.92); backdrop-filter: blur(8px); padding-bottom: 10px; }
+  .project .hd .lbl { opacity: .55; }
+}
