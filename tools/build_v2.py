@@ -256,6 +256,12 @@ def first_video(chapters):
 
 # ---------------------------------------------------------------- moldura das páginas
 
+def asset_v(name):
+    """Versão do arquivo (hash do conteúdo) para o navegador nunca usar um estilo antigo em cache."""
+    import hashlib
+    return hashlib.md5(open(os.path.join(OUT, 'assets', name), 'rb').read()).hexdigest()[:8]
+
+
 def page(title, body, desc='', cls='', current=''):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ''
@@ -272,7 +278,7 @@ def page(title, body, desc='', cls='', current=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="assets/v2.css?v={asset_v('v2.css')}">
 </head>
 <body class="{cls}">
 <header class="hd">
@@ -294,7 +300,7 @@ def page(title, body, desc='', cls='', current=''):
   </div>
 </footer>
 <div class="pv" aria-hidden="true"></div>
-<script src="assets/v2.js" defer></script>
+<script src="assets/v2.js?v={asset_v('v2.js')}" defer></script>
 </body>
 </html>
 '''
