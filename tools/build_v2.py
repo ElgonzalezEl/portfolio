@@ -381,6 +381,7 @@ def pic_stats(path):
     return alpha, float(r.stdout or 1)
 
 
+MONO_TESTS = False  # True gera as páginas de teste <projeto>-pb.html e <projeto>-cinza.html
 MONO_MODES = {
     # sufixo: (fundo, texto) — None no fundo = preto ou branco conforme a cor original da marca
     'pb': None,
@@ -585,8 +586,9 @@ def main():
     pages = {'index.html': build_home(projects), 'sobre.html': build_sobre(), 'off.html': build_off()}
     for i, p in enumerate(projects):
         pages[p['slug'] + '.html'] = build_project(p, i, projects)
-        for mode in MONO_MODES:  # testes sem as cores das marcas
-            pages[f"{p['slug']}-{mode}.html"] = build_project(p, i, projects, mono=mode)
+        if MONO_TESTS:  # testes sem as cores das marcas (desligados)
+            for mode in MONO_MODES:
+                pages[f"{p['slug']}-{mode}.html"] = build_project(p, i, projects, mono=mode)
     for fn, doc in pages.items():
         open(os.path.join(OUT, fn), 'w').write(doc)
     print('v2 gerado:', ', '.join(pages))
