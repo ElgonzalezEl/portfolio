@@ -262,7 +262,7 @@ def asset_v(name):
     return hashlib.md5(open(os.path.join(OUT, 'assets', name), 'rb').read()).hexdigest()[:8]
 
 
-def page(title, body, desc='', cls='', current=''):
+def page(title, body, desc='', cls='', current='', path=''):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a href="{href}"{cur}>{label}</a>'
@@ -273,8 +273,25 @@ def page(title, body, desc='', cls='', current=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="https://www.elgonzalez.me/{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bruno Gonzalez">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.elgonzalez.me/{path}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="https://www.elgonzalez.me/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bruno Gonzalez, Brand Designer e Diretor de Arte">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="https://www.elgonzalez.me/assets/share.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@300;400&display=swap" rel="stylesheet">
@@ -362,7 +379,7 @@ def build_home(projects):
 </section>'''
     desc = ('Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências digitais '
             'para moda, beleza, tecnologia e varejo.')
-    return page('Bruno Gonzalez — Brand Designer & Diretor de Arte', body, desc, 'home', 'work')
+    return page('Bruno Gonzalez — Brand Designer & Diretor de Arte', body, desc, 'home', 'work', '')
 
 
 MONO_DROP = {'image-ab53ec6f-37d5-4cc5-88e1-c5fcc756ce48'}  # degradê roxo decorativo da Jack Daniel's
@@ -734,8 +751,10 @@ def build_project(p, i, projects, mono=None):
 <a class="next" href="{nxt["slug"]}{sfx}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''
-    desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')[:160]
-    return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project' + (f' mono-{mono}' if mono else ''), 'work')
+    desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')
+    if len(desc) > 158:
+        desc = desc[:158].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
+    return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project' + (f' mono-{mono}' if mono else ''), 'work', p['slug'])
 
 
 def build_sobre():
@@ -766,7 +785,7 @@ def build_sobre():
   <div class="ab2-c ab2-tools" data-r><span class="lbl">Ferramentas</span>{lst(tools)}</div>
   <p class="ab2-c ab2-off" data-r><span class="lbl">Fora do trabalho</span>Fotografia analógica e cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p>
 </section>'''
-    return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo.', 'sobre', 'sobre')
+    return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo. 14 anos criando marcas, campanhas e experiências digitais.', 'sobre', 'sobre', 'sobre')
 
 
 OFF_BURST = [  # (x em vw, y em vh a partir do centro, largura em vw, rotação)
@@ -841,7 +860,7 @@ def build_off():
 {off_media(first, 'ol ol-big', 'grid-column:3 / span 8;margin-top:0', ' data-speed="0.05" data-r') if first else ''}
 {loose_html}
 </section>'''
-    return page('Off — Bruno Gonzalez', body, 'Experimentos e estudos com inteligência artificial.', 'offp', 'off')
+    return page('Off — Bruno Gonzalez', body, 'Experimentos e estudos com inteligência artificial.', 'offp', 'off', 'off')
 
 
 def main():
@@ -866,6 +885,11 @@ def main():
                 pages[f"{p['slug']}-{mode}.html"] = build_project(p, i, projects, mono=mode)
     for fn, doc in pages.items():
         open(os.path.join(OUT, fn), 'w').write(doc)
+    urls = [''] + [fn[:-5] for fn in pages if fn != 'index.html']
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>https://www.elgonzalez.me/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: https://www.elgonzalez.me/sitemap.xml\n')
     print('v2 gerado:', ', '.join(pages))
 
 
