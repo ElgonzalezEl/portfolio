@@ -186,23 +186,33 @@
         pv.classList.remove('on');
         pv.style.transform = 'translate3d(-50%,-50%,0) scale(.6)';
       });
+    });
+  }
+
+  // ---------- transição ao abrir um projeto: cortina preta com o nome ----------
+  var curtain = document.querySelector('.curtain');
+  if (curtain) {
+    try {
+      var incoming = sessionStorage.getItem('curtain');
+      if (incoming && !reduce) {
+        sessionStorage.removeItem('curtain');
+        curtain.querySelector('span').textContent = incoming;
+        curtain.classList.add('leave');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { curtain.classList.add('out'); }); });
+        setTimeout(function () { curtain.className = 'curtain'; }, 900);
+      }
+    } catch (e) {}
+    document.querySelectorAll('a[data-name]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || !pv.classList.contains('on')) return;
+        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        var r = pv.getBoundingClientRect();
-        pv.classList.add('expand');
-        pv.style.width = r.width + 'px'; pv.style.height = r.height + 'px';
-        pv.style.transform = 'translate3d(-50%,-50%,0)';
-        requestAnimationFrame(function () {
-          pv.style.left = innerWidth / 2 + 'px'; pv.style.top = innerHeight / 2 + 'px';
-          pv.style.width = innerWidth + 'px'; pv.style.height = innerHeight + 'px';
-        });
-        setTimeout(function () { location.href = a.href; }, 720);
+        if (pv) pv.classList.remove('on');
+        curtain.querySelector('span').textContent = a.dataset.name;
+        curtain.className = 'curtain go';
+        try { sessionStorage.setItem('curtain', a.dataset.name); } catch (err) {}
+        setTimeout(function () { location.href = a.href; }, 750);
       });
     });
-    addEventListener('pageshow', function () {
-      pv.classList.remove('expand', 'on');
-      pv.style.width = pv.style.height = '';
-    });
+    addEventListener('pageshow', function (ev) { if (ev.persisted) curtain.className = 'curtain'; });
   }
 })();

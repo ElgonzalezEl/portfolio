@@ -290,7 +290,6 @@ def page(title, body, desc='', cls='', current=''):
 {body}
 </main>
 <footer class="ft">
-  <a class="ft-big" href="mailto:{EMAIL}" data-r>Contato<span aria-hidden="true">↘</span></a>
   <div class="ft-row">
     <a href="mailto:{EMAIL}">{EMAIL}</a>
     <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -299,6 +298,7 @@ def page(title, body, desc='', cls='', current=''):
   </div>
 </footer>
 <div class="pv" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"><span></span></div>
 <script src="assets/v2.js?v={asset_v('v2.js')}" defer></script>
 </body>
 </html>
@@ -323,8 +323,8 @@ OFF_ROW = {'slug': 'off', 'name': 'Off', 'tags': ['Experimentos', 'IA'],
 
 
 def build_home(projects):
-    photos = [('site-media/extra/montanha.webp' if n.startswith('image-13007d3d') else f'site-media/09-sobre/img/{n}.webp')
-              for n in ANALOG]
+    swap = {'image-13007d3d': 'site-media/extra/montanha.webp', 'image-735c5132': 'site-media/extra/feira.webp'}
+    photos = [swap.get(n[:14], f'site-media/09-sobre/img/{n}.webp') for n in ANALOG]
     hero = '''<h1 class="ht" aria-label="Brand designer e diretor de arte.">
     <span class="ln l1" aria-hidden="true">Brand designer</span>
     <span class="ln l2" aria-hidden="true">e diretor</span>
@@ -333,7 +333,7 @@ def build_home(projects):
     rows_html = []
     for i, p in enumerate(projects + [OFF_ROW]):
         m = p['hero']
-        data = f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else ''
+        data = (f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else '') + f' data-name="{esc(p["name"])}"'
         thumb = ''
         if m:
             thumb = (f'<span class="thumb"><video muted loop playsinline preload="none" data-src="{esc(m["src"])}"'
@@ -344,7 +344,6 @@ def build_home(projects):
             f'<span class="n">{i + 1:02d}</span><span class="nm">{esc(p["name"])}</span>'
             f'<span class="sc">{esc(", ".join(p["tags"][:3]))}</span>{thumb}</a></li>')
     body = f'''<section class="hero" data-trail='{esc(json.dumps(photos))}'>
-  <span class="tag tg1">(01) Branding</span><span class="tag tg2">(02) Direção de arte</span><span class="tag tg3">(03) Digital</span>
   {hero}
   <div class="hero-foot">
     <p class="hero-s">14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.</p>
@@ -384,64 +383,11 @@ def build_project(p, i, projects):
 <div class="rm">
 {rm_section(p['key'])}
 </div>
-<a class="next" href="{nxt["slug"]}.html"{nm} data-r>
+<a class="next" href="{nxt["slug"]}.html"{nm} data-name="{esc(nxt["name"])}" data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''
     desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')[:160]
     return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project', 'work')
-
-
-ANALOG = [  # fotografias analógicas (vinham da colagem do Sobre e do GIF da home)
-    'image-13007d3d-b844-45d3-b052-7124f000133a', 'image-24217b37-e62c-42c5-ad94-f4a4b42ddd02',
-    'image-727fc5af-4df8-457b-a12c-f45f97737304', 'image-735c5132-ed9f-469d-b1b4-084b27709e76',
-    'image-b70ee22f-c508-4be7-a3aa-b5ec63e52545', 'image-2a29dc0f-4423-412c-ad13-1451b355f520',
-    'image-ddfa3b54-4eae-4875-8e50-6c42dedbcfd7', 'image-906f0b93-981a-4d2f-b936-30e4aca354f3',
-    'image-5e8c8c7c-bde5-41f1-8d7b-3d5bb1dee095', 'image-e13cd4df-3d71-48d0-a53a-dfa05685344c',
-    'image-62267ff6-f68f-4a5e-b222-585de7f89ce3',
-]
-OFF_ROW = {'slug': 'off', 'name': 'Off', 'tags': ['Experimentos', 'IA'],
-           'hero': {'kind': 'img', 'src': 'site-media/10-off/img/image-95b6e8cd-df53-4ad8-8057-8ad01c3e9c62.webp'}}
-
-
-def build_home(projects):
-    photos = [('site-media/extra/montanha.webp' if n.startswith('image-13007d3d') else f'site-media/09-sobre/img/{n}.webp')
-              for n in ANALOG]
-    hero = '''<h1 class="ht" aria-label="Brand designer e diretor de arte.">
-    <span class="ln l1" aria-hidden="true">Brand designer</span>
-    <span class="ln l2" aria-hidden="true">e diretor</span>
-    <span class="ln l3" aria-hidden="true">de arte.</span>
-  </h1>'''
-    rows_html = []
-    for i, p in enumerate(projects + [OFF_ROW]):
-        m = p['hero']
-        data = f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else ''
-        thumb = ''
-        if m:
-            thumb = (f'<span class="thumb"><video muted loop playsinline preload="none" data-src="{esc(m["src"])}"'
-                     + (f' poster="{esc(m["poster"])}"' if m.get('poster') else '') + '></video></span>'
-                     if m['kind'] == 'vid' else f'<span class="thumb"><img src="{esc(m["src"])}" alt="" loading="lazy"></span>')
-        rows_html.append(
-            f'<li data-r><a class="row" href="{p["slug"]}.html"{data}>'
-            f'<span class="n">{i + 1:02d}</span><span class="nm">{esc(p["name"])}</span>'
-            f'<span class="sc">{esc(", ".join(p["tags"][:3]))}</span>{thumb}</a></li>')
-    body = f'''<section class="hero" data-trail='{esc(json.dumps(photos))}'>
-  <span class="tag tg1">(01) Branding</span><span class="tag tg2">(02) Direção de arte</span><span class="tag tg3">(03) Digital</span>
-  {hero}
-  <div class="hero-foot">
-    <p class="hero-s">14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.</p>
-    <a class="hero-down" href="#work">Projetos ↓</a>
-  </div>
-</section>
-<section class="work" id="work">
-  <div class="work-head" data-r><h2 class="big">Work</h2><span class="count">({len(projects) + 1:02d})</span></div>
-  <div class="th"><span>Nº</span><span>Projeto</span><span>Escopo</span></div>
-  <ul class="list">
-    {chr(10).join(rows_html)}
-  </ul>
-</section>'''
-    desc = ('Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências digitais '
-            'para moda, beleza, tecnologia e varejo.')
-    return page('Bruno Gonzalez — Brand Designer & Diretor de Arte', body, desc, 'home', 'work')
 
 
 def build_sobre():
@@ -452,45 +398,34 @@ def build_sobre():
     areas = ['Branding', 'Identidade visual', 'Campanhas', 'Design digital', 'E-commerce', 'UI']
     tools = ['Photoshop', 'Illustrator', 'InDesign', 'Figma', 'Magnific', 'Claude Design']
     w, h = dims(photo)
-    bio = ('Nesse caminho passei por agências, estúdios e também dentro de marcas. Meu trabalho combina branding, '
-           'direção de arte e design digital, com atenção ao craft, à composição e à construção de linguagens '
-           'visuais consistentes. Busco unir conceito criativo, estratégia e senso estético para construir '
-           'experiências de marca que vão do branding ao e-commerce, passando por interfaces, campanhas e redes '
-           'sociais. Também liderei times de criação e acompanhei projetos do conceito à execução.')
+    bio = ('Há 14 anos crio identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, '
+           'tecnologia e varejo. Passei por agências, estúdios e também dentro de marcas, sempre unindo conceito '
+           'criativo, estratégia e senso estético, do branding ao e-commerce, passando por interfaces, campanhas e '
+           'redes sociais. Também liderei times de criação e acompanhei projetos do conceito à execução.')
     fill = ' '.join(f'<span>{esc(t)}</span>' for t in bio.split())
 
-    def lst(xs, cls=''):
-        return f'<ul class="{cls}">' + ''.join(f'<li>{esc(x)}</li>' for x in xs) + '</ul>'
-
-    def block(title, content):
-        return f'<div class="ab-b" data-r><h2 class="ab-h">{title}</h2>{content}</div>'
-    marquee = ''.join(f'<span>{esc(b)}</span><i aria-hidden="true">/</i>' for b in brands)
-    body = f'''<section class="ab">
-  <div class="ab-left">
-    <figure class="ab-photo" style="aspect-ratio:{w} / {h}">
-      <img src="{halftone}" alt="Bruno Gonzalez" class="ab-ht">
-      <img src="{photo}" alt="" class="ab-real" aria-hidden="true">
-      <figcaption>Sobre</figcaption>
-    </figure>
-  </div>
-  <div class="ab-right">
-    <p class="ab-intro" data-r>Sou Bruno Gonzalez, brand designer e diretor de arte nascido em Osasco, a terra do cachorro-quente. Há 14 anos crio identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.</p>
-    {block("Perfil", f'<p class="fill" data-fill>{fill}</p>')}
-    {block("Marcas", lst(brands, "cols"))}
-    {block("Áreas", lst(areas, "cols"))}
-    {block("Ferramentas", lst(tools, "cols"))}
-    {block("Fora do trabalho", '<p class="ab-p">Sou apaixonado por fotografia analógica e por explorar cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p>')}
-  </div>
-</section>
-<section class="ab-brands" aria-label="Marcas">
-  <div class="ab-mq-track">{marquee}{marquee}</div>
+    def lst(xs):
+        return '<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in xs) + '</ul>'
+    body = f'''<section class="ab2">
+  <p class="ab2-intro" data-r>Sou Bruno Gonzalez, brand designer e diretor de arte nascido em Osasco, a terra do cachorro-quente.</p>
+  <figure class="ab2-photo" style="aspect-ratio:{w} / {h}" data-r>
+    <img src="{halftone}" alt="Bruno Gonzalez">
+    <img src="{photo}" alt="" class="ab2-real" aria-hidden="true">
+  </figure>
+  <p class="ab2-bio fill" data-fill>{fill}</p>
+  <div class="ab2-c ab2-brands" data-r><span class="lbl">Marcas</span>{lst(brands)}</div>
+  <div class="ab2-c ab2-areas" data-r><span class="lbl">Áreas</span>{lst(areas)}</div>
+  <div class="ab2-c ab2-tools" data-r><span class="lbl">Ferramentas</span>{lst(tools)}</div>
+  <p class="ab2-c ab2-off" data-r><span class="lbl">Fora do trabalho</span>Fotografia analógica e cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p>
 </section>'''
     return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo.', 'sobre', 'sobre')
 
 
 def build_off():
     ws = [w for w in json.load(open(os.path.join(DATA, '10-off.json'))) if w.get('hidden') is not True]
-    items, seen = [], set()
+    items = [{'kind': 'vid', 'src': f'site-media/extra/off/off-{k}.mp4', 'poster': f'site-media/extra/off/off-{k}.webp'}
+             for k in (1, 2, 3)]
+    seen = set()
     for w in sorted(ws, key=lambda w: (w.get('y', 0), w.get('x', 0))):
         m = media_item(w) if w['type'] in ('picture', 'video') else None
         if m and m['src'] not in seen:
