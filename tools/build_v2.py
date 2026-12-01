@@ -36,6 +36,14 @@ PROJECTS = [
     ('08-basico', 'basico', 'basico.com', ['Jeans', 'Botânico', '#telaembranco']),
 ]
 
+# prévias escolhidas à mão (vídeos mais limpos)
+HERO_PICK = {
+    'basico': {'kind': 'vid', 'src': 'site-media/08-basico/video/RRcjf9lCip_ONkHK-QzdB.mp4',
+               'poster': 'site-media/08-basico/poster/RRcjf9lCip_ONkHK-QzdB.webp'},
+    'beyoung': {'kind': 'vid', 'src': 'site-media/04-beyoung/video/KIic8Q7wjMHM44-4e9Lqu.mp4',
+                'poster': 'site-media/04-beyoung/poster/KIic8Q7wjMHM44-4e9Lqu.webp'},
+}
+
 TAG_PT = {
     'ART DIRECTION': 'Direção de arte', 'KEY VISUAL': 'Key visual', 'OOH': 'OOH', 'CAMPAIGN': 'Campanha',
     'PRODUCT LAUNCH': 'Lançamento', 'SOCIAL CONTENT': 'Social', 'BRANDING': 'Branding',
@@ -66,18 +74,23 @@ def dims(path):
 
 
 @lru_cache(None)
-def is_decor(path):
-    """Logos/recortes com fundo transparente e degradês: não funcionam no fundo claro do layout novo."""
+def img_kind(path):
+    """'' = foto normal; 'cut' = recorte com fundo transparente; 'dark' = recorte claro (logo branco),
+    que precisa de fundo escuro para aparecer; 'skip' = degradê decorativo sem conteúdo."""
     if path.endswith(('.mp4', '.gif')):
-        return False
+        return ''
     full = os.path.join(ROOT, path)
     r = subprocess.run(['convert', full, '-alpha', 'extract', '-format', '%[fx:mean]', 'info:'],
                        capture_output=True, text=True)
     alpha = float(r.stdout or 1)
     r = subprocess.run(['convert', full, '-background', 'black', '-alpha', 'remove', '-colorspace', 'gray',
-                        '-format', '%[fx:standard_deviation]', 'info:'], capture_output=True, text=True)
-    sd = float(r.stdout or 1)
-    return alpha < 0.95 or sd < 0.05
+                        '-format', '%[fx:mean] %[fx:standard_deviation]', 'info:'], capture_output=True, text=True)
+    mean, sd = (float(x) for x in (r.stdout.split() or [0, 1]))
+    if sd < 0.05:
+        return 'skip'
+    if alpha < 0.95:
+        return 'dark' if mean / max(alpha, 0.01) > 0.62 else 'cut'
+    return ''
 
 
 def media_item(w):
@@ -110,6 +123,7 @@ def figure(m, cls='', sizes='', eager=False):
                  f'<img src="{esc(m["src"])}" alt=""{load} decoding="async"><span>Assistir no YouTube ↗</span></a>')
     else:
         inner = f'<img src="{esc(m["src"])}" alt=""{load} decoding="async">'
+    cls = (cls + ' ' + m.get('cls', '')).strip()
     return f'<figure class="m {cls}" style="aspect-ratio:{ratio}" data-r>{inner}</figure>'
 
 
@@ -141,6 +155,14 @@ def load_project(key, titles):
                 credits.append((k.strip(), v.strip()))
             else:
                 paras.append(t)
+        # junta linhas quebradas no meio da frase (quebras manuais do Readymag)
+        joined = []
+        for t in paras:
+            if joined and not joined[-1].rstrip().endswith(('.', '!', '?', ':')):
+                joined[-1] = joined[-1].rstrip() + ' ' + t
+            else:
+                joined.append(t)
+        paras = joined
         tags = [TAG_PT.get(t.strip().upper(), t.strip().title()) for t in ' '.join(block_text(tw)).split('•') if t.strip()]
         tags = list(dict.fromkeys(tags))
         start = (desc_w or tw)['y']
@@ -160,12 +182,19 @@ def load_project(key, titles):
             m = media_item(w)
             if not m or m['src'] in seen:
                 continue
-            if m['kind'] == 'img' and (is_decor(m['src']) or dims(m['src'])[0] < 260):
-                continue
+            if m['kind'] == 'img':
+                k = img_kind(m['src'])
+                if k == 'skip':
+                    continue
+                m['cls'] = k
             seen.add(m['src'])
             flow.append((w.get('y', 0), w.get('x', 0), m))
     for w in captions:
-        t = '\n'.join(x for x in block_text(w) if x)
+        t = ''
+        for x in (ln.strip() for b in block_text(w) for ln in b.split('\n')):
+            if not x:
+                continue
+            t = (t + (' ' if t and not t.endswith(('.', '!', '?', ':')) else '\n') + x) if t else x
         if t:
             flow.append((w.get('y', 0), w.get('x', 0), {'kind': 'text', 'text': t}))
     for y, x, m in sorted(flow, key=lambda f: (f[0], f[1])):
@@ -244,14 +273,13 @@ def page(title, body, desc='', cls='', current=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2.css">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="{cls}">
 <header class="hd">
   <a class="hd-c hd-name" href="index.html"><span class="lbl">Bruno Gonzalez</span><span>Brand Designer &amp; Diretor de Arte</span></a>
   <div class="hd-c hd-loc"><span class="lbl">São Paulo, BR</span><span data-clock>&nbsp;</span></div>
   <nav class="hd-c hd-nav" aria-label="Navegação"><span class="lbl">Navegação</span><span>{nav('index.html#work', 'Work', 'work')}, {nav('sobre.html', 'Sobre', 'sobre')}, {nav('off.html', 'Off', 'off')}</span></nav>
-  <div class="hd-c hd-theme"><span class="lbl">Tema</span><span><button type="button" data-theme-set="light">Claro</button>, <button type="button" data-theme-set="dark">Escuro</button></span></div>
+  <a class="hd-c hd-mail" href="mailto:{EMAIL}"><span class="lbl">Contato</span><span>{EMAIL}</span></a>
 </header>
 <main>
 {body}
@@ -277,16 +305,28 @@ def words(text):
     return ' '.join(f'<span class="w"><span>{esc(t)}</span></span>' for t in text.split())
 
 
-def build_home(projects):
-    chips = [p['hero'] for p in projects if p['hero'] and p['hero']['kind'] == 'vid'][:2]
+ANALOG = [  # fotografias analógicas (vinham da colagem do Sobre e do GIF da home)
+    'image-13007d3d-b844-45d3-b052-7124f000133a', 'image-24217b37-e62c-42c5-ad94-f4a4b42ddd02',
+    'image-727fc5af-4df8-457b-a12c-f45f97737304', 'image-735c5132-ed9f-469d-b1b4-084b27709e76',
+    'image-b70ee22f-c508-4be7-a3aa-b5ec63e52545', 'image-2a29dc0f-4423-412c-ad13-1451b355f520',
+    'image-ddfa3b54-4eae-4875-8e50-6c42dedbcfd7', 'image-906f0b93-981a-4d2f-b936-30e4aca354f3',
+    'image-5e8c8c7c-bde5-41f1-8d7b-3d5bb1dee095', 'image-e13cd4df-3d71-48d0-a53a-dfa05685344c',
+    'image-62267ff6-f68f-4a5e-b222-585de7f89ce3',
+]
+OFF_ROW = {'slug': 'off', 'name': 'Off', 'tags': ['Experimentos', 'IA'],
+           'hero': {'kind': 'vid', 'src': 'site-media/10-off/video/zmFGJb7BnFS0wj48wcqnZ.mp4',
+                    'poster': 'site-media/10-off/poster/zmFGJb7BnFS0wj48wcqnZ.webp'}}
 
-    def chip(m):
-        return (f'<span class="chip" aria-hidden="true"><video muted loop playsinline autoplay preload="auto" '
-                f'src="{esc(m["src"])}"></video></span>') if m else ''
-    hero = (f'<h1 class="hero-t">{words("Brand designer")} {chip(chips[0] if chips else None)} '
-            f'{words("e diretor de arte.")} {chip(chips[1] if len(chips) > 1 else None)}</h1>')
+
+def build_home(projects):
+    photos = [f'site-media/09-sobre/img/{n}.webp' for n in ANALOG]
+    hero = '''<h1 class="ht" aria-label="Brand designer e diretor de arte.">
+    <span class="ln l1" aria-hidden="true">Brand designer</span>
+    <span class="ln l2" aria-hidden="true">e diretor</span>
+    <span class="ln l3" aria-hidden="true">de arte.<sup>14 anos</sup></span>
+  </h1>'''
     rows_html = []
-    for i, p in enumerate(projects):
+    for i, p in enumerate(projects + [OFF_ROW]):
         m = p['hero']
         data = f' data-media="{esc(m["src"])}" data-kind="{m["kind"]}"' if m else ''
         thumb = ''
@@ -298,13 +338,17 @@ def build_home(projects):
             f'<li data-r><a class="row" href="{p["slug"]}.html"{data}>'
             f'<span class="n">{i + 1:02d}</span><span class="nm">{esc(p["name"])}</span>'
             f'<span class="sc">{esc(", ".join(p["tags"][:3]))}</span>{thumb}</a></li>')
-    body = f'''<section class="hero">
+    body = f'''<section class="hero" data-trail='{esc(json.dumps(photos))}'>
+  <span class="tag tg1">(01) Branding</span><span class="tag tg2">(02) Direção de arte</span><span class="tag tg3">(03) Digital</span>
   {hero}
-  <p class="hero-s" data-r>14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.</p>
-  <a class="hero-down" href="#work" data-r>Projetos selecionados ↓</a>
+  <div class="hero-foot">
+    <p class="hero-s">14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.</p>
+    <span class="hero-hint">Mova o mouse: fotos analógicas, por Bruno</span>
+    <a class="hero-down" href="#work">Projetos ↓</a>
+  </div>
 </section>
 <section class="work" id="work">
-  <div class="work-head" data-r><h2 class="big">Work</h2><span class="count">({len(projects):02d})</span></div>
+  <div class="work-head" data-r><h2 class="big">Work</h2><span class="count">({len(projects) + 1:02d})</span></div>
   <div class="th"><span>Nº</span><span>Projeto</span><span>Escopo</span></div>
   <ul class="list">
     {chr(10).join(rows_html)}
@@ -337,9 +381,7 @@ def build_project(p, i, projects):
   {hero}
   <div class="p-hero-info"><span>{i + 1:02d} / {len(projects):02d}</span><span>{esc(", ".join(p["tags"][:3]))}</span></div>
 </section>
-<section class="p-title" aria-label="{name}">
-  <div class="p-title-track" data-slide><h1>{name}</h1><span aria-hidden="true">{name}</span><span aria-hidden="true">{name}</span></div>
-</section>
+<section class="p-title"><h1 class="p-name" data-fit data-r>{name}</h1></section>
 {chr(10).join(chs)}
 <a class="next" href="{nxt["slug"]}.html"{f' data-media="{esc(nxt["hero"]["src"])}" data-kind="{nxt["hero"]["kind"]}"' if nxt["hero"] else ''} data-r>
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
@@ -355,21 +397,33 @@ def build_sobre():
     areas = ['Branding', 'Identidade visual', 'Campanhas', 'Design digital', 'E-commerce', 'UI']
     tools = ['Photoshop', 'Illustrator', 'InDesign', 'Figma', 'Framer', 'Freepik AI', 'Nano Banana', 'Runway']
     w, h = dims(photo)
+    bio = ('Nesse caminho passei por agências, estúdios e também dentro de marcas. Meu trabalho combina branding, '
+           'direção de arte e design digital, com atenção ao craft, à composição e à construção de linguagens '
+           'visuais consistentes. Busco unir conceito criativo, estratégia e senso estético para construir '
+           'experiências de marca que vão do branding ao e-commerce, passando por interfaces, campanhas e redes '
+           'sociais.')
+    fill = ' '.join(f'<span>{esc(t)}</span>' for t in bio.split())
 
     def lst(xs):
         return '<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in xs) + '</ul>'
-    body = f'''<section class="ab">
-  <h1 class="ab-lead" data-r>Sou Bruno Gonzalez, brand designer e diretor de arte nascido em Osasco, a terra do cachorro-quente.<sup>*</sup> Há 14 anos crio identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.</h1>
-  <div class="ab-grid">
-    <div class="ab-rows">
-      <div class="ab-row" data-r><span class="lbl">Perfil</span><div><p>Nesse caminho passei por agências, estúdios e também dentro de marcas. Meu trabalho combina branding, direção de arte e design digital, com atenção ao craft, à composição e à construção de linguagens visuais consistentes.</p><p>Nos projetos, busco unir conceito criativo, estratégia e senso estético para construir experiências de marca que vão do branding ao e-commerce, passando por interfaces, campanhas e redes sociais. Também liderei times de criação e acompanhei projetos do conceito à execução.</p></div></div>
-      <div class="ab-row" data-r><span class="lbl">Marcas</span>{lst(brands)}</div>
-      <div class="ab-row ab-2" data-r><span class="lbl">Áreas</span>{lst(areas)}<span class="lbl">Ferramentas</span>{lst(tools)}</div>
-      <div class="ab-row" data-r><span class="lbl">Fora do trabalho</span><div><p>Sou apaixonado por fotografia analógica e por explorar cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p></div></div>
-    </div>
-    <figure class="ab-photo m" style="aspect-ratio:{w} / {h}" data-r><img src="{photo}" alt="Bruno Gonzalez"></figure>
-  </div>
-  <p class="ab-note" data-r><sup>*</sup> Osasco, na Grande São Paulo, disputa com o mundo o título de capital do cachorro-quente.</p>
+    marquee = ''.join(f'<span>{esc(b)}</span><i aria-hidden="true">✦</i>' for b in brands)
+    body = f'''<section class="ab-hero">
+  <figure class="ab-photo" style="aspect-ratio:{w} / {h}"><img src="{photo}" alt="Bruno Gonzalez" data-parallax></figure>
+  <p class="ab-intro" data-r>Brand designer e diretor de arte nascido em Osasco, a terra do cachorro-quente. Há 14 anos crio identidades visuais, campanhas e experiências digitais.</p>
+  <h1 class="ab-name"><span class="w"><span>Bruno</span></span> <span class="w"><span>Gonzalez</span></span></h1>
+</section>
+<section class="ab-fill">
+  <span class="lbl">Perfil</span>
+  <p class="fill" data-fill>{fill}</p>
+</section>
+<section class="ab-brands" aria-label="Marcas">
+  <div class="ab-mq"><div class="ab-mq-track">{marquee}{marquee}</div></div>
+</section>
+<section class="ab-info">
+  <div class="ab-row" data-r><span class="lbl">Marcas</span>{lst(brands)}</div>
+  <div class="ab-row" data-r><span class="lbl">Áreas</span>{lst(areas)}</div>
+  <div class="ab-row" data-r><span class="lbl">Ferramentas</span>{lst(tools)}</div>
+  <div class="ab-row" data-r><span class="lbl">Fora do trabalho</span><p>Sou apaixonado por fotografia analógica e por explorar cidades pelo mundo. Muitas das referências que alimentam meu trabalho vêm dessas caminhadas, quase sempre ao lado do meu cachorro Jorge.</p></div>
 </section>'''
     return page('Sobre — Bruno Gonzalez', body, 'Brand designer e diretor de arte em São Paulo.', 'sobre', 'sobre')
 
@@ -401,6 +455,8 @@ def main():
         tags = list(dict.fromkeys(t for c in chapters for t in c['tags'] if t != 'Direção de arte'))
         p = {'slug': slug, 'name': name, 'chapters': chapters, 'tags': tags}
         p['hero'] = first_video(chapters)
+        if slug in HERO_PICK:
+            p['hero'] = HERO_PICK[slug]
         if p['hero']:
             for c in chapters:
                 c['items'] = [m for m in c['items'] if m.get('src') != p['hero']['src']]

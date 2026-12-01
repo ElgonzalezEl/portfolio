@@ -1,7 +1,7 @@
-// Portfólio v2 — relógio, tema, entradas, revelação no scroll, título deslizante,
+// Portfólio v2 — relógio, entradas, linhas do título que deslizam com a rolagem, trilha de fotos
+// analógicas, revelação no scroll, título do projeto deslizante, texto que se preenche (Sobre),
 // prévia que segue o cursor e transição que expande a imagem ao abrir um projeto.
 (function () {
-  var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -15,20 +15,7 @@
   }
   tick(); setInterval(tick, 15000);
 
-  // ---------- tema claro/escuro ----------
-  function setTheme(t) {
-    root.dataset.theme = t;
-    try { localStorage.setItem('theme', t); } catch (e) {}
-    document.querySelectorAll('[data-theme-set]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.dataset.themeSet === t);
-    });
-  }
-  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(b.dataset.themeSet); });
-  });
-  setTheme(root.dataset.theme || 'light');
-
-  // ---------- entrada do título ----------
+  // ---------- entrada ----------
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('is-in'); }); });
 
   // ---------- revelação no scroll ----------
@@ -49,18 +36,85 @@
   }, { rootMargin: '200px 0px' });
   document.querySelectorAll('video').forEach(function (v) { vio.observe(v); });
 
-  // ---------- título do projeto desliza com a rolagem ----------
-  var track = document.querySelector('[data-slide]');
+  // ---------- efeitos ligados à rolagem ----------
+  var lines = document.querySelectorAll('.ht .ln');
+  // nome do projeto: ajusta o tamanho para caber inteiro na largura, sem cortar
+  var fitEl = document.querySelector('[data-fit]');
+  function fit() {
+    if (!fitEl) return;
+    fitEl.style.fontSize = '100px';
+    var avail = fitEl.parentElement.clientWidth - parseFloat(getComputedStyle(fitEl.parentElement).paddingLeft) * 2;
+    fitEl.style.fontSize = Math.min(100 * avail / fitEl.scrollWidth, innerHeight * 0.42) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var photo = document.querySelector('[data-parallax]');
+  var fill = document.querySelector('[data-fill]');
+  var fillWords = fill ? fill.querySelectorAll('span') : [];
+  var linesReady = false;
+  setTimeout(function () { linesReady = true; lines.forEach(function (l) { l.classList.add('moving'); }); onScroll(); }, 1500);
+
   var ticking = false;
   function onScroll() {
     ticking = false;
-    if (!track || reduce) return;
-    var r = track.parentElement.getBoundingClientRect();
-    var p = (innerHeight - r.top) / (innerHeight + r.height); // 0 → 1 enquanto passa pela tela
-    track.style.transform = 'translate3d(' + (-p * 35) + '%,0,0)';
+    if (reduce) return;
+    var y = scrollY, vh = innerHeight;
+    // título da home: linhas se afastam em direções opostas
+    if (linesReady) {
+      lines.forEach(function (l, i) {
+        var dir = i % 2 === 0 ? -1 : 1;
+        l.style.setProperty('--sx', (dir * y * 0.18).toFixed(1) + 'px');
+      });
+    }
+    // foto do Sobre: leve parallax
+    if (photo) {
+      photo.style.transform = 'scale(1.12) translate3d(0,' + (y * 0.06).toFixed(1) + 'px,0)';
+    }
+    // texto do Sobre: palavras escurecem conforme a leitura
+    if (fill) {
+      var r = fill.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.3)));
+      var n = Math.round(p * fillWords.length);
+      fillWords.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    }
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
   onScroll();
+
+  // ---------- trilha de fotos analógicas na home ----------
+  var hero = document.querySelector('[data-trail]');
+  if (hero && !reduce) {
+    var photos = JSON.parse(hero.dataset.trail);
+    var idx = 0, lastX = -999, lastY = -999;
+    photos.forEach(function (src) { var i = new Image(); i.src = src; }); // pré-carrega
+    function spawn(x, y) {
+      var f = document.createElement('figure');
+      f.className = 'trail';
+      f.style.left = x + 'px'; f.style.top = y + 'px';
+      f.style.setProperty('--r', (Math.random() * 14 - 7).toFixed(1) + 'deg');
+      var im = document.createElement('img'); im.src = photos[idx++ % photos.length]; im.alt = '';
+      f.appendChild(im); hero.appendChild(f);
+      setTimeout(function () { f.remove(); }, 1700);
+    }
+    if (canHover) {
+      hero.addEventListener('mousemove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        if (Math.hypot(x - lastX, y - lastY) > 110) { spawn(x, y); lastX = x; lastY = y; }
+      });
+    } else {
+      // celular: as fotos aparecem sozinhas e também ao tocar
+      var auto = setInterval(function () {
+        if (scrollY > innerHeight) return;
+        var r = hero.getBoundingClientRect();
+        spawn(r.width * (0.2 + Math.random() * 0.6), r.height * (0.2 + Math.random() * 0.45));
+      }, 1100);
+      hero.addEventListener('click', function (e) {
+        var r = hero.getBoundingClientRect(); spawn(e.clientX - r.left, e.clientY - r.top);
+      });
+    }
+  }
 
   // ---------- prévia que segue o cursor ----------
   var pv = document.querySelector('.pv');
@@ -74,9 +128,7 @@
       if (kind === 'vid') {
         el = document.createElement('video');
         el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto'; el.src = src;
-      } else {
-        el = document.createElement('img'); el.src = src; el.alt = '';
-      }
+      } else { el = document.createElement('img'); el.src = src; el.alt = ''; }
       cache[src] = el;
       return el;
     }
@@ -103,7 +155,6 @@
         pv.classList.remove('on');
         pv.style.transform = 'translate3d(-50%,-50%,0) scale(.6)';
       });
-      // ao clicar, a prévia cresce até ocupar a tela e o projeto abre
       a.addEventListener('click', function (e) {
         if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || !pv.classList.contains('on')) return;
         e.preventDefault();
@@ -118,7 +169,6 @@
         setTimeout(function () { location.href = a.href; }, 720);
       });
     });
-    // ao voltar pelo botão do navegador, desfaz a expansão
     addEventListener('pageshow', function () {
       pv.classList.remove('expand', 'on');
       pv.style.width = pv.style.height = '';
