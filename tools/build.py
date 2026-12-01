@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Gera o index.html do portfólio a partir dos dados exportados do Readymag.
+
+Uso:  python3 tools/build.py [pagina1 pagina2 ...]
+      (sem argumentos: todas as páginas)
+
+Lê   readymag-backup/data/*.json, readymag-backup/serverdata.json, readymag-backup/media-map.json
+Gera index.html na raiz do repositório.
+"""
+import html
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BK = os.path.join(ROOT, 'readymag-backup')
+VID = 'https://v-p.rmcdn1.net/'
+
+SD = json.load(open(os.path.join(BK, 'serverdata.json')))['mags']['mag']
+MEDIA = {u: p for u, p in json.load(open(os.path.join(BK, 'media-map.json'))).items()}
+
+FONTS = {
+    'Proto Grotesk': "var(--font-main)",
+    'Roboto': "'Roboto', sans-serif",
+}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def media(url):
+    if not url:
+        return None
+    if url.startswith('//'):
+        url = 'https:' + url
+    return MEDIA.get(url)
+
+
+def color(c, alpha=None):
+    """'FFFFFF64' (RRGGBB + opacidade 0-100 em hex) -> rgba()."""
+    c = str(c or '000000')
+    if len(c) == 3:
+        c = ''.join(ch * 2 for ch in c)
+    r, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
+    a = int(c[6:8], 16) / 100 if len(c) >= 8 else 1
+    if alpha is not None:
+        a *= alpha
+    if a >= 1:
+        return f'#{c[:6].lower()}'
+    return f'rgba({r},{g},{b},{a:.2f})'
+
+
+def num(v):
+    v = float(v)
+    return str(int(v)) if v == int(v) else f'{v:.2f}'.rstrip('0').rstrip('.')
+
+
+# ---------------------------------------------------------------- texto
+
+def run_css(st):
+    css = []
+    for k, v in st.items():
+        if k == 'FONT_FAMILY':
+            css.append(f'font-family:{FONTS.get(v, repr(v))}')
+        elif k == 'FONT_SIZE':
+            css.append(f'font-size:{num(v)}px')
+        elif k == 'FONT_WEIGHT':
+            css.append(f'font-weight:{v}')
+        elif k == 'FONT_STYLE' and v != 'normal':
+            css.append(f'font-style:{v}')
+        elif k == 'COLOR':
+            css.append(f'color:{color(v)}')
+        elif k == 'LETTER_SPACING' and float(v or 0):
+            css.append(f'letter-spacing:{num(v)}px')
+        elif k == 'TRANSFORM' and v:
+            css.append(f'text-transform:{v}')
+    return ';'.join(css)
+
+
+def link_href(ent):
+    d = ent.get('data', {})
+    t = d.get('type')
+    if t == 'Page':
+        return '#' + d.get('url', ''), None
+    if t == 'Email':
+        u = d.get('url', '')
+        return (u if u.startswith('mailto:') else 'mailto:' + u), None
+    return d.get('url', '#'), '_blank'
+
+
+def render_blocks(w, styles, metas):
+    smap = {s['key']: s for s in styles or []}
+    mmap = {m['key']: m.get('data', {}) for m in metas or []}
+    ents = w.get('entityMap') or {}
+    out = []
+    for blk in w.get('blocks', []):
+        text = blk['text']
+        st = smap.get(blk['key'], {}).get('inlineStyles', {})
+        keys, vals = st.get('keys', []), st.get('values', [])
+        per = [dict() for _ in text]
+        for rng in st.get('styles', []):
+            for i in range(rng['offset'], min(len(text), rng['offset'] + rng['length'])):
+                for pair in rng['styles']:
+                    ki, vi = pair.split(';')
+                    per[i][keys[int(ki)]] = vals[int(vi)]
+        ent_at = [None] * len(text)
+        for er in blk.get('entityRanges', []):
+            for i in range(er['offset'], min(len(text), er['offset'] + er['length'])):
+                ent_at[i] = str(er['key'])
+        # agrupa caracteres consecutivos com o mesmo estilo/link
+        runs = []
+        for i, ch in enumerate(text):
+            key = (json.dumps(per[i], sort_keys=True), ent_at[i])
+            if runs and runs[-1][0] == key:
+                runs[-1][1].append(ch)
+            else:
+                runs.append([key, [ch]])
+        meta = mmap.get(blk['key'], {})
+        lh = meta.get('lineHeight')
+        align = (meta.get('align') or 'align-left').replace('align-', '')
+        first = per[0] if per else {}
+        pcss = [f'text-align:{align}']
+        if lh:
+            pcss.append(f'line-height:{num(lh)}px;min-height:{num(lh)}px')
+        if first.get('FONT_SIZE'):
+            pcss.append(run_css({k: first[k] for k in ('FONT_SIZE', 'FONT_FAMILY') if k in first}))
+        inner = []
+        for (sk, ek), chars in runs:
+            s = ''.join(chars).replace('‍', '')
+            span = f'<span style="{run_css(json.loads(sk))}">{esc(s)}</span>' if s else ''
+            if ek is not None and ek in ents and ents[ek].get('type') == 'LINK':
+                href, target = link_href(ents[ek])
+                tgt = f' target="{target}" rel="noopener"' if target else ''
+                span = f'<a href="{esc(href)}"{tgt}>{span}</a>'
+            inner.append(span)
+        out.append(f'<p style="{";".join(pcss)}">{"".join(inner)}</p>')
+    return ''.join(out)
+
+
+# ---------------------------------------------------------------- widgets
+
+def geo_vars(w):
+    ph = w.get('viewport_phone_portrait') or {}
+    v = {}
+    for k in ('x', 'y', 'w', 'h'):
+        if w.get(k) is not None:
+            v[k] = w[k]
+    for k in ('x', 'y', 'w', 'h'):
+        pv = ph.get(k, v.get(k))
+        if pv is not None:
+            v['p' + k] = pv
+    a = w.get('angle') or 0
+    pa = ph.get('angle', a) or 0
+    css = ';'.join(f'--{k}:{num(val)}px' for k, val in v.items())
+    if a or pa:
+        css += f';--a:{num(a)}deg;--pa:{num(pa)}deg'
+    css += f';z-index:{w.get("z", 1)}'
+    return css
+
+
+def anim_attr(w):
+    anims = w.get('animation') or []
+    keep = []
+    for a in anims:
+        s = (a.get('steps') or [{}])[0]
+        keep.append({
+            'type': a['type'], 'dx': s.get('dx', 0) if s.get('use_move') else 0,
+            'dy': s.get('dy', 0) if s.get('use_move') else 0,
+            'speed': s.get('speed', 1), 'offset': s.get('start_offset', 0),
+            'start': s.get('start_point', 'bottom'),
+            'scale': s.get('scale') if s.get('use_scale') else None,
+            'opacity': s.get('opacity') if s.get('use_opacity') else None,
+            'fromOpacity': s.get('from_opacity'),
+            'duration': s.get('duration'), 'loop': s.get('loop'),
+        })
+    return f" data-anim='{esc(json.dumps(keep))}'" if keep else ''
+
+
+def vis_class(w):
+    ph = w.get('viewport_phone_portrait') or {}
+    cls = []
+    if w.get('hidden') is True:
+        cls.append('hide-d')
+    if ph.get('hidden', w.get('hidden')) is True:
+        cls.append('hide-p')
+    return cls
+
+
+def picture_inner(w):
+    """Imagem com recorte; se o celular usa outro arquivo/recorte, gera as duas versões."""
+    d = picture_img(w)
+    ph = w.get('viewport_phone_portrait') or {}
+    if d and ph.get('picture'):
+        merged = {**w, **{k: v for k, v in ph.items() if k.startswith(('crop', 'original')) or k == 'picture'}}
+        p = picture_img(merged)
+        if p and p != d:
+            return d.replace('<img ', '<img class="only-d" ', 1) + p.replace('<img ', '<img class="only-p" ', 1)
+    return d
+
+
+def picture_img(w):
+    src = media((w.get('picture') or {}).get('url'))
+    if not src:
+        return None
+    cw, chh = w.get('cropW') or w.get('originalW'), w.get('cropH') or w.get('originalH')
+    ow, oh = w.get('originalW'), w.get('originalH')
+    cx, cy = w.get('cropX') or 0, w.get('cropY') or 0
+    if cw and ow and (cx or cy or cw != ow or chh != oh):
+        # recorte: imagem posicionada em % do quadro, vale para desktop e celular
+        st = (f'width:{ow / cw * 100:.3f}%;height:{oh / chh * 100:.3f}%;'
+              f'left:{-cx / cw * 100:.3f}%;top:{-cy / chh * 100:.3f}%')
+    else:
+        st = 'width:100%;height:100%;left:0;top:0'
+    return f'<img src="{esc(src)}" alt="" loading="lazy" decoding="async" style="{st}">'
+
+
+def render_widget(w, page_uri):
+    t = w['type']
+    if t == 'background':
+        return ''
+    if t == 'picture' and 'picture' not in w and 'picture' not in (w.get('viewport_phone_portrait') or {}):
+        return ''
+    vc = vis_class(w)
+    if 'hide-d' in vc and 'hide-p' in vc:
+        return ''
+    if 'hide-d' in vc:
+        # elemento só do celular: o conteúdo e a posição estão na versão de celular
+        ph = w.get('viewport_phone_portrait') or {}
+        w = {**w, **ph}
+        w['viewport_phone_portrait'] = ph
+    cls = ['el', 'el-' + t] + vc
+    style = geo_vars(w)
+    attrs = anim_attr(w)
+    if t == 'text':
+        ph = w.get('viewport_phone_portrait') or {}
+        d_html = render_blocks(w, w.get('styles'), w.get('blocksMeta'))
+        if ph.get('styles') or ph.get('blocksMeta'):
+            p_html = render_blocks(w, ph.get('styles') or w.get('styles'), ph.get('blocksMeta') or w.get('blocksMeta'))
+            inner = f'<div class="only-d">{d_html}</div><div class="only-p">{p_html}</div>'
+        else:
+            inner = d_html
+        return f'<div class="{" ".join(cls)}" style="{style}"{attrs}>{inner}</div>'
+    if t == 'picture':
+        inner = picture_inner(w)
+        if not inner:
+            return ''
+        op = w.get('opacity')
+        if op is not None and op < 1:
+            style += f';opacity:{op}'
+        return f'<div class="{" ".join(cls)}" style="{style}"{attrs}>{inner}</div>'
+    if t == 'video':
+        if w.get('provider_name') == 'File':
+            src = media(VID + w['file_meta']['url'])
+            poster = media(VID + (w.get('thumbnail_url') or ''))
+            loop = ' loop' if w.get('loop', True) else ''
+            inner = (f'<video muted playsinline{loop} preload="none" data-src="{esc(src)}"'
+                     + (f' poster="{esc(poster)}"' if poster else '') + '></video>')
+        else:
+            url = w.get('url', '')
+            vid = ''
+            if 'youtube.com' in url and 'v=' in url:
+                vid = url.split('v=')[1].split('&')[0]
+            elif 'youtu.be/' in url:
+                vid = url.split('youtu.be/')[1].split('?')[0]
+            inner = (f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" loading="lazy" '
+                     'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+        return f'<div class="{" ".join(cls)}" style="{style}"{attrs}>{inner}</div>'
+    if t == 'shape':
+        tp = w.get('tp')
+        css = []
+        if tp == 'line':
+            css.append(f'border-top:{num(w.get("weight", 1))}px {w.get("stroke", "solid")} {color(w.get("color"), w.get("opacity", 1))}')
+            css.append('height:0')
+        else:
+            css.append(f'background:{color(w.get("bg_color"), w.get("bg_opacity", 1))}')
+            if w.get('borders'):
+                css.append(f'border:{num(w["borders"])}px solid {color(w.get("color"), w.get("opacity", 1))}')
+            if w.get('radius'):
+                css.append(f'border-radius:{num(w["radius"])}px')
+            if tp == 'ellipse':
+                css.append('border-radius:50%')
+        return f'<div class="{" ".join(cls)}" style="{style};{";".join(css)}"{attrs}></div>'
+    if t == 'audio':
+        url = w.get('url', '').split('?')[0]
+        src = ('https://w.soundcloud.com/player/?url=' + html.escape(url)
+               + '&visual=true&show_comments=false&show_user=false&show_reposts=false&hide_related=true')
+        return (f'<div class="{" ".join(cls)}" style="{style}"{attrs}>'
+                f'<iframe src="{src}" loading="lazy" allow="autoplay"></iframe></div>')
+    return ''
+
+
+# ---------------------------------------------------------------- páginas
+
+def page_bg(widgets):
+    for w in widgets:
+        if w['type'] == 'background':
+            return color(w.get('color', '000000'), w.get('opacity', 1))
+    return '#000'
+
+
+def build(selected):
+    pages = SD['pages']
+    if selected:
+        pages = [p for p in pages if p['uri'] in selected]
+    sections = []
+    for p in pages:
+        f = os.path.join(BK, 'data', f"{p['num']:02d}-{p['uri']}.json")
+        widgets = json.load(open(f))
+        # widgets fixos (menu/e-mail) são desenhados uma vez no cabeçalho
+        body = '\n'.join(filter(None, (render_widget(w, p['uri']) for w in widgets
+                                        if w.get('fixed_position') != 'n')))
+        ph = (p.get('viewport_phone_portrait') or {}).get('height') or p['height']
+        sections.append(
+            f'<section class="page" id="{p["uri"]}" style="--ph-d:{p["height"]}px;--ph-p:{ph}px;background:{page_bg(widgets)}">'
+            f'<div class="canvas">\n{body}\n</div></section>')
+    title = 'Bruno Gonzalez — Designer & Diretor de Arte'
+    desc = ('Há mais de 13 anos criando identidades visuais, campanhas e experiências digitais '
+            'para marcas de moda, beleza, tecnologia e varejo.')
+    favicon = media(SD.get('opts', {}).get('favicon')) or ''
+    doc = f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+{f'<link rel="icon" href="{esc(favicon)}">' if favicon else ''}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&family=Roboto:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="canvas">
+    <a class="hd hd-sobre" href="#sobre">SOBRE</a>
+    <a class="hd hd-off" href="#off">OFF</a>
+    <a class="hd hd-mail" href="mailto:brunoelgonzalez@gmail.com">brunoelgonzalez@gmail.com</a>
+  </div>
+</header>
+<main>
+{chr(10).join(sections)}
+</main>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
+    open(os.path.join(ROOT, 'index.html'), 'w').write(doc)
+    print('index.html gerado com', len(pages), 'páginas:', ', '.join(p['uri'] for p in pages))
+
+
+if __name__ == '__main__':
+    build(sys.argv[1:])
