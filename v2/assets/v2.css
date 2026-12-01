@@ -323,3 +323,7 @@ main, .ft { animation: pageIn .6s var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(14px); } }
 body.leaving main, body.leaving .ft { opacity: 0; transform: translateY(-10px); transition: opacity .3s ease, transform .3s ease; }
 @media (prefers-reduced-motion: reduce) { main, .ft { animation: none; } }
+
+/* teste cinza: cabeçalho preto, sem inversão de cor */
+.mono-cinza .hd { mix-blend-mode: normal; color: var(--ink); }
+.mono-cinza .hd .lbl { opacity: .6; }

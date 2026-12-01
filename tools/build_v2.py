@@ -371,12 +371,32 @@ def lum(hexc):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def mono_widgets(widgets):
-    """Teste P&B: fundo preto (marcas escuras) ou branco (claras); textos e blocos sem as cores da marca."""
+@lru_cache(None)
+def pic_stats(path):
+    r = subprocess.run(['convert', os.path.join(ROOT, path), '-alpha', 'extract', '-format', '%[fx:mean]', 'info:'],
+                       capture_output=True, text=True)
+    alpha = float(r.stdout or 1)
+    r = subprocess.run(['convert', os.path.join(ROOT, path), '-background', 'black', '-alpha', 'remove', '-resize', '64x64!',
+                        '-format', '%[fx:standard_deviation]', 'info:'], capture_output=True, text=True)
+    return alpha, float(r.stdout or 1)
+
+
+MONO_MODES = {
+    # sufixo: (fundo, texto) — None no fundo = preto ou branco conforme a cor original da marca
+    'pb': None,
+    'cinza': ('D6D6D6', '111111'),
+}
+
+
+def mono_widgets(widgets, mode='pb'):
+    """Testes sem as cores das marcas: fundo, textos e blocos neutros; logos em uma cor para dar leitura."""
     import copy
-    bgc = next((w.get('color') for w in widgets if w['type'] == 'background'), '000000')
-    dark = lum(bgc) < 0.55
-    bg, ink = ('000000', 'FFFFFF') if dark else ('FFFFFF', '111111')
+    if MONO_MODES[mode]:
+        bg, ink = MONO_MODES[mode]
+    else:
+        bgc = next((w.get('color') for w in widgets if w['type'] == 'background'), '000000')
+        bg, ink = ('000000', 'FFFFFF') if lum(bgc) < 0.55 else ('FFFFFF', '111111')
+    logo_filter = 'brightness(0) invert(1)' if ink == 'FFFFFF' else 'brightness(0)'
     out = []
     for w in copy.deepcopy(widgets):
         if w['type'] == 'background':
@@ -388,8 +408,16 @@ def mono_widgets(widgets):
             else:
                 w['bg_color'] = bg
                 (w.get('viewport_phone_portrait') or {}).pop('bg_color', None)
-        elif w['type'] == 'picture' and any(d in json.dumps(w.get('picture', {})) for d in MONO_DROP):
-            continue
+        elif w['type'] == 'picture' and 'picture' in w:
+            if any(d in json.dumps(w['picture']) for d in MONO_DROP):
+                continue
+            src = build.media(w['picture']['url'])
+            if src and not src.endswith('.gif'):
+                alpha, sd = pic_stats(src)
+                if alpha > 0.98 and sd < 0.06:
+                    continue  # bloco de cor lisa da marca
+                if alpha < 0.6 and (w.get('h') or 999) <= 80:
+                    w['css_filter'] = logo_filter  # logo
         for st in (w.get('styles') or []) + ((w.get('viewport_phone_portrait') or {}).get('styles') or []):
             i = st.get('inlineStyles', {})
             ks = i.get('keys', [])
@@ -398,14 +426,14 @@ def mono_widgets(widgets):
     return out, '#' + bg
 
 
-def rm_section(key, mono=False):
+def rm_section(key, mono=None):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
     pg = next(x for x in build.SD['pages'] if x['uri'] == uri)
     widgets = json.load(open(os.path.join(DATA, key + '.json')))
     saved_fix = dict(build.PHONE_FIXES)
     if mono:
-        widgets, bgcol = mono_widgets(widgets)
+        widgets, bgcol = mono_widgets(widgets, mono)
         for k, v in list(build.PHONE_FIXES.items()):
             if 'gradient' in v:
                 build.PHONE_FIXES[k] = {'gradient': {**v['gradient'], 'from': bgcol, 'to': bgcol}}
@@ -418,9 +446,9 @@ def rm_section(key, mono=False):
             f'<div class="canvas">\n{inner}\n</div></section>')
 
 
-def build_project(p, i, projects, mono=False):
+def build_project(p, i, projects, mono=None):
     nxt = projects[(i + 1) % len(projects)]
-    sfx = '-pb' if mono else ''
+    sfx = f'-{mono}' if mono else ''
     name = esc(p['name'])
     nm = f' data-media="{esc(nxt["hero"]["src"])}" data-kind="{nxt["hero"]["kind"]}"' if nxt['hero'] else ''
     body = f'''<section class="p-title"><span class="p-num">{i + 1:02d} / {len(projects):02d}</span><h1 class="p-name" data-fit>{name}</h1></section>
@@ -431,7 +459,7 @@ def build_project(p, i, projects, mono=False):
   <span class="lbl">Próximo projeto</span><span class="next-nm">{esc(nxt["name"])}</span>
 </a>'''
     desc = (p['chapters'][0]['paras'][0] if p['chapters'] and p['chapters'][0]['paras'] else '')[:160]
-    return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project', 'work')
+    return page(f'{p["name"]} — Bruno Gonzalez', body, desc, 'project' + (f' mono-{mono}' if mono else ''), 'work')
 
 
 def build_sobre():
@@ -557,7 +585,8 @@ def main():
     pages = {'index.html': build_home(projects), 'sobre.html': build_sobre(), 'off.html': build_off()}
     for i, p in enumerate(projects):
         pages[p['slug'] + '.html'] = build_project(p, i, projects)
-        pages[p['slug'] + '-pb.html'] = build_project(p, i, projects, mono=True)  # teste preto e branco
+        for mode in MONO_MODES:  # testes sem as cores das marcas
+            pages[f"{p['slug']}-{mode}.html"] = build_project(p, i, projects, mono=mode)
     for fn, doc in pages.items():
         open(os.path.join(OUT, fn), 'w').write(doc)
     print('v2 gerado:', ', '.join(pages))

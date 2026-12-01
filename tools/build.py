@@ -380,6 +380,8 @@ def render_widget(w, page_uri):
         op = w.get('opacity')
         if op is not None and op < 1:
             style += f';opacity:{op}'
+        if w.get('css_filter'):
+            style += f';filter:{w["css_filter"]}'
         return f'<div class="{" ".join(cls)}" style="{style}"{attrs}>{inner}</div>'
     if t == 'video':
         if w.get('provider_name') == 'File':
