@@ -238,3 +238,7 @@ body.menu-open { overflow: hidden; }
   border-color: transparent transparent transparent #000;
 }
 @media (max-width: 700px) { .yt-play { right: auto; top: auto; left: 12px; bottom: 12px; font-size: 12px; } }
+
+/* faixa "Brand Designer & Diretor de Arte" do topo da home */
+[data-marquee] { width: max-content !important; }
+[data-marquee] p { white-space: nowrap; display: inline-block; }

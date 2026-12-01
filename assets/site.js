@@ -47,6 +47,18 @@
     anims.forEach(function (a) {
       if (a.type === 'scroll' && (a.dx || a.dy || a.scale)) {
         scrollEls.push({ el: el, a: a, top: 0 });
+      } else if (a.type === 'load' && el.dataset.marquee && !reduce) {
+        // faixa contínua: anda um número inteiro de repetições do texto, sem "pulo" no loop
+        var run = function () {
+          var span = el.querySelector('p');
+          var seg = span.scrollWidth / Number(el.dataset.marquee);
+          var k = Math.max(1, Math.round(Math.abs(a.dx) / seg));
+          var dur = (a.duration || 20) * 1000 * (seg * k) / Math.abs(a.dx || seg);
+          el.getAnimations().forEach(function (an) { an.cancel(); });
+          el.animate([{ translate: '0 0' }, { translate: (-seg * k) + 'px 0' }],
+            { duration: dur, iterations: Infinity, easing: 'linear' });
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
       } else if (a.type === 'load' && (a.dx || a.dy) && !reduce) {
         el.animate(
           [{ translate: '0 0' }, { translate: a.dx + 'px ' + a.dy + 'px' }],

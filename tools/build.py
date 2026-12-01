@@ -287,7 +287,54 @@ def page_dir(uri):
     return uri
 
 
+# Textos atualizados em relação ao Readymag: (id do elemento, texto antigo, texto novo)
+TEXT_EDITS = [
+    ('699efc4d22db6a84ff4f502e',
+     'Há mais de 13 anos criando identidades visuais, campanhas e experiências digitais para marcas de moda, beleza, tecnologia e varejo.',
+     'Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências digitais para moda, beleza, tecnologia e varejo.'),
+    ('69b25a11a253170d0bd87325', 'designer e diretor de arte nascido', 'brand designer e diretor de arte nascido'),
+    ('69b25a11a253170d0bd87325', 'Há mais de 13 anos crio', 'Há 14 anos crio'),
+]
+MARQUEE_ID = '699efbeba2a046ce5eed0b6b'
+MARQUEE_TEXT = 'Brand Designer & Diretor de Arte → '
+MARQUEE_REPEAT = 14
+
+
+def apply_text_edits(w):
+    """Troca trechos de texto ajustando os intervalos de estilo/link do Readymag."""
+    import copy
+    edits = [e for e in TEXT_EDITS if e[0] == w.get('_id')]
+    if w.get('_id') == MARQUEE_ID:
+        old = w['blocks'][0]['text']
+        edits = [(MARQUEE_ID, old, MARQUEE_TEXT * MARQUEE_REPEAT)]
+    if not edits:
+        return w
+    w = copy.deepcopy(w)
+    style_lists = [w.get('styles') or [], (w.get('viewport_phone_portrait') or {}).get('styles') or []]
+    for _, old, new in edits:
+        for blk in w.get('blocks', []):
+            i = blk['text'].find(old)
+            if i < 0:
+                continue
+            d = len(new) - len(old)
+            blk['text'] = blk['text'][:i] + new + blk['text'][i + len(old):]
+            ranges = list(blk.get('entityRanges', []))
+            for sl in style_lists:
+                for st in sl:
+                    if st.get('key') == blk['key']:
+                        ranges += st.get('inlineStyles', {}).get('styles', [])
+            for r in ranges:
+                if r['offset'] > i:
+                    r['offset'] += d
+                elif r['offset'] + r['length'] > i:
+                    r['length'] += d
+    return w
+
+
 def render_widget(w, page_uri):
+    w = apply_text_edits(w)
+    if w.get('_id') == MARQUEE_ID:
+        w = {**w, 'marquee': MARQUEE_REPEAT}
     fix = PHONE_FIXES.get(w.get('_id'), {})
     if 'gradient' in fix:
         g = fix['gradient']
@@ -315,6 +362,8 @@ def render_widget(w, page_uri):
         cls.append(PHONE_FIXES[w['_id']]['phone_class'])
     style = geo_vars(w)
     attrs = anim_attr(w)
+    if w.get('marquee'):
+        attrs += f' data-marquee="{w["marquee"]}"'
     if t == 'text':
         ph = w.get('viewport_phone_portrait') or {}
         d_html = render_blocks(w, w.get('styles'), w.get('blocksMeta'))
@@ -436,9 +485,9 @@ def build(selected):
         sections.append(
             f'<section class="page" id="{p["uri"]}" style="--ph-d:{p["height"]}px;--ph-p:{ph}px;background:{page_bg(widgets)}">'
             f'<div class="canvas">\n{body}\n</div></section>')
-    title = 'Bruno Gonzalez — Designer & Diretor de Arte'
-    desc = ('Há mais de 13 anos criando identidades visuais, campanhas e experiências digitais '
-            'para marcas de moda, beleza, tecnologia e varejo.')
+    title = 'Bruno Gonzalez — Brand Designer & Diretor de Arte'
+    desc = ('Brand designer e diretor de arte. 14 anos criando marcas, campanhas e experiências '
+            'digitais para moda, beleza, tecnologia e varejo.')
     favicon = media(SD.get('opts', {}).get('favicon')) or ''
     doc = f'''<!doctype html>
 <html lang="pt-BR">
