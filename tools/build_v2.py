@@ -443,6 +443,11 @@ TOP_TEXT = {
     '08-basico': [('69b4947c48c42b06caa4e012', '69b4947c48c42b06caa4e013'),
                   ('69b5dbf320c33fc6f2ef56ff', '69b5dbf3ee90a2cf26d8a4cf')],
 }
+# cópias dos textos de abertura que só existiam na versão de celular: saem também
+PHONE_DUPS = {
+    '05-loccitanebresil': ['69c48c41ececf9126ffec1c5', '69c48c411bcaaf622c22d39f'],
+    '08-basico': ['69b4ab67f59bf3bf24247098', '69b4ab67891c0e04bf157ca7', '69b5e66748c42b06caf86a75', '69b5e6677d943ad7244cf602'],
+}
 # logos das marcas: saem das páginas
 BRAND_LOGOS = {
     '6ac41830293ccce49425414c', '69adc2ae616a0bb3ee6482f4', '69b248e3a10d9d2db250de76', '69b5598e7d943ad7241dec67',
@@ -497,11 +502,33 @@ def center_first_row(key, widgets):
     return out
 
 
+def phone_gaps(key, widgets, page_h):
+    """Como build.compute_gaps, mas também recolhe (no celular) os vãos deixados pelos textos que subiram."""
+    src = {w['_id']: w for w in json.load(open(os.path.join(DATA, key + '.json')))}
+    moved = []
+    for pair in TOP_TEXT.get(key, []) + [(d,) for d in PHONE_DUPS.get(key, [])]:
+        for i in pair:
+            if i and i in src:
+                ph_ = src[i].get('viewport_phone_portrait') or {}
+                y, h = ph_.get('y', src[i].get('y')), ph_.get('h', src[i].get('h'))
+                if y is not None and h:
+                    moved.append((y, y + h))
+    gaps, cur = [], 0
+    for a, b_ in build.phone_ranges(widgets) + [(page_h, page_h)]:
+        g = a - cur
+        if g > build.GAP_MAX:
+            gaps.append((a, g - build.GAP_KEEP))
+        elif g > 80 and any(m0 < a and m1 > cur for m0, m1 in moved):
+            gaps.append((a, g - 50))
+        cur = max(cur, b_)
+    return gaps
+
+
 def rm_section(key, mono=None):
     """A página do projeto exatamente como no site atual (mesmo gerador do site no ar)."""
     uri = key.split('-', 1)[1]
     pg = next(x for x in build.SD['pages'] if x['uri'] == uri)
-    drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i}
+    drop = BRAND_LOGOS | {i for pair in TOP_TEXT.get(key, []) for i in pair if i} | set(PHONE_DUPS.get(key, []))
     widgets = [w for w in json.load(open(os.path.join(DATA, key + '.json'))) if w.get('_id') not in drop]
     widgets = center_first_row(key, widgets)
     saved_fix = dict(build.PHONE_FIXES)
@@ -511,7 +538,7 @@ def rm_section(key, mono=None):
             if 'gradient' in v:
                 build.PHONE_FIXES[k] = {'gradient': {**v['gradient'], 'from': bgcol, 'to': bgcol}}
     ph = (pg.get('viewport_phone_portrait') or {}).get('height') or pg['height']
-    build.PHONE_SHIFT[:] = build.compute_gaps(widgets, ph)
+    build.PHONE_SHIFT[:] = phone_gaps(key, widgets, ph)
     ph -= sum(r for _, r in build.PHONE_SHIFT)
     inner = '\n'.join(filter(None, (build.render_widget(w, uri) for w in widgets if w.get('fixed_position') != 'n')))
     build.PHONE_FIXES.clear(); build.PHONE_FIXES.update(saved_fix)
