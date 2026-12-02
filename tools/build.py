@@ -171,8 +171,16 @@ def geo_vars(w):
     return css
 
 
-def anim_attr(w):
-    anims = w.get('animation') or []
+def anim_attr(w, phone=False):
+    if phone:
+        ph = w.get('viewport_phone_portrait') or {}
+        if 'animation' not in ph:
+            return ''
+        anims = ph.get('animation') or []
+        if not anims:
+            return " data-anim-p='[]'" if w.get('animation') else ''
+    else:
+        anims = w.get('animation') or []
     keep = []
     for a in anims:
         s = (a.get('steps') or [{}])[0]
@@ -186,7 +194,8 @@ def anim_attr(w):
             'fromOpacity': s.get('from_opacity'),
             'duration': s.get('duration'), 'loop': s.get('loop'),
         })
-    return f" data-anim='{esc(json.dumps(keep))}'" if keep else ''
+    name = 'data-anim-p' if phone else 'data-anim'
+    return f" {name}='{esc(json.dumps(keep))}'" if keep else ''
 
 
 def vis_class(w):
@@ -363,7 +372,7 @@ def render_widget(w, page_uri):
     if PHONE_FIXES.get(w.get('_id'), {}).get('phone_class'):
         cls.append(PHONE_FIXES[w['_id']]['phone_class'])
     style = geo_vars(w)
-    attrs = anim_attr(w)
+    attrs = anim_attr(w) + anim_attr(w, True)
     if w.get('marquee'):
         attrs += f' data-marquee="{w["marquee"]}"'
     if w.get('phone_static'):

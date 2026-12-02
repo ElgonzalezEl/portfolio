@@ -16,19 +16,30 @@
     rm.dataset.s = s;
     rmEls.forEach(function (o) { o.top = o.el.closest('.canvas').getBoundingClientRect().top + scrollY + o.el.offsetTop * s; });
   }
-  if (rm) {
-    rm.querySelectorAll('[data-anim]').forEach(function (el) {
-      JSON.parse(el.dataset.anim).forEach(function (a) {
+  // no celular valem as animações feitas para o celular no Readymag (data-anim-p); no computador, as do computador
+  var rmPhone = null;
+  function rmBind() {
+    var phone = document.documentElement.clientWidth <= 700;
+    if (phone === rmPhone) return;
+    rmPhone = phone; rmEls = [];
+    rm.querySelectorAll('[data-anim],[data-anim-p]').forEach(function (el) {
+      el.style.translate = ''; el.style.scale = '';
+      var src = phone && el.dataset.animP != null ? el.dataset.animP : el.dataset.anim;
+      if (!src) return;
+      JSON.parse(src).forEach(function (a) {
         if (a.type === 'scroll' && (a.dx || a.dy || a.scale)) rmEls.push({ el: el, a: a, top: 0 });
-        else if (a.type === 'hover' && a.opacity != null && a.fromOpacity != null && canHover) {
+        else if (a.type === 'hover' && a.opacity != null && a.fromOpacity != null && canHover && !el.dataset.hov) {
+          el.dataset.hov = '1';
           el.style.transition = 'opacity .35s ease'; el.style.opacity = a.fromOpacity / 100;
           el.addEventListener('mouseenter', function () { el.style.opacity = a.opacity / 100; });
           el.addEventListener('mouseleave', function () { el.style.opacity = a.fromOpacity / 100; });
         }
       });
     });
-    rmLayout();
-    addEventListener('resize', rmLayout);
+  }
+  if (rm) {
+    rmBind(); rmLayout();
+    addEventListener('resize', function () { rmBind(); rmLayout(); });
     addEventListener('load', rmLayout);
   }
   function rmScroll() {
@@ -40,6 +51,7 @@
       var d = Math.max(0, (y - start) / s) * (a.speed || 1);
       var len = Math.hypot(a.dx || 0, a.dy || 0) || 300;
       var t = Math.min(1, d / len);
+      if (rmPhone) t = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease-both, como no Readymag
       if (a.dx || a.dy) o.el.style.translate = (a.dx * t).toFixed(1) + 'px ' + (a.dy * t).toFixed(1) + 'px';
       if (a.scale) o.el.style.scale = 1 + (a.scale / 100 - 1) * t;
     });
