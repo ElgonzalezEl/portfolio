@@ -802,7 +802,7 @@ LOOSE_FIRST = 'hgK-62OFflZ_D7wScUHr2'  # vídeo da bota: grande, abrindo a parte
 OFF_LOOSE = [  # (coluna inicial, colunas, deslocamento vertical em vh, velocidade do parallax)
     (2, 4, 0, .10), (8, 3, 14, -.06), (5, 3, 6, .14), (10, 3, -6, .04),
     (1, 3, 18, -.08), (6, 4, 4, .08), (11, 2, 22, .16), (3, 3, 0, -.04),
-    (8, 4, 10, .12), (1, 4, 6, .06),
+    (8, 4, 10, .12), (1, 4, 6, .06), (8, 4, -20, -.05),
 ]
 
 
@@ -827,7 +827,7 @@ def off_media(m, cls, style, extra=''):
 def build_off():
     ws = [w for w in json.load(open(os.path.join(DATA, '10-off.json'))) if w.get('hidden') is not True]
     items = [{'kind': 'vid', 'src': f'site-media/extra/off/off-{k}.mp4', 'poster': f'site-media/extra/off/off-{k}.webp'}
-             for k in (1, 2, 3)]
+             for k in (1, 2, 3, 4, 5, 6)]
     seen = set()
     for w in sorted(ws, key=lambda w: (w.get('y', 0), w.get('x', 0))):
         m = media_item(w) if w['type'] in ('picture', 'video') else None
